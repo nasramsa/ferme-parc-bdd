@@ -15,11 +15,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // L'ordre est OBLIGATOIRE — chaque seeder dépend du précédent
+        $this->call([
+            RoleSeeder::class,      // 1. Crée les rôles Spatie
+            UserSeeder::class,      // 2. Crée les utilisateurs et leur assigne un rôle
+            CategorieSeeder::class, // 3. Crée les catégories
+            EspeceSeeder::class,    // 4. Crée les espèces (dépend des catégories)
+            RaceSeeder::class,      // 5. Crée les races (dépend des espèces)
+            AnimalSeeder::class,    // 6. Crée les animaux (dépend des espèces et races)
+            ProduitSeeder::class,   // 7. Crée les produits en stock
         ]);
     }
 }

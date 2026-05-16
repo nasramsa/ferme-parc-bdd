@@ -1,0 +1,77 @@
+<?php
+// app/Http/Controllers/VitrineController.php
+
+namespace App\Http\Controllers;
+
+use App\Models\Animal;
+use App\Models\Categorie;
+use Illuminate\Http\Request;
+
+class VitrineController extends Controller
+{
+    // Page d'accueil publique
+    public function accueil()
+    {
+        // Affiche quelques animaux en vedette sur la vitrine
+        $animauxEnVedette = Animal::where('disponible_vitrine', true)
+                                   ->where('statut', 'disponible')
+                                   ->with('espece', 'photoPrincipale')
+                                   ->take(6)
+                                   ->get();
+
+        $categories = Categorie::withCount(['animaux' => fn($q) =>
+            $q->where('disponible_vitrine', true)->where('statut', 'disponible')
+        ])->get();
+
+        return view('vitrine.accueil', compact('animauxEnVedette', 'categories'));
+    }
+
+    // Catalogue public des animaux disponibles
+    public function animaux(Request $request)
+    {
+        $query = Animal::where('disponible_vitrine', true)
+                       ->where('statut', 'disponible')
+                       ->with('espece', 'race', 'photoPrincipale');
+
+        if ($request->filled('categorie')) {
+            $query->where('categorie_id', $request->categorie);
+        }
+
+        $animaux    = $query->paginate(12);
+        $categories = Categorie::all();
+
+        return view('vitrine.animaux', compact('animaux', 'categories'));
+    }
+
+    // Fiche publique d'un animal
+    public function showAnimal(Animal $animal)
+    {
+        // Vérifie que l'animal est bien public
+        abort_unless($animal->disponible_vitrine, 404);
+
+        $animal->load('espece.categorie', 'race', 'medias');
+
+        return view('vitrine.animal', compact('animal'));
+    }
+
+    // Page contact publique
+    public function contact()
+    {
+        return view('vitrine.contact');
+    }
+
+    // Traite le formulaire de contact
+    public function envoyerContact(Request $request)
+    {
+        $request->validate([
+            'nom'     => 'required|string|max:100',
+            'email'   => 'required|email',
+            'message' => 'required|string|max:1000',
+        ]);
+
+        // Ici tu peux envoyer un email ou enregistrer la demande
+        // Mail::to('contact@ferme-bdd.com')->send(new ContactRecu($request->all()));
+
+        return back()->with('success', 'Message envoyé. Nous vous répondrons sous 48h.');
+    }
+}
