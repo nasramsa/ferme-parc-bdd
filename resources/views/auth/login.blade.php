@@ -1,47 +1,75 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — Ferme Parc BDD</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-green-950 min-h-screen flex items-center justify-center">
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+    <div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="text-center mb-8">
+            <div class="text-5xl mb-3">🐾</div>
+            <h1 class="text-2xl font-bold text-gray-800">Ferme Parc BDD</h1>
+            <p class="text-gray-500 text-sm mt-1">Espace de gestion — Accès réservé</p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        {{-- Erreurs --}}
+        @if($errors->any())
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm">
+            {{ $errors->first() }}
         </div>
+        @endif
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
+        {{-- Session status (ex: après déconnexion) --}}
+        @if (session('status'))
+        <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6 text-sm">
+            {{ session('status') }}
         </div>
+        @endif
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+        <form method="POST" action="{{ route('admin.login') }}" class="space-y-5">
+            @csrf
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                    Adresse email
+                </label>
+                <input type="email" id="email" name="email"
+                       value="{{ old('email') }}" required autofocus
+                       class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
+                    Mot de passe
+                </label>
+                <input type="password" id="password" name="password" required
+                       class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none">
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="remember" name="remember"
+                       class="rounded border-gray-300 text-green-600">
+                <label for="remember" class="text-sm text-gray-600">Se souvenir de moi</label>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-green-800 text-white py-3 rounded-xl font-semibold
+                           hover:bg-green-900 transition text-sm">
+                Se connecter
+            </button>
+        </form>
+
+        <p class="text-center text-xs text-gray-400 mt-6">
+            <a href="{{ route('accueil') }}" class="hover:text-gray-600">← Retour à la vitrine</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

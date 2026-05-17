@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
+    protected $table = 'medias';
+
     protected $fillable = [
         'type', 'path', 'titre',
         'description', 'entite_type', 'entite_id', 'est_principale',

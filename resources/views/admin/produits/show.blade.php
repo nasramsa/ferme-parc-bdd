@@ -1,0 +1,63 @@
+@extends('layouts.admin')
+@section('title', 'Détail produit')
+
+@section('content')
+
+<div class="mb-6">
+    <a href="{{ route('admin.produits.index') }}" class="text-gray-500 text-sm hover:underline">← Retour</a>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">{{ $produit->nom }}</h1>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow p-6">
+        <dl class="grid grid-cols-2 gap-4 text-sm">
+            <div><dt class="text-gray-500">Type</dt><dd class="font-medium">{{ $produit->type ?? '—' }}</dd></div>
+            <div><dt class="text-gray-500">Unité</dt><dd class="font-medium">{{ $produit->unite ?? '—' }}</dd></div>
+            <div><dt class="text-gray-500">Stock actuel</dt>
+                 <dd class="font-medium {{ $produit->estStockBas() ? 'text-red-600' : 'text-green-700' }}">
+                     {{ $produit->quantite_stock }} {{ $produit->unite }}
+                 </dd>
+            </div>
+            <div><dt class="text-gray-500">Seuil alerte</dt>
+                 <dd class="font-medium">{{ $produit->seuil_alerte }} {{ $produit->unite }}</dd></div>
+            <div><dt class="text-gray-500">Prix unitaire</dt>
+                 <dd class="font-medium">{{ number_format($produit->prix, 0, ',', ' ') }} FCFA</dd></div>
+            <div><dt class="text-gray-500">État stock</dt>
+                 <dd>
+                     @if($produit->estStockBas())
+                         <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">⚠️ Stock bas</span>
+                     @else
+                         <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">✅ OK</span>
+                     @endif
+                 </dd>
+            </div>
+        </dl>
+        <div class="mt-6 flex gap-3">
+            <a href="{{ route('admin.produits.edit', $produit) }}"
+               class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
+                ✏️ Modifier
+            </a>
+            <a href="{{ route('admin.mouvements.create') }}"
+               class="bg-green-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-800">
+                + Mouvement stock
+            </a>
+        </div>
+    </div>
+
+    {{-- Derniers mouvements --}}
+    <div class="bg-white rounded-xl shadow p-6">
+        <h2 class="text-base font-semibold text-gray-800 mb-4">Derniers mouvements</h2>
+        @forelse($produit->mouvements()->latest()->take(8)->get() as $mvt)
+        <div class="flex justify-between items-center text-sm py-2 border-b last:border-0">
+            <span class="{{ $mvt->type == 'entree' ? 'text-green-700' : 'text-red-600' }}">
+                {{ $mvt->type == 'entree' ? '⬆️' : '⬇️' }} {{ $mvt->quantite }} {{ $produit->unite }}
+            </span>
+            <span class="text-gray-400 text-xs">{{ $mvt->date->format('d/m/Y') }}</span>
+        </div>
+        @empty
+        <p class="text-gray-400 text-sm">Aucun mouvement.</p>
+        @endforelse
+    </div>
+</div>
+
+@endsection

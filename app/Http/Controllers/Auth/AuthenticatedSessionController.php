@@ -12,7 +12,7 @@ use Illuminate\View\View;
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
+     * Affiche la page de connexion / admin/login
      */
     public function create(): View
     {
@@ -20,7 +20,7 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Traite la connexion
      */
     public function store(LoginRequest $request): RedirectResponse
     {
@@ -28,11 +28,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // redirige toujours vers le dashboard
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     /**
-     * Destroy an authenticated session.
+     * Deconnexion
      */
     public function destroy(Request $request): RedirectResponse
     {
@@ -42,6 +43,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        // redirige vers la vitrine après déconnexion - pas vers /login
+        return redirect('accueil');
     }
 }

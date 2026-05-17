@@ -1,12 +1,22 @@
-<x-mail::message>
-# Introduction
+@component('mail::message')
+# ⚠️ Alerte — Stock bas
 
-The body of your message.
+Bonjour,
 
-<x-mail::button :url="''">
-Button Text
-</x-mail::button>
+Le stock du produit **{{ $produit->nom }}** est passé sous le seuil d'alerte.
 
-Thanks,<br>
-{{ config('app.name') }}
-</x-mail::message>
+| | |
+|---|---|
+| **Produit** | {{ $produit->nom }} |
+| **Stock actuel** | {{ $produit->quantite_stock }} {{ $produit->unite }} |
+| **Seuil d'alerte** | {{ $produit->seuil_alerte }} {{ $produit->unite }} |
+
+Un réapprovisionnement est recommandé dès que possible.
+
+@component('mail::button', ['url' => url('/admin/mouvements/create'), 'color' => 'red'])
+Enregistrer un réapprovisionnement
+@endcomponent
+
+Cordialement,
+**Système Ferme Parc BDD**
+@endcomponent

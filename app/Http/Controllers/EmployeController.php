@@ -2,63 +2,75 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Employe;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class EmployeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $employes = Employe::with('user')->paginate(15);
+        return view('admin.employes.index', compact('employes'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        // Propose les utilisateurs superviseurs non encore liés à un employé
+        $users = User::role('superviseur')
+                     ->whereDoesntHave('employe')
+                     ->get();
+        return view('admin.employes.create', compact('users'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nom'     => 'required|string|max:100',
+            'prenom'  => 'nullable|string|max:100',
+            'role'    => 'required|string|max:100',
+            'contact' => 'nullable|string|max:50',
+            'user_id' => 'nullable|exists:users,id',
+        ]);
+
+        Employe::create($validated);
+
+        return redirect()->route('admin.employes.index')
+                         ->with('success', 'Employé ajouté.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Employe $employe)
     {
-        //
+        $employe->load('user');
+        return view('admin.employes.show', compact('employe'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(Employe $employe)
     {
-        //
+        $users = User::role('superviseur')->get();
+        return view('admin.employes.edit', compact('employe', 'users'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Employe $employe)
     {
-        //
+        $validated = $request->validate([
+            'nom'     => 'required|string|max:100',
+            'prenom'  => 'nullable|string|max:100',
+            'role'    => 'required|string|max:100',
+            'contact' => 'nullable|string|max:50',
+            'user_id' => 'nullable|exists:users,id',
+        ]);
+
+        $employe->update($validated);
+
+        return redirect()->route('admin.employes.show', $employe)
+                         ->with('success', 'Employé mis à jour.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Employe $employe)
     {
-        //
+        $employe->delete();
+        return redirect()->route('admin.employes.index')
+                         ->with('success', 'Employé supprimé.');
     }
 }

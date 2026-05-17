@@ -1,5 +1,4 @@
 <?php
-// routes/web.php
 
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\SoinController;
@@ -26,109 +25,113 @@ Route::get('/nos-animaux/{animal}', [VitrineController::class, 'showAnimal'])->n
 Route::get('/contact', [VitrineController::class, 'contact'])->name('vitrine.contact');
 Route::post('/contact', [VitrineController::class, 'envoyerContact'])->name('vitrine.contact.send');
 
+// Redirige /login vers /admin/login — le visiteur ne voit jamais la page de connexion
+Route::get('/login', function () {
+    return redirect()->route('admin.login');
+})->name('login');
+
 // =============================================
-// ZONE PRIVÉE — connexion obligatoire
+// AUTHENTIFICATION — préfixe /admin
 // =============================================
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->group(function () {
 
-    // Dashboard
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // Pages auth accessibles sans connexion
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'create'])
+             ->name('login');
+        Route::post('/login', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'store']);
+    });
 
-    // ---- ANIMAUX ----
-    // Accessibles à tous les connectés (admin, superviseur, vétérinaire)
-    Route::resource('animaux', AnimalController::class);
-    Route::patch('animaux/{animal}/statut', [AnimalController::class, 'updateStatut'])
-         ->name('animaux.statut')
-         ->middleware('role:admin|superviseur');
-    Route::patch('animaux/{animal}/vitrine', [AnimalController::class, 'toggleVitrine'])
-         ->name('animaux.vitrine')
-         ->middleware('role:admin');
-    Route::get('animaux/{animal}/pdf', [AnimalController::class, 'exportPdf'])
-         ->name('animaux.pdf');
+    Route::post('/logout', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'destroy'])
+         ->name('logout');
 
-    // ---- MÉDIAS — galerie d'un animal ----
-    Route::post('animaux/{animal}/medias', [MediaController::class, 'store'])
-         ->name('animaux.medias.store')
-         ->middleware('role:admin');
-    Route::patch('medias/{media}/principale', [MediaController::class, 'setPrincipale'])
-         ->name('medias.principale')
-         ->middleware('role:admin');
-    Route::delete('medias/{media}', [MediaController::class, 'destroy'])
-         ->name('medias.destroy')
-         ->middleware('role:admin');
+    // =============================================
+    // ZONE PRIVÉE — connexion obligatoire
+    // =============================================
+    Route::middleware(['auth'])->group(function () {
 
-    // ---- SOINS ----
-    // Admin et vétérinaire uniquement
-    Route::resource('soins', SoinController::class)
-         ->middleware('role:admin|veterinaire');
+        // Dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // ---- STOCK ----
-    // Admin et superviseur uniquement
-    Route::resource('produits', ProduitController::class)
-         ->middleware('role:admin|superviseur');
-    Route::resource('mouvements', MouvementStockController::class)
-         ->middleware('role:admin|superviseur');
+        // ---- ANIMAUX ----
+        Route::resource('animaux', AnimalController::class);
+        Route::patch('animaux/{animal}/statut', [AnimalController::class, 'updateStatut'])
+             ->name('animaux.statut')
+             ->middleware('role:admin|superviseur');
+        Route::patch('animaux/{animal}/vitrine', [AnimalController::class, 'toggleVitrine'])
+             ->name('animaux.vitrine')
+             ->middleware('role:admin');
+        Route::get('animaux/{animal}/pdf', [AnimalController::class, 'exportPdf'])
+             ->name('animaux.pdf');
 
-    // ---- VENTES ----
-    // Admin et superviseur uniquement
-    Route::resource('ventes', VenteController::class)
-         ->middleware('role:admin|superviseur');
+        // ---- MÉDIAS ----
+        Route::post('animaux/{animal}/medias', [MediaController::class, 'store'])
+             ->name('animaux.medias.store')
+             ->middleware('role:admin');
+        Route::patch('medias/{media}/principale', [MediaController::class, 'setPrincipale'])
+             ->name('medias.principale')
+             ->middleware('role:admin');
+        Route::delete('medias/{media}', [MediaController::class, 'destroy'])
+             ->name('medias.destroy')
+             ->middleware('role:admin');
 
-    // ---- VISITES ----
-    // Admin et superviseur peuvent voir et créer
-    Route::resource('visites', VisiteController::class)
-         ->middleware('role:admin|superviseur');
-    Route::patch('visites/{visite}/confirmer', [VisiteController::class, 'confirmer'])
-         ->name('visites.confirmer')
-         ->middleware('role:admin');
-    Route::patch('visites/{visite}/annuler', [VisiteController::class, 'annuler'])
-         ->name('visites.annuler')
-         ->middleware('role:admin|superviseur');
-    Route::patch('visites/{visite}/effectuee', [VisiteController::class, 'marquerEffectuee'])
-         ->name('visites.effectuee')
-         ->middleware('role:admin');
-    Route::get('visites/planning/pdf', [VisiteController::class, 'exportPlanningPdf'])
-         ->name('visites.planning.pdf')
-         ->middleware('role:admin');
+        // ---- SOINS ----
+        Route::resource('soins', SoinController::class)
+             ->middleware('role:admin|veterinaire');
 
-    // ---- DEMANDES ----
-    // Admin et superviseur
-    Route::resource('demandes', DemandeController::class)
-         ->middleware('role:admin|superviseur');
-    Route::patch('demandes/{demande}/prendre-en-charge', [DemandeController::class, 'prendreEnCharge'])
-         ->name('demandes.prendreEnCharge')
-         ->middleware('role:admin|superviseur');
-    Route::patch('demandes/{demande}/cloturer', [DemandeController::class, 'cloturer'])
-         ->name('demandes.cloturer')
-         ->middleware('role:admin');
+        // ---- PRODUITS & STOCK ----
+        Route::resource('produits', ProduitController::class)
+             ->middleware('role:admin|superviseur');
+        Route::resource('mouvements', MouvementStockController::class)
+             ->middleware('role:admin|superviseur');
 
-    // ---- ORDRES DE MISSION ----
-    // Admin uniquement
-    Route::resource('missions', OrdreMissionController::class)
-         ->middleware('role:admin');
-    Route::patch('missions/{mission}/effectuee', [OrdreMissionController::class, 'marquerEffectue'])
-         ->name('missions.effectuee')
-         ->middleware('role:admin');
+        // ---- VENTES ----
+        Route::resource('ventes', VenteController::class)
+             ->middleware('role:admin|superviseur');
 
-    // ---- RÉFÉRENTIEL : Espèces & Races ----
-    // Admin uniquement
-    Route::resource('especes', EspeceController::class)
-         ->middleware('role:admin');
+        // ---- VISITES ----
+        Route::resource('visites', VisiteController::class)
+             ->middleware('role:admin|superviseur');
+        Route::patch('visites/{visite}/confirmer', [VisiteController::class, 'confirmer'])
+             ->name('visites.confirmer')->middleware('role:admin');
+        Route::patch('visites/{visite}/annuler', [VisiteController::class, 'annuler'])
+             ->name('visites.annuler')->middleware('role:admin|superviseur');
+        Route::patch('visites/{visite}/effectuee', [VisiteController::class, 'marquerEffectuee'])
+             ->name('visites.effectuee')->middleware('role:admin');
+        Route::get('visites/planning/pdf', [VisiteController::class, 'exportPlanningPdf'])
+             ->name('visites.planning.pdf')->middleware('role:admin');
 
-    // ---- EMPLOYÉS ----
-    Route::resource('employes', EmployeController::class)
-         ->middleware('role:admin');
+        // ---- DEMANDES ----
+        Route::resource('demandes', DemandeController::class)
+             ->middleware('role:admin|superviseur');
+        Route::patch('demandes/{demande}/prendre-en-charge', [DemandeController::class, 'prendreEnCharge'])
+             ->name('demandes.prendreEnCharge')->middleware('role:admin|superviseur');
+        Route::patch('demandes/{demande}/cloturer', [DemandeController::class, 'cloturer'])
+             ->name('demandes.cloturer')->middleware('role:admin');
 
-    // ---- UTILISATEURS ----
-    Route::resource('users', UserController::class)
-         ->middleware('role:admin');
+        // ---- ORDRES DE MISSION ----
+        Route::resource('missions', OrdreMissionController::class)
+             ->middleware('role:admin');
+        Route::patch('missions/{mission}/effectuee', [OrdreMissionController::class, 'marquerEffectue'])
+             ->name('missions.effectuee')->middleware('role:admin');
 
-    // ---- NOTIFICATIONS ----
-    Route::get('/notifications', function () {
-        $notifications = auth()->user()->notifications()->paginate(20);
-        auth()->user()->unreadNotifications->markAsRead();
-        return view('admin.notifications', compact('notifications'));
-    })->name('notifications');
+        // ---- ESPÈCES ----
+        Route::resource('especes', EspeceController::class)
+             ->middleware('role:admin');
+
+        // ---- EMPLOYÉS ----
+        Route::resource('employes', EmployeController::class)
+             ->middleware('role:admin');
+
+        // ---- UTILISATEURS ----
+        Route::resource('users', UserController::class)
+             ->middleware('role:admin');
+
+        // ---- NOTIFICATIONS ----
+        Route::get('/notifications', function () {
+            $notifications = auth()->user()->notifications()->paginate(20);
+            auth()->user()->unreadNotifications->markAsRead();
+            return view('admin.notifications', compact('notifications'));
+        })->name('notifications');
+    });
 });
-
-require __DIR__.'/auth.php';
