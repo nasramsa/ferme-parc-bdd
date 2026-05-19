@@ -11,7 +11,7 @@
     <div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md">
 
         <div class="text-center mb-8">
-            <div class="text-5xl mb-3">🐾</div>
+            <div class="text-5xl mb-3"><img src="{{ asset('images/bdd.jpg') }}" alt="Ferme Parc BDD" class="h-10 w-auto mx-auto"></div>
             <h1 class="text-2xl font-bold text-gray-800">Ferme Parc BDD</h1>
             <p class="text-gray-500 text-sm mt-1">Espace de gestion — Accès réservé</p>
         </div>

@@ -4,28 +4,61 @@
 @section('content')
 
 <div class="mb-6">
-    <a href="{{ route('admin.animaux.show', $animal) }}" class="text-gray-500 text-sm hover:underline">← Retour</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">Modifier — {{ $animal->nom ?? $animal->espece->nom }}</h1>
+    <a href="{{ route('admin.animaux.show', $animal->id) }}"
+       class="text-gray-500 text-sm hover:underline">← Retour</a>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">
+        Modifier — {{ $animal->nom ?? $animal->espece->nom ?? 'Animal' }}
+    </h1>
 </div>
 
-<form method="POST" action="{{ route('admin.animaux.update', $animal) }}"
+<form method="POST" action="{{ route('admin.animaux.update', $animal->id) }}"
+      enctype="multipart/form-data"
       class="bg-white rounded-xl shadow p-6 max-w-2xl">
-    @csrf
-    @method('PUT')
+    @csrf @method('PUT')
 
     @if($errors->any())
     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
         <ul class="list-disc list-inside">
-            @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
+            @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
         </ul>
     </div>
     @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
+        {{-- Photo principale --}}
+        <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+                Photo principale
+            </label>
+            <div class="flex items-center gap-4">
+                <div class="w-32 h-32 rounded-xl bg-green-50 border-2 border-dashed border-green-300
+                            flex items-center justify-center overflow-hidden">
+                    @php $photoPrincipale = $animal->medias->where('est_principale', true)->first(); @endphp
+                    @if($photoPrincipale)
+                        <img id="preview-img"
+                             src="{{ Storage::url($photoPrincipale->path) }}"
+                             alt="" class="w-full h-full object-cover">
+                    @else
+                        <span id="preview-placeholder" class="text-4xl">🐾</span>
+                        <img id="preview-img" src="" alt=""
+                             class="hidden w-full h-full object-cover">
+                    @endif
+                </div>
+                <div>
+                    <input type="file" name="photo" id="photo-input"
+                           accept="image/*" class="text-sm text-gray-500">
+                    <p class="text-xs text-gray-400 mt-1">
+                        Laisser vide pour garder la photo actuelle
+                    </p>
+                </div>
+            </div>
+        </div>
+
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
-            <input type="text" name="nom" value="{{ old('nom', $animal->nom) }}"
+            <input type="text" name="nom"
+                   value="{{ old('nom', $animal->nom) }}"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
@@ -34,7 +67,8 @@
             <select name="categorie_id" id="categorie_id" required
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
                 @foreach($categories as $cat)
-                    <option value="{{ $cat->id }}" {{ $animal->categorie_id == $cat->id ? 'selected' : '' }}>
+                    <option value="{{ $cat->id }}"
+                            {{ $animal->categorie_id == $cat->id ? 'selected' : '' }}>
                         {{ $cat->nom }}
                     </option>
                 @endforeach
@@ -59,7 +93,7 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">Race</label>
             <select name="race_id" id="race_id"
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
-                <option value="">Aucune race spécifiée</option>
+                <option value="">Aucune race</option>
                 @foreach($especes as $espece)
                     @foreach($espece->races as $race)
                         <option value="{{ $race->id }}"
@@ -85,7 +119,8 @@
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Date d'entrée *</label>
             <input type="date" name="date_entree"
-                   value="{{ old('date_entree', $animal->date_entree->format('Y-m-d')) }}" required
+                   value="{{ old('date_entree', $animal->date_entree->format('Y-m-d')) }}"
+                   required
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
@@ -96,11 +131,13 @@
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
-        <div class="flex items-center gap-2 mt-4">
-            <input type="checkbox" name="disponible_vitrine" value="1" id="vitrine"
-                   {{ $animal->disponible_vitrine ? 'checked' : '' }}
+        <div class="md:col-span-2 flex items-center gap-2 mt-2">
+            <input type="checkbox" name="disponible_vitrine" value="1"
+                   id="vitrine" {{ $animal->disponible_vitrine ? 'checked' : '' }}
                    class="rounded border-gray-300 text-green-600">
-            <label for="vitrine" class="text-sm text-gray-700">Publier sur la vitrine</label>
+            <label for="vitrine" class="text-sm text-gray-700">
+                Publier sur la vitrine publique
+            </label>
         </div>
 
     </div>
@@ -110,11 +147,28 @@
                 class="bg-green-700 text-white px-6 py-2 rounded-lg hover:bg-green-800 text-sm">
             Enregistrer les modifications
         </button>
-        <a href="{{ route('admin.animaux.show', $animal) }}"
-           class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200 text-sm">
+        <a href="{{ route('admin.animaux.show', $animal->id) }}"
+           class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg text-sm">
             Annuler
         </a>
     </div>
 </form>
+
+<script>
+document.getElementById('photo-input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const placeholder = document.getElementById('preview-placeholder');
+            if (placeholder) placeholder.classList.add('hidden');
+            const img = document.getElementById('preview-img');
+            img.src = e.target.result;
+            img.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
 
 @endsection

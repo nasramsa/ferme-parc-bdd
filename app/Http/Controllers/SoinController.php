@@ -19,11 +19,14 @@ class SoinController extends Controller
 
     public function create(Request $request)
     {
-        // Pré-sélectionne l'animal si on vient de sa fiche
-        $animaux        = Animal::orderBy('nom')->get();
-        $animalSelectionne = $request->get('animal_id');
+    // Pré-sélectionne l'animal si on vient de sa fiche
+    $animaux           = Animal::orderBy('nom')->get();
+    $animalSelectionne = $request->get('animal_id');
+    $soins             = Soin::with(['animal.espece', 'user'])
+                             ->latest('date')
+                             ->get();
 
-        return view('admin.soins.create', compact('animaux', 'animalSelectionne'));
+    return view('admin.soins.create', compact('animaux', 'animalSelectionne', 'soins'));
     }
 
     public function store(Request $request)

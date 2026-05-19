@@ -1,5 +1,4 @@
 <?php
-// app/Http/Controllers/AnimalController.php
 
 namespace App\Http\Controllers;
 
@@ -7,17 +6,17 @@ use App\Models\Animal;
 use App\Models\Categorie;
 use App\Models\Espece;
 use App\Models\Race;
+use App\Models\Media;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AnimalController extends Controller
 {
     public function index(Request $request)
     {
-        // with() charge les relations en une seule requête — évite le problème N+1
         $query = Animal::with('espece', 'race', 'categorie');
 
-        // Filtres dynamiques
         if ($request->filled('categorie')) {
             $query->where('categorie_id', $request->categorie);
         }
@@ -26,8 +25,10 @@ class AnimalController extends Controller
         }
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->whereHas('espece', fn($q) => $q->where('nom', 'like', "%{$search}%"))
-                  ->orWhere('nom', 'like', "%{$search}%");
+            $query->where(function($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%")
+                  ->orWhereHas('espece', fn($q) => $q->where('nom', 'like', "%{$search}%"));
+            });
         }
 
         $animaux    = $query->latest()->paginate(15);
@@ -38,10 +39,8 @@ class AnimalController extends Controller
 
     public function create()
     {
-        // Charge les espèces groupées par catégorie pour les selects dépendants
-        $categories = Categorie::with('especes.races')->get();
+        $categories = Categorie::all();
         $especes    = Espece::with('races')->get();
-
         return view('admin.animaux.create', compact('categories', 'especes'));
     }
 
@@ -55,13 +54,26 @@ class AnimalController extends Controller
             'sexe'               => 'required|in:male,femelle,inconnu',
             'date_entree'        => 'required|date',
             'pays_origine'       => 'nullable|string|max:100',
-            'disponible_vitrine' => 'boolean',
+            'disponible_vitrine' => 'nullable|boolean',
+            'photo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        // Statut par défaut à la création : disponible
-        $validated['statut'] = 'disponible';
+        $validated['statut']             = 'disponible';
+        $validated['disponible_vitrine'] = $request->has('disponible_vitrine');
 
-        Animal::create($validated);
+        $animal = Animal::create($validated);
+
+        // Upload photo principale si fournie
+        if ($request->hasFile('photo')) {
+            $path = $request->file('photo')->store('animaux', 'public');
+            $animal->medias()->create([
+                'type'           => 'photo',
+                'path'           => $path,
+                'entite_type'    => Animal::class,
+                'entite_id'      => $animal->id,
+                'est_principale' => true,
+            ]);
+        }
 
         return redirect()->route('admin.animaux.index')
                          ->with('success', 'Animal ajouté avec succès.');
@@ -69,17 +81,21 @@ class AnimalController extends Controller
 
     public function show(Animal $animal)
     {
-        // Charge toutes les relations utiles pour la fiche complète
-        $animal->load('soins.user', 'espece.categorie', 'race', 'vente.client', 'medias');
-
+        $animal->load([
+            'soins.user',
+            'espece.categorie',
+            'race',
+            'vente.client',
+            'medias'
+        ]);
         return view('admin.animaux.show', compact('animal'));
     }
 
     public function edit(Animal $animal)
     {
-        $categories = Categorie::with('especes.races')->get();
+        $animal->load('espece', 'race', 'categorie');
+        $categories = Categorie::all();
         $especes    = Espece::with('races')->get();
-
         return view('admin.animaux.edit', compact('animal', 'categories', 'especes'));
     }
 
@@ -93,24 +109,55 @@ class AnimalController extends Controller
             'sexe'               => 'required|in:male,femelle,inconnu',
             'date_entree'        => 'required|date',
             'pays_origine'       => 'nullable|string|max:100',
-            'disponible_vitrine' => 'boolean',
+            'disponible_vitrine' => 'nullable|boolean',
+            'photo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
+
+        $validated['disponible_vitrine'] = $request->has('disponible_vitrine');
 
         $animal->update($validated);
 
+        // Nouvelle photo principale
+        if ($request->hasFile('photo')) {
+            // Supprime l'ancienne photo principale
+            $ancienne = $animal->medias()
+                               ->where('est_principale', true)
+                               ->first();
+            if ($ancienne) {
+                Storage::disk('public')->delete($ancienne->path);
+                $ancienne->delete();
+            }
+
+            $path = $request->file('photo')->store('animaux', 'public');
+            $animal->medias()->create([
+                'type'           => 'photo',
+                'path'           => $path,
+                'entite_type'    => Animal::class,
+                'entite_id'      => $animal->id,
+                'est_principale' => true,
+            ]);
+        }
+
         return redirect()->route('admin.animaux.show', $animal)
-                         ->with('success', 'Fiche mise à jour.');
+                         ->with('success', 'Animal mis à jour.');
     }
 
     public function destroy(Animal $animal)
     {
+        // Supprime les médias liés
+        foreach ($animal->medias as $media) {
+            if (!str_starts_with($media->path, 'http')) {
+                Storage::disk('public')->delete($media->path);
+            }
+            $media->delete();
+        }
+
         $animal->delete();
 
         return redirect()->route('admin.animaux.index')
                          ->with('success', 'Animal supprimé.');
     }
 
-    // Met à jour le statut d'un animal (vendu, en_soin, decede, sur_commande)
     public function updateStatut(Request $request, Animal $animal)
     {
         $request->validate([
@@ -122,7 +169,6 @@ class AnimalController extends Controller
         return back()->with('success', 'Statut mis à jour.');
     }
 
-    // Active ou désactive la visibilité sur la vitrine publique
     public function toggleVitrine(Animal $animal)
     {
         if ($animal->disponible_vitrine) {
@@ -132,18 +178,14 @@ class AnimalController extends Controller
             $animal->publierSurVitrine();
             $message = 'Animal publié sur la vitrine.';
         }
-
         return back()->with('success', $message);
     }
 
-    // Génère et télécharge la fiche PDF de l'animal
     public function exportPdf(Animal $animal)
     {
         $animal->load('soins.user', 'espece.categorie', 'race', 'medias');
-
         $pdf = Pdf::loadView('admin.animaux.fiche-pdf', compact('animal'))
                   ->setPaper('a4', 'portrait');
-
         return $pdf->download("fiche-animal-{$animal->id}.pdf");
     }
 }

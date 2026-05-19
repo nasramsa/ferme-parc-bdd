@@ -39,9 +39,9 @@
             @forelse($animauxEnVedette as $animal)
             <a href="{{ route('vitrine.animal', $animal) }}"
                class="group bg-white rounded-2xl shadow hover:shadow-xl transition-all overflow-hidden">
-                @if($animal->photoPrincipale->first())
+                @if($animal->medias->first())
                     <div class="overflow-hidden h-52">
-                        <img src="{{ $animal->photoPrincipale->first()->getUrl() }}"
+                        <img src="{{ $animal->medias->first()->getUrl() }}"
                              alt="{{ $animal->espece->nom }}"
                              class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>

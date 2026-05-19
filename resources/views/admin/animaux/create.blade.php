@@ -4,39 +4,65 @@
 @section('content')
 
 <div class="mb-6">
-    <a href="{{ route('admin.animaux.index') }}" class="text-gray-500 text-sm hover:underline">← Retour</a>
+    <a href="{{ route('admin.animaux.index') }}"
+       class="text-gray-500 text-sm hover:underline">← Retour</a>
     <h1 class="text-2xl font-bold text-gray-800 mt-2">Ajouter un animal</h1>
 </div>
 
 <form method="POST" action="{{ route('admin.animaux.store') }}"
+      enctype="multipart/form-data"
       class="bg-white rounded-xl shadow p-6 max-w-2xl">
     @csrf
 
     @if($errors->any())
     <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
         <ul class="list-disc list-inside">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
+            @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
         </ul>
     </div>
     @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
+        {{-- Photo principale --}}
+        <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+                Photo principale
+            </label>
+            <div class="flex items-center gap-4">
+                <div class="w-32 h-32 rounded-xl bg-green-50 border-2 border-dashed border-green-300
+                            flex items-center justify-center overflow-hidden" id="preview-box">
+                    <span id="preview-placeholder" class="text-4xl">🐾</span>
+                    <img id="preview-img" src="" alt=""
+                         class="hidden w-full h-full object-cover">
+                </div>
+                <div>
+                    <input type="file" name="photo" id="photo-input"
+                           accept="image/*"
+                           class="text-sm text-gray-500">
+                    <p class="text-xs text-gray-400 mt-1">JPG, PNG, WEBP — max 5MB</p>
+                </div>
+            </div>
+        </div>
+
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Nom (optionnel)</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nom (optionnel)
+            </label>
             <input type="text" name="nom" value="{{ old('nom') }}"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Catégorie *</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Catégorie *
+            </label>
             <select name="categorie_id" id="categorie_id" required
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
                 <option value="">Sélectionner...</option>
                 @foreach($categories as $cat)
-                    <option value="{{ $cat->id }}" {{ old('categorie_id') == $cat->id ? 'selected' : '' }}>
+                    <option value="{{ $cat->id }}"
+                            {{ old('categorie_id') == $cat->id ? 'selected' : '' }}>
                         {{ $cat->nom }}
                     </option>
                 @endforeach
@@ -59,10 +85,10 @@
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Race (optionnel)</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Race</label>
             <select name="race_id" id="race_id"
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
-                <option value="">Sélectionner une espèce d'abord</option>
+                <option value="">Aucune race / Sélectionner une espèce</option>
                 @foreach($especes as $espece)
                     @foreach($espece->races as $race)
                         <option value="{{ $race->id }}"
@@ -88,21 +114,25 @@
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Date d'entrée *</label>
-            <input type="date" name="date_entree" value="{{ old('date_entree') }}" required
+            <input type="date" name="date_entree"
+                   value="{{ old('date_entree') }}" required
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Pays d'origine</label>
-            <input type="text" name="pays_origine" value="{{ old('pays_origine') }}"
+            <input type="text" name="pays_origine"
+                   value="{{ old('pays_origine') }}"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
-        <div class="flex items-center gap-2 mt-4">
-            <input type="checkbox" name="disponible_vitrine" value="1" id="vitrine"
-                   {{ old('disponible_vitrine') ? 'checked' : '' }}
+        <div class="md:col-span-2 flex items-center gap-2 mt-2">
+            <input type="checkbox" name="disponible_vitrine" value="1"
+                   id="vitrine" {{ old('disponible_vitrine') ? 'checked' : '' }}
                    class="rounded border-gray-300 text-green-600">
-            <label for="vitrine" class="text-sm text-gray-700">Publier sur la vitrine publique</label>
+            <label for="vitrine" class="text-sm text-gray-700">
+                Publier sur la vitrine publique
+            </label>
         </div>
 
     </div>
@@ -113,34 +143,54 @@
             Enregistrer
         </button>
         <a href="{{ route('admin.animaux.index') }}"
-           class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200 text-sm">
+           class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg text-sm">
             Annuler
         </a>
     </div>
 </form>
 
-{{-- Script selects dépendants Catégorie → Espèce → Race --}}
 <script>
-document.getElementById('categorie_id').addEventListener('change', function () {
+// Prévisualisation photo
+document.getElementById('photo-input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('preview-placeholder').classList.add('hidden');
+            const img = document.getElementById('preview-img');
+            img.src = e.target.result;
+            img.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Selects dépendants Catégorie → Espèce → Race
+document.getElementById('categorie_id').addEventListener('change', function() {
     const categorieId = this.value;
     const especeSelect = document.getElementById('espece_id');
     const raceSelect   = document.getElementById('race_id');
 
-    // Filtre les espèces selon la catégorie
     Array.from(especeSelect.options).forEach(opt => {
-        opt.hidden = opt.value && opt.dataset.categorie !== categorieId;
+        if (opt.value === '') return;
+        opt.hidden = opt.dataset.categorie !== categorieId;
     });
     especeSelect.value = '';
-    raceSelect.innerHTML = '<option value="">Sélectionner une espèce d\'abord</option>';
+
+    Array.from(raceSelect.options).forEach(opt => {
+        if (opt.value === '') return;
+        opt.hidden = true;
+    });
+    raceSelect.value = '';
 });
 
-document.getElementById('espece_id').addEventListener('change', function () {
+document.getElementById('espece_id').addEventListener('change', function() {
     const especeId = this.value;
     const raceSelect = document.getElementById('race_id');
 
-    // Filtre les races selon l'espèce
     Array.from(raceSelect.options).forEach(opt => {
-        opt.hidden = opt.value && opt.dataset.espece !== especeId;
+        if (opt.value === '') return;
+        opt.hidden = opt.dataset.espece !== especeId;
     });
     raceSelect.value = '';
 });

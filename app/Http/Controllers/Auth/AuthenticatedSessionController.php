@@ -43,7 +43,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        // redirige vers la vitrine après déconnexion - pas vers /login
-        return redirect('accueil');
+        // redirige vers vers /login
+        return redirect('/admin/login');
     }
 }

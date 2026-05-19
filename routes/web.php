@@ -15,6 +15,7 @@ use App\Http\Controllers\EspeceController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VitrineController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategorieController;
 
 // =============================================
 // VITRINE PUBLIQUE — sans connexion requise
@@ -36,11 +37,11 @@ Route::get('/login', function () {
 Route::prefix('admin')->name('admin.')->group(function () {
 
     // Pages auth accessibles sans connexion
-    Route::middleware('guest')->group(function () {
+    //Route::middleware('guest')->group(function () {
         Route::get('/login', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'create'])
              ->name('login');
         Route::post('/login', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'store']);
-    });
+    //});
 
     Route::post('/logout', [App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'destroy'])
          ->name('logout');
@@ -63,6 +64,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
              ->middleware('role:admin');
         Route::get('animaux/{animal}/pdf', [AnimalController::class, 'exportPdf'])
              ->name('animaux.pdf');
+
+        Route::resource('categories', CategorieController::class)
+               ->middleware('role:admin');
 
         // ---- MÉDIAS ----
         Route::post('animaux/{animal}/medias', [MediaController::class, 'store'])

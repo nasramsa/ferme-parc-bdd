@@ -15,7 +15,11 @@ class VitrineController extends Controller
         // Affiche quelques animaux en vedette sur la vitrine
         $animauxEnVedette = Animal::where('disponible_vitrine', true)
                                    ->where('statut', 'disponible')
-                                   ->with('espece', 'photoPrincipale')
+                                   ->with([
+                                        'espece',
+                                        'medias' => fn($q) => $q->where('type', 'photo')
+                                                                ->where('est_principale', true)
+                                   ])
                                    ->take(6)
                                    ->get();
 
@@ -31,7 +35,12 @@ class VitrineController extends Controller
     {
         $query = Animal::where('disponible_vitrine', true)
                        ->where('statut', 'disponible')
-                       ->with('espece', 'race', 'photoPrincipale');
+                       ->with([
+                        'espece',
+                        'race',
+                        'medias' => fn($q) => $q->where('type', 'photo')
+                                                ->where('est_principale', true)
+                       ]);
 
         if ($request->filled('categorie')) {
             $query->where('categorie_id', $request->categorie);
@@ -49,7 +58,12 @@ class VitrineController extends Controller
         // Vérifie que l'animal est bien public
         abort_unless($animal->disponible_vitrine, 404);
 
-        $animal->load('espece.categorie', 'race', 'medias');
+        $animal->load([
+            'espece.categorie',
+            'race',
+            'medias' => fn($q) => $q->where('type', 'photo')
+                                    ->orWhere('type', 'video')
+        ]);
 
         return view('vitrine.animal', compact('animal'));
     }

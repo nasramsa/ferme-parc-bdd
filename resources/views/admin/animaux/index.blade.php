@@ -35,7 +35,8 @@
            placeholder="Rechercher..."
            class="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
     <button type="submit" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm">Filtrer</button>
-    <a href="{{ route('admin.animaux.index') }}" class="text-gray-500 px-3 py-2 text-sm hover:underline">Réinitialiser</a>
+    <a href="{{ route('admin.animaux.index') }}"
+       class="text-gray-500 px-3 py-2 text-sm hover:underline">Réinitialiser</a>
 </form>
 
 {{-- Tableau --}}
@@ -64,11 +65,11 @@
                 <td class="px-4 py-3">
                     @php
                         $couleurs = [
-                            'disponible'  => 'bg-green-100 text-green-700',
-                            'vendu'       => 'bg-gray-100 text-gray-600',
-                            'en_soin'     => 'bg-yellow-100 text-yellow-700',
-                            'decede'      => 'bg-red-100 text-red-700',
-                            'sur_commande'=> 'bg-blue-100 text-blue-700',
+                            'disponible'   => 'bg-green-100 text-green-700',
+                            'vendu'        => 'bg-gray-100 text-gray-600',
+                            'en_soin'      => 'bg-yellow-100 text-yellow-700',
+                            'decede'       => 'bg-red-100 text-red-700',
+                            'sur_commande' => 'bg-blue-100 text-blue-700',
                         ];
                         $couleur = $couleurs[$animal->statut] ?? 'bg-gray-100 text-gray-600';
                     @endphp
@@ -79,18 +80,32 @@
                 <td class="px-4 py-3">
                     {{ $animal->disponible_vitrine ? '✅' : '❌' }}
                 </td>
-                <td class="px-4 py-3 flex gap-2">
-                    <a href="{{ route('admin.animaux.show', $animal) }}"
-                       class="text-blue-600 hover:underline text-xs">Voir</a>
-                    @role('admin|superviseur')
-                    <a href="{{ route('admin.animaux.edit', $animal) }}"
-                       class="text-yellow-600 hover:underline text-xs">Modifier</a>
-                    @endrole
+                <td class="px-4 py-3">
+                    <div class="flex gap-2">
+                        <a href="{{ route('admin.animaux.show', $animal->id) }}"
+                           class="text-blue-600 hover:underline text-xs">Voir</a>
+                        @role('admin|superviseur')
+                        <a href="{{ route('admin.animaux.edit', $animal->id) }}"
+                           class="text-yellow-600 hover:underline text-xs">Modifier</a>
+                        @endrole
+                        @role('admin')
+                        <form method="POST"
+                              action="{{ route('admin.animaux.destroy', $animal->id) }}"
+                              onsubmit="return confirm('Supprimer cet animal ?')">
+                            @csrf @method('DELETE')
+                            <button class="text-red-600 hover:underline text-xs">
+                                Supprimer
+                            </button>
+                        </form>
+                        @endrole
+                    </div>
                 </td>
             </tr>
             @empty
             <tr>
-                <td colspan="8" class="px-4 py-8 text-center text-gray-400">Aucun animal trouvé.</td>
+                <td colspan="8" class="px-4 py-8 text-center text-gray-400">
+                    Aucun animal trouvé.
+                </td>
             </tr>
             @endforelse
         </tbody>

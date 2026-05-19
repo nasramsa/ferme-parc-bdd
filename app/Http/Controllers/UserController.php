@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
@@ -28,18 +29,25 @@ class UserController extends Controller
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
             'role'     => 'required|exists:roles,name',
+            'photo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('users', 'public');
+        }
 
         $user = User::create([
             'name'     => $validated['name'],
             'email'    => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'photo'    => $photoPath,
         ]);
 
         $user->assignRole($validated['role']);
 
         return redirect()->route('admin.users.index')
-                         ->with('success', 'Utilisateur créé.');
+                         ->with('success', 'Utilisateur créé avec succès.');
     }
 
     public function show(User $user)
@@ -61,19 +69,25 @@ class UserController extends Controller
             'email'    => 'required|email|unique:users,email,' . $user->id,
             'password' => 'nullable|min:8|confirmed',
             'role'     => 'required|exists:roles,name',
+            'photo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $user->update([
-            'name'  => $validated['name'],
-            'email' => $validated['email'],
-        ]);
-
-        // Ne change le mot de passe que s'il est fourni
-        if (!empty($validated['password'])) {
-            $user->update(['password' => Hash::make($validated['password'])]);
+        // Photo
+        if ($request->hasFile('photo')) {
+            if ($user->photo) {
+                Storage::disk('public')->delete($user->photo);
+            }
+            $user->photo = $request->file('photo')->store('users', 'public');
         }
 
-        // Synchronise le rôle
+        $user->name  = $validated['name'];
+        $user->email = $validated['email'];
+
+        if (!empty($validated['password'])) {
+            $user->password = Hash::make($validated['password']);
+        }
+
+        $user->save();
         $user->syncRoles([$validated['role']]);
 
         return redirect()->route('admin.users.show', $user)
@@ -82,9 +96,12 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
-        // Empêche de supprimer son propre compte
         if ($user->id === auth()->id()) {
             return back()->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
+        }
+
+        if ($user->photo) {
+            Storage::disk('public')->delete($user->photo);
         }
 
         $user->delete();
