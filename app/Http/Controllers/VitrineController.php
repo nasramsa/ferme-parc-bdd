@@ -7,6 +7,7 @@ use App\Models\Animal;
 use App\Models\Categorie;
 use App\Models\Faq;
 use App\Models\Galerie;
+use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 
 class VitrineController extends Controller
@@ -85,16 +86,20 @@ class VitrineController extends Controller
     // Traite le formulaire de contact
     public function envoyerContact(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nom'     => 'required|string|max:100',
             'email'   => 'required|email',
             'message' => 'required|string|max:1000',
         ]);
 
-        // Ici tu peux envoyer un email ou enregistrer la demande
-        // Mail::to('contact@ferme-bdd.com')->send(new ContactRecu($request->all()));
+        // Enregistre le message dans la base de données
+        $contact = ContactMessage::create($validated);
 
-        return back()->with('success', 'Message envoyé. Nous vous répondrons sous 48h.');
+        // TODO: Envoyer un email à contact@ferme-bdd.com
+        // Mail::to('contact@ferme-bdd.com')->send(new ContactRecu($validated));
+        // Mail::to($validated['email'])->send(new ConfirmationContact());
+
+        return back()->with('success', 'Message envoyé avec succès. Nous vous répondrons sous 48h.');
     }
 
     // Page FAQ publique groupée par catégorie

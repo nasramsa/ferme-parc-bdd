@@ -183,7 +183,8 @@
     <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-base font-semibold text-gray-800 flex items-center gap-2">
-                <span>🚗</span> Missions planifiées
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Missions planifiées
             </h2>
             <a href="{{ route('admin.missions.index') }}" class="text-green-700 text-xs hover:underline font-medium">Voir tout →</a>
         </div>

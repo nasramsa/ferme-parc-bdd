@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">🗂️ Catégories</h1>
+    <h1 class="text-2xl font-bold text-gray-800">Catégories</h1>
     <a href="{{ route('admin.categories.create') }}"
        class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 text-sm">
         + Ajouter une catégorie
