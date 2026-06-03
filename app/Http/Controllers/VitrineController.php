@@ -7,7 +7,6 @@ use App\Models\Animal;
 use App\Models\Categorie;
 use App\Models\Faq;
 use App\Models\Galerie;
-use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 
 class VitrineController extends Controller
@@ -92,10 +91,7 @@ class VitrineController extends Controller
             'message' => 'required|string|max:1000',
         ]);
 
-        // Enregistre le message dans la base de données
-        $contact = ContactMessage::create($validated);
-
-        // TODO: Envoyer un email à contact@ferme-bdd.com
+        // TODO: Implémenter système de contact (mail ou WhatsApp)
         // Mail::to('contact@ferme-bdd.com')->send(new ContactRecu($validated));
         // Mail::to($validated['email'])->send(new ConfirmationContact());
 

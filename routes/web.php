@@ -14,7 +14,6 @@ use App\Http\Controllers\OrdreMissionController;
 use App\Http\Controllers\EspeceController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VitrineController;
-use App\Http\Controllers\ContactMessageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\FaqController;
@@ -123,15 +122,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
              ->name('demandes.cloturer')->middleware('role:admin');
 
 
-        // ---- A PROPOS & GALERIE & CONTACT (back-office) ----
-        Route::get('contact', [ContactMessageController::class, 'index'])
-             ->name('contact.index')->middleware('role:admin');
-        Route::get('contact/{message}', [ContactMessageController::class, 'show'])
-             ->name('contact.show')->middleware('role:admin');
-        Route::patch('contact/{message}/traite', [ContactMessageController::class, 'markProcessed'])
-             ->name('contact.processed')->middleware('role:admin');
-        Route::delete('contact/{message}', [ContactMessageController::class, 'destroy'])
-             ->name('contact.destroy')->middleware('role:admin');
+        // ---- A PROPOS & GALERIE (back-office) ----
 
         Route::resource('apropos', AProposController::class)
              ->middleware('role:admin');
