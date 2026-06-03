@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Animal;
 use App\Models\Categorie;
+use App\Models\Faq;
+use App\Models\Galerie;
 use Illuminate\Http\Request;
 
 class VitrineController extends Controller
@@ -27,7 +29,13 @@ class VitrineController extends Controller
             $q->where('disponible_vitrine', true)->where('statut', 'disponible')
         ])->get();
 
-        return view('vitrine.accueil', compact('animauxEnVedette', 'categories'));
+        // Photos de galerie pour la section Notre Ferme
+        $galeries = Galerie::where('active', true)
+                           ->inRandomOrder()
+                           ->take(6)
+                           ->get();
+
+        return view('vitrine.accueil', compact('animauxEnVedette', 'categories', 'galeries'));
     }
 
     // Catalogue public des animaux disponibles
@@ -87,5 +95,12 @@ class VitrineController extends Controller
         // Mail::to('contact@ferme-bdd.com')->send(new ContactRecu($request->all()));
 
         return back()->with('success', 'Message envoyé. Nous vous répondrons sous 48h.');
+    }
+
+    // Page FAQ publique groupée par catégorie
+    public function faq()
+    {
+        $faqs = Faq::actives()->get()->groupBy('categorie');
+        return view('vitrine.faq', compact('faqs'));
     }
 }

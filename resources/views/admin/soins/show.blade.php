@@ -27,7 +27,7 @@
     <div class="mt-6 flex gap-3">
         <a href="{{ route('admin.soins.edit', $soin) }}"
            class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
-            ✏️ Modifier
+            Modifier
         </a>
     </div>
 </div>

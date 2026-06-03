@@ -14,7 +14,7 @@
     <div class="flex gap-2">
         <a href="{{ route('admin.employes.edit', $employe) }}"
            class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
-            ✏️ Modifier
+            Modifier
         </a>
         <form method="POST" action="{{ route('admin.employes.destroy', $employe) }}"
               onsubmit="return confirm('Supprimer cet employé ?')">

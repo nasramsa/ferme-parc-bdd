@@ -25,9 +25,9 @@
             <div><dt class="text-gray-500">État stock</dt>
                  <dd>
                      @if($produit->estStockBas())
-                         <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">⚠️ Stock bas</span>
+                         <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">Stock bas</span>
                      @else
-                         <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">✅ OK</span>
+                         <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">OK</span>
                      @endif
                  </dd>
             </div>
@@ -35,7 +35,7 @@
         <div class="mt-6 flex gap-3">
             <a href="{{ route('admin.produits.edit', $produit) }}"
                class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
-                ✏️ Modifier
+                📄 Modifier
             </a>
             <a href="{{ route('admin.mouvements.create') }}"
                class="bg-green-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-800">

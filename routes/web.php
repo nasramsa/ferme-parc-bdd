@@ -16,6 +16,11 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VitrineController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategorieController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\AProposController;
+use App\Http\Controllers\GalerieController;
+use App\Http\Controllers\ActivityLogController;
 
 // =============================================
 // VITRINE PUBLIQUE — sans connexion requise
@@ -25,6 +30,9 @@ Route::get('/nos-animaux', [VitrineController::class, 'animaux'])->name('vitrine
 Route::get('/nos-animaux/{animal}', [VitrineController::class, 'showAnimal'])->name('vitrine.animal');
 Route::get('/contact', [VitrineController::class, 'contact'])->name('vitrine.contact');
 Route::post('/contact', [VitrineController::class, 'envoyerContact'])->name('vitrine.contact.send');
+Route::get('/faq', [VitrineController::class, 'faq'])->name('vitrine.faq');
+Route::get('/a-propos', [AProposController::class, 'vitrine'])->name('vitrine.apropos');
+Route::get('/galerie', [GalerieController::class, 'vitrine'])->name('vitrine.galerie');
 
 // Redirige /login vers /admin/login — le visiteur ne voit jamais la page de connexion
 Route::get('/login', function () {
@@ -113,6 +121,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('demandes/{demande}/cloturer', [DemandeController::class, 'cloturer'])
              ->name('demandes.cloturer')->middleware('role:admin');
 
+
+        // ---- A PROPOS & GALERIE (back-office) ----
+        Route::resource('apropos', AProposController::class)
+             ->middleware('role:admin');
+        Route::get('galerie', [GalerieController::class, 'index'])
+             ->name('galerie.index')->middleware('role:admin');
+        Route::get('galerie/create', [GalerieController::class, 'create'])
+             ->name('galerie.create')->middleware('role:admin');
+        Route::post('galerie', [GalerieController::class, 'store'])
+             ->name('galerie.store')->middleware('role:admin');
+        Route::delete('galerie/{galerie}', [GalerieController::class, 'destroy'])
+             ->name('galerie.destroy')->middleware('role:admin');
+
         // ---- ORDRES DE MISSION ----
         Route::resource('missions', OrdreMissionController::class)
              ->middleware('role:admin');
@@ -137,5 +158,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
             auth()->user()->unreadNotifications->markAsRead();
             return view('admin.notifications', compact('notifications'));
         })->name('notifications');
+          Route::get('logs', [ActivityLogController::class, 'index'])
+               ->name('logs.index')
+               ->middleware('role:admin');
+        // ---- FAQ (back-office) ----
+        Route::resource('faqs', FaqController::class)->middleware('role:admin');
+
+        // ---- AGENDA ----
+        Route::get('/agenda', [AgendaController::class, 'index'])
+             ->name('agenda')
+             ->middleware('role:admin|superviseur');
     });
 });

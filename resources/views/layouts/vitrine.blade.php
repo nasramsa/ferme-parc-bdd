@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js"></script>
     <title>@yield('title', 'Ferme Parc BDD')</title>
     <meta name="description" content="@yield('description', 'Ferme Parc BDD - Bayakh, Sénégal')">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -19,9 +20,21 @@
                class="{{ request()->routeIs('accueil') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">
                 Accueil
             </a>
+            <a href="{{ route('vitrine.apropos') }}"
+               class="{{ request()->routeIs('vitrine.apropos') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">
+                À propos
+            </a>
+            <a href="{{ route('vitrine.galerie') }}"
+               class="{{ request()->routeIs('vitrine.galerie') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">
+                Galerie
+            </a>
             <a href="{{ route('vitrine.animaux') }}"
                class="{{ request()->routeIs('vitrine.animaux*') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">
                 Nos animaux
+            </a>
+            <a href="{{ route('vitrine.faq') }}"
+               class="{{ request()->routeIs('vitrine.faq') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">
+                FAQ
             </a>
             <a href="{{ route('vitrine.contact') }}"
                class="{{ request()->routeIs('vitrine.contact') ? 'text-green-300 font-medium' : 'hover:text-green-300' }}">

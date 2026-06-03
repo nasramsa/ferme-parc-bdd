@@ -36,7 +36,7 @@
                 <td class="px-4 py-3">{{ number_format($produit->prix, 0, ',', ' ') }} FCFA</td>
                 <td class="px-4 py-3">
                     @if($produit->estStockBas())
-                        <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">⚠️ Stock bas</span>
+                        <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-xs">Stock bas</span>
                     @else
                         <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">OK</span>
                     @endif

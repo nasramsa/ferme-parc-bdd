@@ -37,13 +37,14 @@
                     @php $photoPrincipale = $animal->medias->where('est_principale', true)->first(); @endphp
                     @if($photoPrincipale)
                         <img id="preview-img"
-                             src="{{ Storage::url($photoPrincipale->path) }}"
-                             alt="" class="w-full h-full object-cover">
+                             src="{{ asset('storage/' . $photoPrincipale->path) }}"
+                             alt="" class="w-full h-full object-cover"
+                             onerror="this.style.display='none'">
                     @else
                         <span id="preview-placeholder" class="text-4xl">🐾</span>
-                        <img id="preview-img" src="" alt=""
-                             class="hidden w-full h-full object-cover">
                     @endif
+                    <img id="preview-img" src="" alt=""
+                         class="hidden w-full h-full object-cover">
                 </div>
                 <div>
                     <input type="file" name="photo" id="photo-input"

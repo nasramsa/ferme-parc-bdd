@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Animal;
+use App\Models\ActivityLog;
 use App\Models\Categorie;
 use App\Models\Espece;
-use App\Models\Race;
 use App\Models\Media;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -15,7 +15,7 @@ class AnimalController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Animal::with('espece', 'race', 'categorie');
+        $query = Animal::with('espece', 'race', 'categorie', 'medias');
 
         if ($request->filled('categorie')) {
             $query->where('categorie_id', $request->categorie);
@@ -27,7 +27,9 @@ class AnimalController extends Controller
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('nom', 'like', "%{$search}%")
-                  ->orWhereHas('espece', fn($q) => $q->where('nom', 'like', "%{$search}%"));
+                  ->orWhereHas('espece', fn($q2) =>
+                      $q2->where('nom', 'like', "%{$search}%")
+                  );
             });
         }
 
@@ -54,7 +56,6 @@ class AnimalController extends Controller
             'sexe'               => 'required|in:male,femelle,inconnu',
             'date_entree'        => 'required|date',
             'pays_origine'       => 'nullable|string|max:100',
-            'disponible_vitrine' => 'nullable|boolean',
             'photo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
@@ -63,10 +64,9 @@ class AnimalController extends Controller
 
         $animal = Animal::create($validated);
 
-        // Upload photo principale si fournie
         if ($request->hasFile('photo')) {
             $path = $request->file('photo')->store('animaux', 'public');
-            $animal->medias()->create([
+            Media::create([
                 'type'           => 'photo',
                 'path'           => $path,
                 'entite_type'    => Animal::class,
@@ -74,6 +74,14 @@ class AnimalController extends Controller
                 'est_principale' => true,
             ]);
         }
+
+        $nomAnimal = $animal->nom ?? $animal->espece->nom;
+        ActivityLog::log(
+            'created',
+            "Animal créé: {$nomAnimal}",
+            'Animal',
+            $animal->id
+        );
 
         return redirect()->route('admin.animaux.index')
                          ->with('success', 'Animal ajouté avec succès.');
@@ -81,45 +89,51 @@ class AnimalController extends Controller
 
     public function show(Animal $animal)
     {
-        $animal->load([
-            'soins.user',
-            'espece.categorie',
-            'race',
-            'vente.client',
-            'medias'
-        ]);
-        return view('admin.animaux.show', compact('animal'));
+        try {
+            $animal->load([
+                'soins.user',
+                'espece',
+                'race',
+                'categorie',
+                'medias'
+            ]);
+            return view('admin.animaux.show', compact('animal'));
+        } catch (\Exception $e) {
+            return redirect()->route('admin.animaux.index')
+                           ->with('error', 'Erreur lors du chargement de l\'animal: ' . $e->getMessage());
+        }
     }
 
     public function edit(Animal $animal)
     {
-        $animal->load('espece', 'race', 'categorie');
-        $categories = Categorie::all();
-        $especes    = Espece::with('races')->get();
-        return view('admin.animaux.edit', compact('animal', 'categories', 'especes'));
+        try {
+            $animal->load('espece', 'race', 'categorie', 'medias');
+            $categories = Categorie::with('animaux')->get();
+            $especes    = Espece::with('races', 'categorie')->get();
+            return view('admin.animaux.edit', compact('animal', 'categories', 'especes'));
+        } catch (\Exception $e) {
+            return redirect()->route('admin.animaux.index')
+                           ->with('error', 'Erreur lors du chargement du formulaire: ' . $e->getMessage());
+        }
     }
 
     public function update(Request $request, Animal $animal)
     {
         $validated = $request->validate([
-            'nom'                => 'nullable|string|max:100',
-            'espece_id'          => 'required|exists:especes,id',
-            'race_id'            => 'nullable|exists:races,id',
-            'categorie_id'       => 'required|exists:categories,id',
-            'sexe'               => 'required|in:male,femelle,inconnu',
-            'date_entree'        => 'required|date',
-            'pays_origine'       => 'nullable|string|max:100',
-            'disponible_vitrine' => 'nullable|boolean',
-            'photo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'nom'          => 'nullable|string|max:100',
+            'espece_id'    => 'required|exists:especes,id',
+            'race_id'      => 'nullable|exists:races,id',
+            'categorie_id' => 'required|exists:categories,id',
+            'sexe'         => 'required|in:male,femelle,inconnu',
+            'date_entree'  => 'required|date',
+            'pays_origine' => 'nullable|string|max:100',
+            'photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $validated['disponible_vitrine'] = $request->has('disponible_vitrine');
-
         $animal->update($validated);
 
-        // Nouvelle photo principale
         if ($request->hasFile('photo')) {
-            // Supprime l'ancienne photo principale
             $ancienne = $animal->medias()
                                ->where('est_principale', true)
                                ->first();
@@ -127,9 +141,8 @@ class AnimalController extends Controller
                 Storage::disk('public')->delete($ancienne->path);
                 $ancienne->delete();
             }
-
             $path = $request->file('photo')->store('animaux', 'public');
-            $animal->medias()->create([
+            Media::create([
                 'type'           => 'photo',
                 'path'           => $path,
                 'entite_type'    => Animal::class,
@@ -138,24 +151,50 @@ class AnimalController extends Controller
             ]);
         }
 
-        return redirect()->route('admin.animaux.show', $animal)
+        $nomAnimal = $animal->nom ?? $animal->espece->nom;
+        ActivityLog::log(
+            'updated',
+            "Animal mis à jour: {$nomAnimal}",
+            'Animal',
+            $animal->id
+        );
+
+        return redirect()->route('admin.animaux.show', $animal->id)
                          ->with('success', 'Animal mis à jour.');
     }
 
     public function destroy(Animal $animal)
     {
-        // Supprime les médias liés
-        foreach ($animal->medias as $media) {
-            if (!str_starts_with($media->path, 'http')) {
-                Storage::disk('public')->delete($media->path);
+        try {
+            $nomAnimal = $animal->nom ?? ($animal->espece?->nom ?? 'Animal');
+            
+            // Supprime les fichiers media du storage
+            foreach ($animal->medias as $media) {
+                try {
+                    Storage::disk('public')->delete($media->path);
+                } catch (\Exception $e) {
+                    // Ignore les erreurs de suppression de fichiers (peut déjà ne pas exister)
+                    \Log::warning("Impossible de supprimer le fichier {$media->path}: " . $e->getMessage());
+                }
+                $media->delete();
             }
-            $media->delete();
+            
+            // Supprime l'animal (les soins seront supprimés en cascade, les ventes auront animal_id = null)
+            $animal->delete();
+
+            ActivityLog::log(
+                'deleted',
+                "Animal supprimé: {$nomAnimal}",
+                'Animal',
+                $animal->id
+            );
+
+            return redirect()->route('admin.animaux.index')
+                             ->with('success', 'Animal supprimé avec succès.');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.animaux.index')
+                             ->with('error', 'Erreur lors de la suppression de l\'animal: ' . $e->getMessage());
         }
-
-        $animal->delete();
-
-        return redirect()->route('admin.animaux.index')
-                         ->with('success', 'Animal supprimé.');
     }
 
     public function updateStatut(Request $request, Animal $animal)
@@ -163,22 +202,33 @@ class AnimalController extends Controller
         $request->validate([
             'statut' => 'required|in:disponible,vendu,en_soin,decede,sur_commande',
         ]);
+        $ancienStatut = $animal->statut;
+        $animal->update(['statut' => $request->statut]);
 
-        $animal->setStatut($request->statut);
+        ActivityLog::log(
+            'updated',
+            "Statut animal changé: {$ancienStatut} → {$request->statut}",
+            'Animal',
+            $animal->id
+        );
 
         return back()->with('success', 'Statut mis à jour.');
     }
 
     public function toggleVitrine(Animal $animal)
     {
-        if ($animal->disponible_vitrine) {
-            $animal->retirerDeLaVitrine();
-            $message = 'Animal retiré de la vitrine.';
-        } else {
-            $animal->publierSurVitrine();
-            $message = 'Animal publié sur la vitrine.';
-        }
-        return back()->with('success', $message);
+        $ancien = $animal->disponible_vitrine;
+        $animal->update(['disponible_vitrine' => !$animal->disponible_vitrine]);
+        $msg = $animal->disponible_vitrine ? 'Publié sur la vitrine.' : 'Retiré de la vitrine.';
+
+        ActivityLog::log(
+            'updated',
+            $animal->disponible_vitrine ? 'Animal publié sur la vitrine' : 'Animal retiré de la vitrine',
+            'Animal',
+            $animal->id
+        );
+
+        return back()->with('success', $msg);
     }
 
     public function exportPdf(Animal $animal)

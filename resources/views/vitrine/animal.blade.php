@@ -3,7 +3,7 @@
 
 @section('content')
 
-<div class="max-w-4xl mx-auto px-8 py-12">
+<div class="max-w-4xl mx-auto px-8 py-12" x-data="{ photoActuelle: '', lightboxOuvert: false }">
 
     <a href="{{ route('vitrine.animaux') }}"
        class="text-gray-500 text-sm hover:underline flex items-center gap-1 mb-6">
@@ -12,11 +12,12 @@
 
     <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
 
-        {{-- Photo principale --}}
+        {{-- Photo principale (cliquable) --}}
         @if($animal->photoPrincipale->first())
             <img src="{{ $animal->photoPrincipale->first()->getUrl() }}"
                  alt="{{ $animal->espece->nom }}"
-                 class="w-full h-80 object-cover">
+                 class="w-full h-80 object-cover cursor-pointer hover:opacity-90 transition"
+                 @click="photoActuelle = '{{ $animal->photoPrincipale->first()->getUrl() }}'; lightboxOuvert = true">
         @else
             <div class="w-full h-80 bg-green-50 flex items-center justify-center text-8xl">🐾</div>
         @endif
@@ -63,7 +64,9 @@
             <div class="grid grid-cols-3 gap-3 mb-8">
                 @foreach($animal->medias->where('type','photo') as $photo)
                 <img src="{{ $photo->getUrl() }}" alt=""
-                     class="w-full h-32 object-cover rounded-xl hover:opacity-90 transition cursor-pointer">
+                     class="w-full h-32 object-cover rounded-xl hover:opacity-90 transition cursor-pointer"
+                     @click="photoActuelle = '{{ $photo->getUrl() }}'; lightboxOuvert = true"
+                     title="Cliquez pour agrandir">
                 @endforeach
             </div>
             @endif
@@ -94,6 +97,33 @@
             </div>
 
         </div>
+    </div>
+</div>
+
+{{-- Lightbox pour agrandir les photos --}}
+<div x-show="lightboxOuvert" 
+     x-transition
+     @click.self="lightboxOuvert = false"
+     @keydown.escape="lightboxOuvert = false"
+     class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4"
+     style="display: none;">
+    
+    <div class="relative max-w-5xl w-full">
+        {{-- Image agrandie --}}
+        <img :src="photoActuelle" alt=""
+             class="w-full h-auto rounded-lg max-h-96">
+        
+        {{-- Bouton fermer --}}
+        <button @click="lightboxOuvert = false"
+                class="absolute top-4 right-4 bg-white rounded-full p-2 hover:bg-gray-200 transition z-10"
+                title="Fermer (Échap)">
+            <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        
+        {{-- Info en bas --}}
+        <p class="text-white text-sm text-center mt-4 opacity-75">Cliquez pour fermer ou appuyez sur Échap</p>
     </div>
 </div>
 

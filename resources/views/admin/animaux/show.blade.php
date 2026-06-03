@@ -16,23 +16,23 @@
         </p>
     </div>
     <div class="flex gap-2 flex-wrap">
-        <a href="{{ route('admin.animaux.pdf', $animal->id) }}"
+        <a href="{{ route('admin.animaux.pdf', $animal) }}"
            class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-800">
-            📄 PDF
+            PDF
         </a>
         @role('admin|superviseur')
-        <a href="{{ route('admin.animaux.edit', $animal->id) }}"
+        <a href="{{ route('admin.animaux.edit', $animal) }}"
            class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
-            ✏️ Modifier
+            Modifier
         </a>
         @endrole
         @role('admin')
         <form method="POST"
-              action="{{ route('admin.animaux.destroy', $animal->id) }}"
+              action="{{ route('admin.animaux.destroy', $animal) }}"
               onsubmit="return confirm('Supprimer cet animal définitivement ?')">
             @csrf @method('DELETE')
             <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700">
-                🗑️ Supprimer
+                Supprimer
             </button>
         </form>
         @endrole
@@ -48,9 +48,10 @@
         @php $photoPrincipale = $animal->medias->where('type','photo')->where('est_principale',true)->first(); @endphp
         @if($photoPrincipale)
         <div class="bg-white rounded-xl shadow overflow-hidden">
-            <img src="{{ Storage::url($photoPrincipale->path) }}"
+            <img src="{{ asset('storage/' . $photoPrincipale->path) }}"
                  alt="{{ $animal->nom ?? $animal->espece->nom }}"
-                 class="w-full h-64 object-cover">
+                 class="w-full h-64 object-cover"
+                 onerror="this.src='/images/placeholder-animal.jpg'">
         </div>
         @endif
 
@@ -212,7 +213,7 @@
             @if($photo->est_principale)
             <span class="absolute top-1 left-1 bg-green-600 text-white text-xs
                          px-2 py-0.5 rounded">
-                ⭐ Principale
+                Principale
             </span>
             @endif
             @role('admin')
@@ -224,7 +225,7 @@
                       action="{{ route('admin.medias.principale', $photo->id) }}">
                     @csrf @method('PATCH')
                     <button class="bg-green-600 text-white text-xs px-2 py-1 rounded">
-                        ⭐ Principale
+                        Principale
                     </button>
                 </form>
                 @endif
@@ -267,7 +268,7 @@
         </div>
         <button type="submit"
                 class="bg-green-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-800">
-            + Ajouter
+            Ajouter
         </button>
     </form>
     @endrole

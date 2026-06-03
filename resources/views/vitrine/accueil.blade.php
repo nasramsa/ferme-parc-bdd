@@ -105,6 +105,89 @@
     </div>
 </section>
 
+{{-- Notre Ferme — Paysages & Lieux --}}
+<section class="py-20 px-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800">Notre Ferme</h2>
+            <p class="text-gray-500 mt-2">Découvrez les paysages et installations de la Ferme Parc BDD</p>
+        </div>
+
+        @if($galeries->isNotEmpty())
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($galeries as $photo)
+            <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer h-64"
+                 onclick="ouvrirModalFerme('{{ $photo->getPhotoUrl() }}', '{{ addslashes($photo->titre ?? 'Notre Ferme') }}', '{{ addslashes($photo->description ?? '') }}')">
+                <img src="{{ $photo->getPhotoUrl() }}"
+                     alt="{{ $photo->titre ?? 'Photo galerie' }}"
+                     class="w-full h-full object-cover group-hover:scale-110 
+                            transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent
+                            opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div class="absolute bottom-0 left-0 right-0 p-4">
+                        @if($photo->titre)
+                        <p class="text-white font-medium text-sm">{{ $photo->titre }}</p>
+                        @endif
+                        @if($photo->description)
+                        <p class="text-gray-300 text-xs mt-1">{{ Str::limit($photo->description, 60) }}</p>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{{ route('vitrine.galerie') }}"
+               class="inline-block bg-green-700 text-white px-8 py-3 rounded-full 
+                      hover:bg-green-800 transition font-medium">
+                Voir toute la galerie →
+            </a>
+        </div>
+        @else
+        <p class="text-center text-gray-400 py-12">Galerie en cours de construction...</p>
+        @endif
+    </div>
+</section>
+
+{{-- Modal lightbox pour photos Notre Ferme --}}
+<div id="modalFerme" class="fixed inset-0 bg-black/90 z-50 hidden"
+     onclick="fermerModalFerme()">
+    <div class="absolute inset-0 flex items-center justify-center p-4"
+         onclick="event.stopPropagation()">
+        <div class="max-w-4xl w-full">
+            <button onclick="fermerModalFerme()"
+                    class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300">×</button>
+            <img id="modalFerme-img" src="" alt=""
+                 class="w-full max-h-screen object-contain rounded-xl">
+            <div class="mt-3 text-center">
+                <p id="modalFerme-titre" class="text-white font-medium"></p>
+                <p id="modalFerme-desc" class="text-gray-400 text-sm mt-1"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function ouvrirModalFerme(url, titre, desc) {
+    document.getElementById('modalFerme-img').src = url;
+    document.getElementById('modalFerme-titre').textContent = titre;
+    document.getElementById('modalFerme-desc').textContent = desc;
+    document.getElementById('modalFerme').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function fermerModalFerme() {
+    document.getElementById('modalFerme').classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
+// Fermer au clic sur Echap
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') fermerModalFerme();
+});
+</script>
+
 {{-- CTA Contact --}}
 <section class="py-20 px-8 bg-green-900 text-white text-center">
     <h2 class="text-3xl font-bold mb-4">Intéressé par un de nos animaux ?</h2>

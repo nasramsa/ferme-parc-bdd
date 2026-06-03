@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Créer Placeholders</title>
+</head>
+<body>
+    <h1>📸 Script pour créer les images placeholder</h1>
+    
+    <p>Exécutez ce code JavaScript dans la console du navigateur (F12) :</p>
+    
+    <pre><code>
+// Créer un placeholder pour un lieu
+function createPlaceholder(filename) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 400;
+    const ctx = canvas.getContext('2d');
+    
+    // Gradient vert
+    const gradient = ctx.createLinearGradient(0, 0, 600, 400);
+    gradient.addColorStop(0, '#1f7e3a');
+    gradient.addColorStop(1, '#15803d');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 600, 400);
+    
+    // Texte
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    ctx.font = 'bold 40px Arial';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🐾 Ferme Parc BDD', 300, 200);
+    
+    // Télécharger
+    canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+    });
+}
+
+// Créer 6 images placeholder
+for(let i = 1; i <= 6; i++) {
+    setTimeout(() => createPlaceholder(`placeholder-lieu.jpg`), i * 500);
+}
+    </code></pre>
+    
+    <p><strong>Alternative rapide :</strong> Téléchargez des images de ferme depuis Unsplash ou similaire, ou utilisez des images locales existantes.</p>
+    
+    <p>Placez les fichiers dans : <code>public/images/</code></p>
+</body>
+</html>
