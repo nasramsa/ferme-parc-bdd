@@ -16,16 +16,23 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $isFinancialAdmin = auth()->user()->hasAnyRole(['admin', 'superviseur']);
+
         // Stats principales
         $stats = [
             'total_animaux'       => Animal::count(),
             'animaux_disponibles' => Animal::where('statut', 'disponible')->count(),
             'animaux_en_soin'     => Animal::where('statut', 'en_soin')->count(),
-            'ventes_du_mois'      => Vente::whereMonth('date', now()->month)
-                                          ->whereYear('date', now()->year)->count(),
+            'ventes_du_mois'      => $isFinancialAdmin ? Vente::whereMonth('date', now()->month)
+                                          ->whereYear('date', now()->year)->count() : 0,
+            'revenu_du_mois'      => $isFinancialAdmin ? Vente::whereMonth('date', now()->month)
+                                          ->whereYear('date', now()->year)
+                                          ->sum(DB::raw('prix * quantite')) : 0,
             'visites_a_venir'     => Visite::where('statut', 'confirmee')
                                            ->where('date', '>=', today())->count(),
             'demandes_en_attente' => Demande::where('statut', 'recue')->count(),
+            'soins_du_mois'       => Soin::whereMonth('date', now()->month)
+                                         ->whereYear('date', now()->year)->count(),
         ];
 
         // Graphique 1 — Animaux par catégorie (camembert)
@@ -35,15 +42,17 @@ class DashboardController extends Controller
 
         // Graphique 2 — Ventes des 6 derniers mois (barres)
         $ventesParMois = collect();
-        for ($i = 5; $i >= 0; $i--) {
-            $date = now()->subMonths($i);
-            $total = Vente::whereMonth('date', $date->month)
-                          ->whereYear('date', $date->year)
-                          ->sum(DB::raw('prix * quantite'));
-            $ventesParMois->push([
-                'mois'  => $date->isoFormat('MMM'),
-                'total' => $total,
-            ]);
+        if ($isFinancialAdmin) {
+            for ($i = 5; $i >= 0; $i--) {
+                $date = now()->subMonths($i);
+                $total = Vente::whereMonth('date', $date->month)
+                              ->whereYear('date', $date->year)
+                              ->sum(DB::raw('prix * quantite'));
+                $ventesParMois->push([
+                    'mois'  => $date->isoFormat('MMM'),
+                    'total' => $total,
+                ]);
+            }
         }
 
         // Graphique 3 — Soins par type (barres horizontales)
@@ -61,14 +70,20 @@ class DashboardController extends Controller
                                    ->take(5)->get();
 
         // Dernières ventes
-        $ventesRecentes = Vente::with('client', 'animal', 'produit')
-                               ->latest()->take(5)->get();
+        $ventesRecentes = $isFinancialAdmin ? Vente::with('client', 'animal', 'produit')
+                               ->latest()->take(5)->get() : collect();
 
         // Missions planifiées
         $prochainsMissions = OrdreMission::with('responsable', 'animal')
                                          ->where('statut', 'planifie')
                                          ->orderBy('date_prevue')
                                          ->take(5)->get();
+
+        // Derniers soins (visible admin + vétérinaire)
+        $soinsRecents = Soin::with('animal.espece', 'user')
+                            ->latest()
+                            ->take(8)
+                            ->get();
 
         return view('admin.dashboard', compact(
             'stats',
@@ -78,7 +93,8 @@ class DashboardController extends Controller
             'alertesStock',
             'prochainesVisites',
             'ventesRecentes',
-            'prochainsMissions'
+            'prochainsMissions',
+            'soinsRecents'
         ));
     }
 }

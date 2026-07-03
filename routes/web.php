@@ -11,6 +11,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\OrdreMissionController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\EspeceController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VitrineController;
@@ -63,7 +64,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         // ---- ANIMAUX ----
-        Route::resource('animaux', AnimalController::class);
+        Route::resource('animaux', AnimalController::class)
+              ->parameters(['animaux' => 'animal']);
         Route::patch('animaux/{animal}/statut', [AnimalController::class, 'updateStatut'])
              ->name('animaux.statut')
              ->middleware('role:admin|superviseur');
@@ -99,6 +101,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // ---- VENTES ----
         Route::resource('ventes', VenteController::class)
+             ->middleware('role:admin|superviseur');
+
+        // ---- CLIENTS ----
+        Route::resource('clients', ClientController::class)
              ->middleware('role:admin|superviseur');
 
         // ---- VISITES ----

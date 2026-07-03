@@ -8,11 +8,11 @@
         <a href="{{ route('admin.animaux.index') }}"
            class="text-gray-500 text-sm hover:underline">← Retour</a>
         <h1 class="text-2xl font-bold text-gray-800 mt-2">
-            {{ $animal->nom ?? ($animal->espece->nom ?? 'Animal') }}
+            {{ $animal->nom ?? ($animal->espece?->nom ?? 'Animal') }}
         </h1>
         <p class="text-gray-500 text-sm mt-1">
-            {{ $animal->espece->nom ?? '—' }} ·
-            {{ $animal->race->nom ?? 'Race non précisée' }}
+            {{ $animal->espece?->nom ?? '—' }} ·
+            {{ $animal->race?->nom ?? 'Race non précisée' }}
         </p>
     </div>
     <div class="flex gap-3 flex-wrap">
@@ -61,7 +61,7 @@
         @if($photoPrincipale)
         <div class="bg-white rounded-xl shadow overflow-hidden">
             <img src="{{ asset('storage/' . $photoPrincipale->path) }}"
-                 alt="{{ $animal->nom ?? $animal->espece->nom }}"
+                 alt="{{ $animal->nom ?? $animal->espece?->nom }}"
                  class="w-full h-64 object-cover"
                  onerror="this.src='/images/placeholder-animal.jpg'">
         </div>
@@ -75,15 +75,15 @@
             <dl class="grid grid-cols-2 gap-3 text-sm">
                 <div>
                     <dt class="text-gray-500">Catégorie</dt>
-                    <dd class="font-medium">{{ $animal->categorie->nom ?? '—' }}</dd>
+                    <dd class="font-medium">{{ $animal->categorie?->nom ?? '—' }}</dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Espèce</dt>
-                    <dd class="font-medium">{{ $animal->espece->nom ?? '—' }}</dd>
+                    <dd class="font-medium">{{ $animal->espece?->nom ?? '—' }}</dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Race</dt>
-                    <dd class="font-medium">{{ $animal->race->nom ?? '—' }}</dd>
+                    <dd class="font-medium">{{ $animal->race?->nom ?? '—' }}</dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Sexe</dt>
@@ -91,7 +91,7 @@
                 </div>
                 <div>
                     <dt class="text-gray-500">Date d'entrée</dt>
-                    <dd class="font-medium">{{ $animal->date_entree->format('d/m/Y') }}</dd>
+                    <dd class="font-medium">{{ $animal->date_entree?->format('d/m/Y') ?? '—' }}</dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Pays d'origine</dt>
@@ -147,7 +147,7 @@
                 @if($soin->observations)
                 <p class="text-gray-500 mt-1">{{ $soin->observations }}</p>
                 @endif
-                <p class="text-xs text-gray-400 mt-1">Par {{ $soin->user->name }}</p>
+                <p class="text-xs text-gray-400 mt-1">Par {{ $soin->user?->name ?? 'Inconnu' }}</p>
             </div>
             @empty
             <p class="text-gray-400 text-sm">Aucun soin enregistré.</p>

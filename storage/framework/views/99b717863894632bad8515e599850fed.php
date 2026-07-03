@@ -58,14 +58,14 @@
             <a href="<?php echo e(route('admin.animaux.index')); ?>"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                <?php echo e(request()->routeIs('admin.animaux*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
-                <span class="text-base">🐄</span> Animaux
+                <span>Animaux</span>
             </a>
 
             <?php if (\Illuminate\Support\Facades\Blade::check('role', 'admin|veterinaire')): ?>
             <a href="<?php echo e(route('admin.soins.index')); ?>"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                <?php echo e(request()->routeIs('admin.soins*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
-                <span class="text-base">🩺</span> Soins
+                <span>Soins</span>
             </a>
             <?php endif; ?>
 
@@ -117,19 +117,6 @@
                 <?php endif; ?>
             </a>
 
-            <a href="<?php echo e(route('admin.contact.index')); ?>"
-               class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
-               <?php echo e(request()->routeIs('admin.contact*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                <span>Messages de contact</span>
-                <?php $nbContact = \App\Models\ContactMessage::where('statut','non_lu')->count(); ?>
-                <?php if($nbContact > 0): ?>
-                <span class="ml-auto bg-orange-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                    <?php echo e($nbContact); ?>
-
-                </span>
-                <?php endif; ?>
-            </a>
             <?php endif; ?>
 
             <?php if (\Illuminate\Support\Facades\Blade::check('role', 'admin')): ?>

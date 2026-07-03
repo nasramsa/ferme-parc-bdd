@@ -34,7 +34,7 @@ class GalerieController extends Controller
             $validated['path'] = $request->file('photo')->store('galerie', 'public');
         }
 
-        $validated['active'] = true;
+        $validated['active'] = $request->has('active');
         $validated['ordre'] = $request->ordre ?? 0;
 
         Galerie::create($validated);

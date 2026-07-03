@@ -5,7 +5,7 @@
 
 <div class="mb-6">
     <a href="{{ route('admin.mouvements.index') }}" class="text-gray-500 text-sm hover:underline">← Retour</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">Enregistrer un mouvement de stock</h1>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">Enregistrer un mouvement</h1>
 </div>
 
 <form method="POST" action="{{ route('admin.mouvements.store') }}"

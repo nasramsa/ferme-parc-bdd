@@ -51,8 +51,8 @@ class CategorieController extends Controller
 
     public function destroy(Categorie $categorie)
     {
-        if ($categorie->animaux()->count() > 0) {
-            return back()->with('error', 'Impossible — cette catégorie a des animaux liés.');
+        if ($categorie->animaux()->count() > 0 || $categorie->especes()->count() > 0) {
+            return back()->with('error', 'Impossible — cette catégorie a des animaux ou espèces liés.');
         }
         $categorie->delete();
         return redirect()->route('admin.categories.index')

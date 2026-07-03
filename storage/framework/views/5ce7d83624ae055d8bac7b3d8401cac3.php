@@ -210,7 +210,7 @@
 <?php if (\Illuminate\Support\Facades\Blade::check('role', 'veterinaire')): ?>
 <div class="bg-white rounded-xl shadow p-6 max-w-2xl hover:shadow-lg transition mt-6">
     <h2 class="text-base font-semibold text-gray-800 mb-4 flex items-center gap-2">
-        <span>🩺</span> Derniers soins enregistrés
+        <span>Derniers soins enregistrés</span>
     </h2>
     <div class="space-y-3 max-h-48 overflow-y-auto">
         <?php $__empty_1 = true; $__currentLoopData = \App\Models\Soin::with('animal.espece')->latest()->take(8)->get(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $soin): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>

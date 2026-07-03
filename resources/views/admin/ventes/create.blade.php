@@ -5,7 +5,7 @@
 
 <div class="mb-6">
     <a href="{{ route('admin.ventes.index') }}" class="text-gray-500 text-sm hover:underline">← Retour</a>
-    <h1 class="text-2xl font-bold text-gray-800 mt-2">Enregistrer une vente</h1>
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">Nouvelle vente</h1>
 </div>
 
 <form method="POST" action="{{ route('admin.ventes.store') }}"

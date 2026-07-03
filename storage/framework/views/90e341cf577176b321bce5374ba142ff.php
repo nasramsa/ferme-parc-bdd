@@ -8,23 +8,31 @@
         <a href="<?php echo e(route('admin.animaux.index')); ?>"
            class="text-gray-500 text-sm hover:underline">← Retour</a>
         <h1 class="text-2xl font-bold text-gray-800 mt-2">
-            <?php echo e($animal->nom ?? ($animal->espece->nom ?? 'Animal')); ?>
+            <?php echo e($animal->nom ?? ($animal->espece?->nom ?? 'Animal')); ?>
 
         </h1>
         <p class="text-gray-500 text-sm mt-1">
-            <?php echo e($animal->espece->nom ?? '—'); ?> ·
-            <?php echo e($animal->race->nom ?? 'Race non précisée'); ?>
+            <?php echo e($animal->espece?->nom ?? '—'); ?> ·
+            <?php echo e($animal->race?->nom ?? 'Race non précisée'); ?>
 
         </p>
     </div>
-    <div class="flex gap-2 flex-wrap">
+    <div class="flex gap-3 flex-wrap">
         <a href="<?php echo e(route('admin.animaux.pdf', $animal)); ?>"
-           class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-800">
+           class="inline-flex items-center gap-2 bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium 
+                  hover:bg-gray-800 hover:shadow-lg transition duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
             PDF
         </a>
         <?php if (\Illuminate\Support\Facades\Blade::check('role', 'admin|superviseur')): ?>
         <a href="<?php echo e(route('admin.animaux.edit', $animal)); ?>"
-           class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
+           class="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium 
+                  hover:bg-blue-700 hover:shadow-lg transition duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
             Modifier
         </a>
         <?php endif; ?>
@@ -33,8 +41,12 @@
               action="<?php echo e(route('admin.animaux.destroy', $animal)); ?>"
               onsubmit="return confirm('Supprimer cet animal définitivement ?')">
             <?php echo csrf_field(); ?> <?php echo method_field('DELETE'); ?>
-            <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700">
-                Supprimer
+            <button class="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium 
+                          hover:bg-red-700 hover:shadow-lg transition duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+                🗑️ Supprimer
             </button>
         </form>
         <?php endif; ?>
@@ -51,7 +63,7 @@
         <?php if($photoPrincipale): ?>
         <div class="bg-white rounded-xl shadow overflow-hidden">
             <img src="<?php echo e(asset('storage/' . $photoPrincipale->path)); ?>"
-                 alt="<?php echo e($animal->nom ?? $animal->espece->nom); ?>"
+                 alt="<?php echo e($animal->nom ?? $animal->espece?->nom); ?>"
                  class="w-full h-64 object-cover"
                  onerror="this.src='/images/placeholder-animal.jpg'">
         </div>
@@ -65,15 +77,15 @@
             <dl class="grid grid-cols-2 gap-3 text-sm">
                 <div>
                     <dt class="text-gray-500">Catégorie</dt>
-                    <dd class="font-medium"><?php echo e($animal->categorie->nom ?? '—'); ?></dd>
+                    <dd class="font-medium"><?php echo e($animal->categorie?->nom ?? '—'); ?></dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Espèce</dt>
-                    <dd class="font-medium"><?php echo e($animal->espece->nom ?? '—'); ?></dd>
+                    <dd class="font-medium"><?php echo e($animal->espece?->nom ?? '—'); ?></dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Race</dt>
-                    <dd class="font-medium"><?php echo e($animal->race->nom ?? '—'); ?></dd>
+                    <dd class="font-medium"><?php echo e($animal->race?->nom ?? '—'); ?></dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Sexe</dt>
@@ -81,7 +93,7 @@
                 </div>
                 <div>
                     <dt class="text-gray-500">Date d'entrée</dt>
-                    <dd class="font-medium"><?php echo e($animal->date_entree->format('d/m/Y')); ?></dd>
+                    <dd class="font-medium"><?php echo e($animal->date_entree?->format('d/m/Y') ?? '—'); ?></dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">Pays d'origine</dt>
@@ -116,7 +128,7 @@
         
         <div class="bg-white rounded-xl shadow p-6">
             <div class="flex justify-between items-center mb-4">
-                <h2 class="text-base font-semibold text-gray-800">🩺 Soins</h2>
+                <h2 class="text-base font-semibold text-gray-800">Soins</h2>
                 <?php if (\Illuminate\Support\Facades\Blade::check('role', 'admin|veterinaire')): ?>
                 <a href="<?php echo e(route('admin.soins.create', ['animal_id' => $animal->id])); ?>"
                    class="bg-green-700 text-white px-3 py-1 rounded text-xs hover:bg-green-800">
@@ -139,7 +151,7 @@
                 <?php if($soin->observations): ?>
                 <p class="text-gray-500 mt-1"><?php echo e($soin->observations); ?></p>
                 <?php endif; ?>
-                <p class="text-xs text-gray-400 mt-1">Par <?php echo e($soin->user->name); ?></p>
+                <p class="text-xs text-gray-400 mt-1">Par <?php echo e($soin->user?->name ?? 'Inconnu'); ?></p>
             </div>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
             <p class="text-gray-400 text-sm">Aucun soin enregistré.</p>

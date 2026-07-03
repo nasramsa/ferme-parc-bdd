@@ -7,7 +7,7 @@
     <a href="{{ route('admin.animaux.show', $animal->id) }}"
        class="text-gray-500 text-sm hover:underline">← Retour</a>
     <h1 class="text-2xl font-bold text-gray-800 mt-2">
-        Modifier — {{ $animal->nom ?? $animal->espece->nom ?? 'Animal' }}
+        Modifier — {{ $animal->nom ?? $animal->espece?->nom ?? 'Animal' }}
     </h1>
 </div>
 
@@ -120,7 +120,7 @@
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Date d'entrée *</label>
             <input type="date" name="date_entree"
-                   value="{{ old('date_entree', $animal->date_entree->format('Y-m-d')) }}"
+                   value="{{ old('date_entree', $animal->date_entree?->format('Y-m-d')) }}"
                    required
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
