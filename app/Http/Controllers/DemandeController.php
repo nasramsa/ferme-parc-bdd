@@ -7,6 +7,7 @@ use App\Models\Demande;
 use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\ActivityLog;
 
 class DemandeController extends Controller
 {
@@ -43,11 +44,13 @@ class DemandeController extends Controller
         ]);
 
         // La demande est assignée à l'utilisateur qui la saisit
-        Demande::create([
+        $demande = Demande::create([
             ...$validated,
             'statut'  => 'recue',
             'user_id' => Auth::id(),
         ]);
+
+        ActivityLog::log('created', "Demande enregistrée : {$validated['type']} de {$demande->client->nom}", 'Demande', $demande->id);
 
         return redirect()->route('admin.demandes.index')
                          ->with('success', 'Demande enregistrée.');
@@ -82,7 +85,12 @@ class DemandeController extends Controller
 
     public function destroy(Demande $demande)
     {
+        $demandeId = $demande->id;
+        $clientNom = $demande->client->nom;
+        $type = $demande->type;
         $demande->delete();
+
+        ActivityLog::log('deleted', "Demande supprimée : {$type} de {$clientNom}", 'Demande', $demandeId);
 
         return redirect()->route('admin.demandes.index')
                          ->with('success', 'Demande supprimée.');
@@ -92,12 +100,16 @@ class DemandeController extends Controller
     {
         $demande->prendreEnCharge();
 
+        ActivityLog::log('updated', "Demande prise en charge : {$demande->type} de {$demande->client->nom}", 'Demande', $demande->id);
+
         return back()->with('success', 'Demande prise en charge.');
     }
 
     public function cloturer(Demande $demande)
     {
         $demande->cloturer();
+
+        ActivityLog::log('updated', "Demande clôturée : {$demande->type} de {$demande->client->nom}", 'Demande', $demande->id);
 
         return back()->with('success', 'Demande clôturée.');
     }

@@ -111,6 +111,7 @@
 
 </div>
 
+<?php if (\Illuminate\Support\Facades\Blade::check('hasanyrole', 'admin|superviseur')): ?>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
     <?php if($alertesStock->count() > 0): ?>
@@ -206,8 +207,9 @@
     <?php endif; ?>
 
 </div>
+<?php endif; ?>
 
-<?php if (\Illuminate\Support\Facades\Blade::check('role', 'veterinaire')): ?>
+<?php if (\Illuminate\Support\Facades\Blade::check('hasanyrole', 'admin|veterinaire')): ?>
 <div class="bg-white rounded-xl shadow p-6 max-w-2xl hover:shadow-lg transition mt-6">
     <h2 class="text-base font-semibold text-gray-800 mb-4 flex items-center gap-2">
         <span>Derniers soins enregistrés</span>

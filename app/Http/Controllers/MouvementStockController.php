@@ -8,6 +8,7 @@ use App\Models\Produit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\ActivityLog;
 
 class MouvementStockController extends Controller
 {
@@ -37,13 +38,15 @@ class MouvementStockController extends Controller
 
         // DB::transaction — si la mise à jour du stock échoue, le mouvement n'est pas créé
         DB::transaction(function () use ($validated) {
-            MouvementStock::create([
+            $mouvement = MouvementStock::create([
                 ...$validated,
                 'user_id' => Auth::id(),
             ]);
 
             $produit = Produit::find($validated['produit_id']);
             $produit->mettreAJourStock($validated['quantite'], $validated['type']);
+
+            ActivityLog::log('created', "Mouvement stock ({$validated['type']}) : {$produit->nom}", 'MouvementStock', $mouvement->id);
         });
 
         return redirect()->route('admin.mouvements.index')
@@ -69,7 +72,10 @@ class MouvementStockController extends Controller
 
     public function destroy(MouvementStock $mouvement)
     {
+        $mouvementId = $mouvement->id;
         $mouvement->delete();
+
+        ActivityLog::log('deleted', "Mouvement stock supprimé", 'MouvementStock', $mouvementId);
 
         return redirect()->route('admin.mouvements.index')
                          ->with('success', 'Mouvement supprimé.');

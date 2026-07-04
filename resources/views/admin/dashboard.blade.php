@@ -111,6 +111,7 @@
 
 </div>
 
+@hasanyrole('admin|superviseur')
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
     @if($alertesStock->count() > 0)
@@ -205,8 +206,9 @@
     @endrole
 
 </div>
+@endhasanyrole
 
-@role('veterinaire')
+@hasanyrole('admin|veterinaire')
 <div class="bg-white rounded-xl shadow p-6 max-w-2xl hover:shadow-lg transition mt-6">
     <h2 class="text-base font-semibold text-gray-800 mb-4 flex items-center gap-2">
         <span>Derniers soins enregistrés</span>
@@ -231,6 +233,6 @@
         </a>
     </div>
 </div>
-@endrole
+@endhasanyrole
 
 @endsection

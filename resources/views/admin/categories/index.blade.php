@@ -32,7 +32,7 @@
                 <td class="px-4 py-3 flex gap-2">
                     <a href="{{ route('admin.categories.edit', $cat) }}"
                        class="text-yellow-600 hover:underline text-xs">Modifier</a>
-                    @if($cat->animaux_count == 0)
+                    @if($cat->animaux_count == 0 && $cat->especes_count == 0)
                     <form method="POST"
                           action="{{ route('admin.categories.destroy', $cat) }}"
                           onsubmit="return confirm('Supprimer ?')">

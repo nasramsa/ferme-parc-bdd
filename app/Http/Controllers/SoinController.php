@@ -7,6 +7,7 @@ use App\Models\Soin;
 use App\Models\Animal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\ActivityLog;
 
 class SoinController extends Controller
 {
@@ -40,10 +41,17 @@ class SoinController extends Controller
         ]);
 
         // L'utilisateur connecté est automatiquement enregistré comme auteur du soin
-        Soin::create([
+        $soin = Soin::create([
             ...$validated,
             'user_id' => Auth::id(),
         ]);
+
+        $animal = Animal::find($validated['animal_id']);
+        if ($animal && $animal->statut !== 'en_soin') {
+            $animal->update(['statut' => 'en_soin']);
+        }
+
+        ActivityLog::log('created', "Soin ajouté : {$validated['type_intervention']} pour {$animal->nom}", 'Soin', $soin->id);
 
         return redirect()->route('admin.soins.index')
                          ->with('success', 'Soin enregistré.');
@@ -74,13 +82,20 @@ class SoinController extends Controller
 
         $soin->update($validated);
 
+        ActivityLog::log('updated', "Soin modifié : {$validated['type_intervention']} pour {$soin->animal->nom}", 'Soin', $soin->id);
+
         return redirect()->route('admin.soins.show', $soin)
                          ->with('success', 'Soin mis à jour.');
     }
 
     public function destroy(Soin $soin)
     {
+        $soinId = $soin->id;
+        $nomAnimal = $soin->animal->nom;
+        $type = $soin->type_intervention;
         $soin->delete();
+
+        ActivityLog::log('deleted', "Soin supprimé : {$type} pour {$nomAnimal}", 'Soin', $soinId);
 
         return redirect()->route('admin.soins.index')
                          ->with('success', 'Soin supprimé.');

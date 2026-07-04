@@ -10,6 +10,7 @@ use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Models\ActivityLog;
 
 class VenteController extends Controller
 {
@@ -45,7 +46,7 @@ class VenteController extends Controller
         ]);
 
         DB::transaction(function () use ($validated) {
-            Vente::create([
+            $vente = Vente::create([
                 ...$validated,
                 'user_id' => Auth::id(),
             ]);
@@ -60,6 +61,8 @@ class VenteController extends Controller
                 Produit::find($validated['produit_id'])
                        ->mettreAJourStock($validated['quantite'], 'sortie');
             }
+
+            ActivityLog::log('created', "Vente enregistrée ({$validated['type_vente']})", 'Vente', $vente->id);
         });
 
         return redirect()->route('admin.ventes.index')
@@ -87,13 +90,18 @@ class VenteController extends Controller
 
         $vente->update($validated);
 
+        ActivityLog::log('updated', "Vente modifiée", 'Vente', $vente->id);
+
         return redirect()->route('admin.ventes.show', $vente)
                          ->with('success', 'Vente mise à jour.');
     }
 
     public function destroy(Vente $vente)
     {
+        $venteId = $vente->id;
         $vente->delete();
+
+        ActivityLog::log('deleted', "Vente supprimée", 'Vente', $venteId);
 
         return redirect()->route('admin.ventes.index')
                          ->with('success', 'Vente supprimée.');

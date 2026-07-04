@@ -12,6 +12,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use App\Models\ActivityLog;
 
 class VisiteController extends Controller
 {
@@ -51,6 +52,8 @@ class VisiteController extends Controller
             Mail::to($visite->email_contact)->send(new VisiteEnregistree($visite));
         }
 
+        ActivityLog::log('created', "Visite enregistrée : {$visite->nom_groupe}", 'Visite', $visite->id);
+
         return redirect()->route('admin.visites.index')
                          ->with('success', 'Demande de visite enregistrée.');
     }
@@ -83,7 +86,11 @@ class VisiteController extends Controller
 
     public function destroy(Visite $visite)
     {
+        $visiteId = $visite->id;
+        $nom = $visite->nom_groupe;
         $visite->delete();
+
+        ActivityLog::log('deleted', "Visite supprimée : {$nom}", 'Visite', $visiteId);
 
         return redirect()->route('admin.visites.index')
                          ->with('success', 'Visite supprimée.');
@@ -97,6 +104,8 @@ class VisiteController extends Controller
             Mail::to($visite->email_contact)->send(new VisiteConfirmee($visite));
         }
 
+        ActivityLog::log('updated', "Visite confirmée : {$visite->nom_groupe}", 'Visite', $visite->id);
+
         return back()->with('success', 'Visite confirmée — email envoyé.');
     }
 
@@ -104,12 +113,16 @@ class VisiteController extends Controller
     {
         $visite->annuler();
 
+        ActivityLog::log('updated', "Visite annulée : {$visite->nom_groupe}", 'Visite', $visite->id);
+
         return back()->with('success', 'Visite annulée.');
     }
 
     public function marquerEffectuee(Visite $visite)
     {
         $visite->marquerEffectuee();
+
+        ActivityLog::log('updated', "Visite effectuée : {$visite->nom_groupe}", 'Visite', $visite->id);
 
         return back()->with('success', 'Visite marquée comme effectuée.');
     }

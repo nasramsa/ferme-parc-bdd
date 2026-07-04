@@ -6,6 +6,15 @@
 
 ## 🟢 COMPLÉTÉ
 
+### Phase 8: Correction liens manquants et bugs mineurs (3 juillet 2026) ✅
+- ✅ **Navigation Vitrine** — Ajout du lien "À propos" dans le menu principal et le footer.
+- ✅ **Navigation Admin** — Ajout des liens "Clients" et "FAQ" dans la barre latérale du back-office.
+- ✅ **Correction Bug Image** — Remplacement de `Storage::url()` par `$photo->getUrl()` dans `admin.animaux.show` pour éviter les erreurs de classe non trouvée.
+- ✅ **Droits Dashboard** — Masquage des blocs "Dernières ventes", "Alertes stock", et "Prochaines visites" pour le rôle vétérinaire sur le tableau de bord.
+- ✅ **Correction Suppression Catégories** — Résolution du problème d'implicit model binding (route param `{category}` vs variable `$categorie`) qui empêchait la suppression, et ajustement du bouton "Supprimer" pour qu'il n'apparaisse que si la catégorie n'a ni animaux ni espèces liés.
+- ✅ **Historique d'Activités Étendu** — Ajout du suivi (`ActivityLog::log`) dans les contrôleurs suivants : Ventes, Mouvements de stock, Soins, Visites, Demandes, Utilisateurs, Employés, et Authentification (Connexion/Déconnexion).
+- ✅ **Mise à jour Automatique du Statut (Soins)** — Lorsqu'un vétérinaire ajoute un nouveau soin, le statut de l'animal passe automatiquement à "en_soin" s'il ne l'était pas déjà (afin qu'il soit bien comptabilisé sur le dashboard).
+
 ### Phase 7: Correction boutons Voir/Modifier animaux (28 juin 2026) ✅
 - ✅ **Route parameter mismatch** — `Route::resource('animaux', ...)` générait `{animaux}` (pluriel) comme paramètre de route, mais les méthodes du contrôleur utilisent `Animal $animal` (singulier). L'implicit model binding de Laravel échouait silencieusement → page blanche.
   - **Cause racine:** Laravel ne sait pas singulariser les mots français. `animaux` → `animaux` au lieu de `animal`.

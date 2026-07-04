@@ -125,6 +125,12 @@
                 </a>
             </li>
             <li>
+                <a href="{{ route('vitrine.apropos') }}"
+                   class="{{ request()->routeIs('vitrine.apropos') ? 'active' : '' }}">
+                    À propos
+                </a>
+            </li>
+            <li>
                 <a href="{{ route('vitrine.faq') }}"
                    class="{{ request()->routeIs('vitrine.faq') ? 'active' : '' }}">
                     FAQ
@@ -165,6 +171,7 @@
                     <li><a href="{{ route('accueil') }}">Accueil</a></li>
                     <li><a href="{{ route('vitrine.animaux') }}">Nos animaux</a></li>
                     <li><a href="{{ route('vitrine.galerie') }}">Galerie</a></li>
+                    <li><a href="{{ route('vitrine.apropos') }}">À propos</a></li>
                     <li><a href="{{ route('vitrine.faq') }}">FAQ</a></li>
                     <li><a href="{{ route('vitrine.contact') }}">Contact</a></li>
                 </ul>

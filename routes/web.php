@@ -76,6 +76,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
              ->name('animaux.pdf');
 
         Route::resource('categories', CategorieController::class)
+               ->parameters(['categories' => 'categorie'])
                ->middleware('role:admin');
 
         // ---- MÉDIAS ----

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Employe;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\ActivityLog;
 
 class EmployeController extends Controller
 {
@@ -33,7 +34,9 @@ class EmployeController extends Controller
             'user_id' => 'nullable|exists:users,id',
         ]);
 
-        Employe::create($validated);
+        $employe = Employe::create($validated);
+
+        ActivityLog::log('created', "Employé ajouté : {$employe->nom} {$employe->prenom}", 'Employe', $employe->id);
 
         return redirect()->route('admin.employes.index')
                          ->with('success', 'Employé ajouté.');
@@ -63,13 +66,20 @@ class EmployeController extends Controller
 
         $employe->update($validated);
 
+        ActivityLog::log('updated', "Employé modifié : {$employe->nom} {$employe->prenom}", 'Employe', $employe->id);
+
         return redirect()->route('admin.employes.show', $employe)
                          ->with('success', 'Employé mis à jour.');
     }
 
     public function destroy(Employe $employe)
     {
+        $employeId = $employe->id;
+        $employeNom = "{$employe->nom} {$employe->prenom}";
         $employe->delete();
+
+        ActivityLog::log('deleted', "Employé supprimé : {$employeNom}", 'Employe', $employeId);
+
         return redirect()->route('admin.employes.index')
                          ->with('success', 'Employé supprimé.');
     }

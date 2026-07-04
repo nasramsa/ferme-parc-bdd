@@ -219,7 +219,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
         @foreach($animal->medias->where('type','photo') as $photo)
         <div class="relative group">
-            <img src="{{ Storage::url($photo->path) }}"
+            <img src="{{ $photo->getUrl() }}"
                  alt=""
                  class="w-full h-32 object-cover rounded-lg">
             @if($photo->est_principale)

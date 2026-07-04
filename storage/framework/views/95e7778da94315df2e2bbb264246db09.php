@@ -125,6 +125,12 @@
                 </a>
             </li>
             <li>
+                <a href="<?php echo e(route('vitrine.apropos')); ?>"
+                   class="<?php echo e(request()->routeIs('vitrine.apropos') ? 'active' : ''); ?>">
+                    À propos
+                </a>
+            </li>
+            <li>
                 <a href="<?php echo e(route('vitrine.faq')); ?>"
                    class="<?php echo e(request()->routeIs('vitrine.faq') ? 'active' : ''); ?>">
                     FAQ
@@ -165,6 +171,7 @@
                     <li><a href="<?php echo e(route('accueil')); ?>">Accueil</a></li>
                     <li><a href="<?php echo e(route('vitrine.animaux')); ?>">Nos animaux</a></li>
                     <li><a href="<?php echo e(route('vitrine.galerie')); ?>">Galerie</a></li>
+                    <li><a href="<?php echo e(route('vitrine.apropos')); ?>">À propos</a></li>
                     <li><a href="<?php echo e(route('vitrine.faq')); ?>">FAQ</a></li>
                     <li><a href="<?php echo e(route('vitrine.contact')); ?>">Contact</a></li>
                 </ul>

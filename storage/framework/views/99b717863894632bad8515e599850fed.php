@@ -92,6 +92,12 @@
 
             <p class="text-xs text-green-500 uppercase tracking-widest px-3 mb-2 mt-4">Clients</p>
 
+            <a href="<?php echo e(route('admin.clients.index')); ?>"
+               class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+               <?php echo e(request()->routeIs('admin.clients*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
+                <span class="text-base">👥</span> Clients
+            </a>
+
             <a href="<?php echo e(route('admin.visites.index')); ?>"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                <?php echo e(request()->routeIs('admin.visites*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
@@ -155,6 +161,11 @@
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                 <?php echo e(request()->routeIs('admin.apropos*') ? 'bg-green-600 text-white' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
                  <span>ℹ️</span> À propos
+            </a>
+            <a href="<?php echo e(route('admin.faqs.index')); ?>"
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+                <?php echo e(request()->routeIs('admin.faqs*') ? 'bg-green-600 text-white' : 'text-green-200 hover:bg-green-800/50 hover:text-white'); ?>">
+                 <span>❓</span> FAQ
             </a>
             <a href="<?php echo e(route('admin.logs.index')); ?>"
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium

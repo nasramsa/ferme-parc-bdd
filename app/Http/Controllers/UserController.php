@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
+use App\Models\ActivityLog;
 
 class UserController extends Controller
 {
@@ -45,6 +46,8 @@ class UserController extends Controller
         ]);
 
         $user->assignRole($validated['role']);
+
+        ActivityLog::log('created', "Utilisateur créé : {$user->name} ({$validated['role']})", 'User', $user->id);
 
         return redirect()->route('admin.users.index')
                          ->with('success', 'Utilisateur créé avec succès.');
@@ -90,6 +93,8 @@ class UserController extends Controller
         $user->save();
         $user->syncRoles([$validated['role']]);
 
+        ActivityLog::log('updated', "Utilisateur modifié : {$user->name}", 'User', $user->id);
+
         return redirect()->route('admin.users.show', $user)
                          ->with('success', 'Utilisateur mis à jour.');
     }
@@ -104,7 +109,11 @@ class UserController extends Controller
             Storage::disk('public')->delete($user->photo);
         }
 
+        $userId = $user->id;
+        $userName = $user->name;
         $user->delete();
+
+        ActivityLog::log('deleted', "Utilisateur supprimé : {$userName}", 'User', $userId);
 
         return redirect()->route('admin.users.index')
                          ->with('success', 'Utilisateur supprimé.');
