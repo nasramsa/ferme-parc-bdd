@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">🗓️ Visites</h1>
+    <h1 class="text-2xl font-bold text-gray-800">Visites</h1>
     <div class="flex gap-2">
         <a href="{{ route('admin.visites.planning.pdf') }}"
            class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-800">

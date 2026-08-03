@@ -137,7 +137,7 @@
     <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-base font-semibold text-gray-800 flex items-center gap-2">
-                <span>🗓️</span> Prochaines visites
+                <span></span> Prochaines visites
             </h2>
             <a href="<?php echo e(route('admin.visites.index')); ?>" class="text-green-700 text-xs hover:underline font-medium">Voir tout →</a>
         </div>
