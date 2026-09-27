@@ -47,7 +47,7 @@ class SoinController extends Controller
         ]);
 
         $animal = Animal::find($validated['animal_id']);
-        if ($animal && $animal->statut !== 'en_soin') {
+        if ($animal && in_array($validated['type_intervention'], ['chirurgie', 'traitement_medical'])) {
             $animal->update(['statut' => 'en_soin']);
         }
 

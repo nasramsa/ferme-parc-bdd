@@ -78,10 +78,10 @@
     {{-- Chiffres clés dynamiques --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
         @foreach([
-            ['chiffre' => \App\Models\Animal::count(), 'label' => 'Animaux', 'icon' => '🐄'],
-            ['chiffre' => \App\Models\Espece::count(), 'label' => 'Espèces', 'icon' => '🔬'],
-            ['chiffre' => \App\Models\Visite::where('statut','effectuee')->count(), 'label' => 'Visites', 'icon' => '🗓️'],
-            ['chiffre' => \App\Models\Animal::where('disponible_vitrine',true)->count(), 'label' => 'Disponibles', 'icon' => '✅'],
+            ['chiffre' => \App\Models\Animal::count(), 'label' => 'Animaux', 'icon' => ''],
+            ['chiffre' => \App\Models\Espece::count(), 'label' => 'Espèces', 'icon' => ''],
+            ['chiffre' => \App\Models\Visite::where('statut','effectuee')->count(), 'label' => 'Visites', 'icon' => '️'],
+            ['chiffre' => \App\Models\Animal::where('disponible_vitrine',true)->count(), 'label' => 'Disponibles', 'icon' => ''],
         ] as $stat)
         <div class="bg-white rounded-2xl shadow p-6 text-center border border-gray-50">
             <p class="text-3xl mb-1">{{ $stat['icon'] }}</p>

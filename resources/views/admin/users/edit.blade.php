@@ -32,9 +32,9 @@
                     <img id="preview-img"
                          src="{{ Storage::url($user->photo) }}"
                          alt="" class="w-full h-full object-cover">
-                    <span id="preview-placeholder" class="hidden">👤</span>
+                    <span id="preview-placeholder" class="hidden"></span>
                 @else
-                    <span id="preview-placeholder">👤</span>
+                    <span id="preview-placeholder"></span>
                     <img id="preview-img" src="" alt="" class="hidden w-full h-full object-cover">
                 @endif
             </div>

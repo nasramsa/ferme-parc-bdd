@@ -60,7 +60,7 @@
         {{-- Mission liée --}}
         @if($demande->ordreMission)
         <div class="bg-white rounded-xl shadow p-6">
-            <h2 class="text-base font-semibold text-gray-800 mb-3">🚗 Mission liée</h2>
+            <h2 class="text-base font-semibold text-gray-800 mb-3"> Mission liée</h2>
             <p class="text-sm text-gray-700">{{ $demande->ordreMission->destination }}</p>
             <p class="text-sm text-gray-500">{{ $demande->ordreMission->date_prevue->format('d/m/Y') }}</p>
             <a href="{{ route('admin.missions.show', $demande->ordreMission) }}"

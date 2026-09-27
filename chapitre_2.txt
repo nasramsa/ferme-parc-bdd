@@ -1,0 +1,206 @@
+[210] Chapitre 2 : SPÉCIFICATION DES BESOINS
+
+[211] Objectifs de l’étude
+
+[212] Objectif général
+
+[213] L'objectif général de cette étude est de concevoir et de développer un système d'information permettant à la Ferme BDD de centraliser la gestion de ses animaux, de son activité avicole et de l'accueil des visiteurs, tout en assurant la traçabilité des données.
+
+[214] Objectifs spécifiques
+
+[215] Pour atteindre cet objectif général, il s’agira de :
+
+[216] OS1 : Analyser l'organisation actuelle de la ferme et identifier leurs besoins
+
+[217] OS2 : Recueillir et formaliser les besoins fonctionnels des acteurs
+
+[218] OS3 : Modéliser le système cible à l'aide des outils UML
+
+[219] OS4 : Concevoir une base de données relationnelle adaptée aux activités de la ferme
+
+[220] OS5 : Implémenter une application web avec Laravel répondant aux besoins identifiés
+
+[221] OS6 : Assurer la traçabilité des animaux et des activités au sein de la ferme
+
+[222] OS7 : Évaluer la solution développée sur les plans technique et économique
+
+[223] Hypothèses de recherche
+
+[224] Dans le cadre de cette étude, les hypothèses suivantes sont formulées
+
+[225] H1 : La centralisation des données dans un SI réduira les pertes d'information et améliorera la réactivité du responsable de la ferme
+
+[226] H2 : La mise en place d'un suivi numérique des animaux permettra d'assurer une meilleure traçabilité et de faciliter la gestion sanitaire du cheptel
+
+[227] H3 : L'intégration d'un module dédié aux visites scolaires contribuera à structurer et à valoriser cette activité
+
+[228] H4 : La disponibilité d'un tableau de bord centralisé améliorera la prise de décision opérationnelle au sein de la ferme
+
+[229] Méthodologie adoptée
+
+[230] La réalisation de ce projet a suivi une démarche structurée en plusieurs étapes complémentaires.
+
+[231] Dans un premier temps, une phase d’investigation a été menée auprès des responsables de la Ferme Parc BDD. Des entretiens informels et des observations de terrain ont permis de comprendre le fonctionnement actuel de l’exploitation, d’identifier les besoins réels des utilisateurs et de délimiter le périmètre du système à développer. Cette approche empirique s’inscrit dans la démarche préconisée par (ROQUES, 2008), selon laquelle la modélisation orientée objet doit partir d’une compréhension fine du domaine métier.
+
+[232] Dans un second temps, la modélisation du système a été réalisée à l’aide du langage UML, qui constitue aujourd’hui le standard de facto pour la conception des systèmes d’information orientés objet. Les diagrammes produits ont permis de formaliser les besoins et structurer l’architecture du système avant toute phase de développement.
+
+[233] Enfin, le développement de l’application a été réalisé selon une approche itérative, en utilisant le framework Laravel 13 sous PHP 8.4, avec MySQL comme système de gestion de base de données et Tailwind CSS pour la conception des interfaces utilisateur.
+
+[234] Identification des acteurs du système
+
+[235] Un acteur, au sens de la modélisation orientée objet, désigne toute entité externe qui interagit avec le système d’information. L’analyse du fonctionnement de la Ferme Parc BDD a permis d’identifier trois acteurs principaux :
+
+[236] L’Administrateur est l’acteur disposant des droits les plus étendus sur le système. Il assure la configuration générale de la plateforme, gère l’ensemble des utilisateurs et peut attribuer à tout compte le rôle d’administrateur. C’est le seul, habilité à créer des comptes utilisateurs. Étant donné que la direction de la ferme implique plusieurs responsables, le système prévoit la possibilité de disposer de plusieurs comptes administrateurs simultanément actifs, chacun bénéficiant des mêmes prérogatives.
+
+[237] Le Superviseur occupe un rôle comparable à celui d’un secrétaire ou d’un assistant de gestion. Il dispose de droits limités orientés vers la saisie et la consultation. Il peut notamment enregistrer et consulter les fiches des animaux, gérer les mouvements de stock, saisir les ventes, consulter les visites et les demandes clients, recevoir des notifications et accéder à un tableau de bord restreint. Il ne peut ni supprimer des données sensibles, ni accéder aux paramètres du système.
+
+[238] Le Vétérinaire est un acteur à accès restreint dont le périmètre d’intervention est strictement limité au volet sanitaire. Il peut consulter les fiches des animaux, enregistrer des soins et des interventions vétérinaires et consulter l’historique sanitaire du cheptel. Il n’a accès à aucune autre fonctionnalité du système.
+
+[239] Il convient de noter que les employés de terrain n’interagissent pas directement avec le système. Leurs observations sont remontées verbalement au superviseur ou à l’administrateur, qui assurent la saisie
+
+[240] Le tableau ci-dessous synthétise la répartition des droits entre les trois acteurs :
+
+[241] Tableau 1: Répartition des droits entre utilisateurs
+
+[242] Fonctionnalité
+
+[243] Administrateur
+
+[244] Superviseur
+
+[245] Vétérinaire
+
+[246] Gestion des utilisateurs et rôles
+
+[247] Paramétrage du système
+
+[248] Gestion des animaux
+
+[249] Consultation
+
+[250] Suivi sanitaire
+
+[251] Stock et ventes
+
+[252] Visites et demandes
+
+[253] Consultation
+
+[254] Tableau de bord
+
+[255] Complet
+
+[256] Limité
+
+[257] Limité
+
+[258] Export PDF
+
+[259] Gestion des employés
+
+[260] Besoins fonctionnels
+
+[261] Les besoins fonctionnels décrivent ce que le système doit être capable de faire pour répondre aux attentes des utilisateurs. Ils ont été regroupés en modules cohérents correspondant aux grandes activités de la ferme.
+
+[262] Gestion des animaux. Le système doit permettre d’enregistrer, de consulter, de modifier et suivre chaque animal individuellement. Chaque fiche d’animal doit renseigner l’espèce, la race, la catégorie, le sexe, la date d’entrée, le pays d’origine, le statut et la galerie photo associée.
+
+[263] Gestion des espèces et races. Le système doit maintenir un référentiel structuré des espèces et des races, organisé selon une hiérarchie Catégorie – Espèce – Race, reflétant la diversité zoologique de la ferme.
+
+[264] Suivi sanitaire. Le système doit offrir la possibilité d’enregistrer les soins et interventions vétérinaires par animal, avec datage et description de l’acte réalisé. Un historique consultable doit être accessible pour chaque fiche animale, permettant un suivi rigoureux de l’état de santé du cheptel.
+
+[265] Gestion des stocks et de la boutique. Le système doit assurer le suivi des produits disponibles à la vente, enregistrer les mouvements de stock (entrées et sorties) et déclencher des alertes automatiques lorsque le stock d’un produit passe sous le seuil d’alerte défini.
+
+[266] Gestion des ventes. Le système doit permettre l’enregistrement des ventes, qu’il s’agisse d’animaux ou de produits, en s’appuyant sur un prix de catalogue non modifiable par l’opérateur afin de garantir l’intégrité tarifaire. Il doit permettre la saisie d’un acompte et calculer automatiquement le reliquat dû, et générer un document de facturation numéroté et exportable en PDF pour chaque vente.
+
+[267] Gestion des visites. Le système doit permettre la gestion du planning des visites individuelles,  scolaires et de groupes, leur confirmation, ainsi que l’envoi de notifications ou de courriers électroniques aux personnes concernées.
+
+[268] Gestion des demandes clients. Le système doit offrir un espace de suivi des demandes formulées par les clients ou prospects, avec possibilité de clôture une fois traitées.
+
+[269] Ordres de mission. Le système doit permettre la planification et le suivi des missions internes assignées aux employés de la ferme.
+
+[270] Gestion des employés. Le système doit assurer la gestion des informations relatives au personnel de la ferme.
+
+[271] Module Utilisateurs et rôles. Le système doit permettre à l’administrateur de créer des comptes, d’attribuer des rôles et de gérer les accès de chaque utilisateur.
+
+[272] Notifications internes. Le système doit intégrer un mécanisme de notifications internes permettant d’alerter les utilisateurs concernés en cas d’événement important (alerte stock, nouvelle demande, visite confirmée, etc.).
+
+[273] Gestion des médias. Le système doit permettre d’uploader des photos et des liens vidéo pour les fiches des animaux, ainsi que des catalogues PDF téléchargeables depuis la vitrine publique.
+
+[274] Tableau de bord. Le système doit proposer une vue synthétique présentant des statistiques et indicateurs clés sur les activités de la ferme, avec un niveau d’accès adapté au rôle de l’utilisateur connecté.
+
+[275] Vitrine publique. Le système doit inclure une interface publique accessible sans authentification, permettant de présenter les animaux de la ferme, les catalogues disponibles et un formulaire de contact. Cette vitrine est strictement séparée du back-office.
+
+[276] Besoins non fonctionnels
+
+[277] Les besoins non fonctionnels définissent les contraintes de qualité auxquelles le système doit se conformer, indépendamment des fonctionnalités qu’il propose.
+
+[278] Sécurité. L’accès au back-office doit être protégé par un système d’authentification robuste. La gestion des rôles doit garantir que chaque utilisateur n’accède qu’aux fonctionnalités correspondant à son profil. La vitrine publique doit être totalement cloisonné de l’espace d’administration.
+
+[279] Performance. Le système doit assurer des temps de chargement acceptables, y compris pour les pages affichant de grandes quantités de données. La pagination des listes et l’optimisation des requêtes en base de données sont des exigences techniques à respecter lors du développement.
+
+[280] Ergonomie. L’interface doit être intuitive, responsive et navigable de manière fluide, aussi bien depuis un ordinateur que depuis une tablette. La clarté de la navigation doit permettre une prise en main rapide par des utilisateurs non techniciens.
+
+[281] Maintenabilité. Le code doit respecter l’architecture MVC imposée par le framework Laravel. Les migrations de base de données doivent être versionnées, et le code source doit être géré via un dépôt Git afin de faciliter le suivi des évolutions et la collaboration éventuelle.
+
+[282] Disponibilité. Le système doit être stable et déployable en environnement de production sans contraintes techniques majeures.
+
+[283] Confidentialité. Les données internes de la ferme (fiches animaux, données de ventes, informations employés) ne doivent en aucun cas être accessibles depuis la vitrine publique.
+
+[284] Périmètre du système
+
+[285] La délimitation du périmètre du système permet de préciser ce qui relève du champ de ce projet et ce qui en est volontairement exclu, afin d’éviter toute ambiguïté dans les phases de conception et de développement.
+
+[286] Fonctionnalités incluses. Le système couvre l’intégralité de la gestion interne de la Ferme BDD : gestion des animaux et du suivi sanitaire, gestion du stock et des ventes, planification des visites, traitement des demandes clients, gestion des ordres de missions et des employés, administration des utilisateurs et des rôles, gestion des médias, notifications internes, exports PDF et vitrine publique.
+
+[287] Fonctionnalités exclues. Le présent projet n’inclut pas la comptabilité formelle, le paiement en ligne, le développement d’une application mobile native, la géolocalisation, la gestion des ressources humaines au sens complet du terme, ni le traitement automatisé des emails entrants. Ces fonctionnalités pourront faire l’objet d’évolutions futures du système.
+
+[288] DEUXIÈME PARTIE : CONCEPTION DU SYSTÈMEDEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+
+[289] DEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+
+[290] DEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+
+[291] Chapitre 3 : MÉTHODE DE MODELISATION
+
+[292] Introduction à la modélisation orientée objet
+
+[293] La conception d’un système d’information constitue une étape cruciale dans tout projet informatique. Elle permet de formaliser les besoins identifiés lors de l’analyse et de structurer la solution technique avant toute phase de développement. Selon (ROQUES, 2008), modéliser consiste à construire une représentation abstraite et simplifiée d’un système réel, dans le but de mieux le comprendre, de le communiquer et de le réaliser.
+
+[294] L’approche orientée objet s’est imposée comme le paradigme dominant en génie logiciel depuis les années 1990. Contrairement à l’approche fonctionnelle qui décompose un système en fonctions, l’approche orientée objet le décompose en entités appelées objets qui encapsulent à la fois des données et des comportements. Cette vision est particulièrement adaptée à la modélisation de systèmes d’information complexes, car elle reflète fidèlement la réalité du domaine métier (Booch, Rumbaugh, & Jacobson, 1999).
+
+[295] Dans le cadre de ce projet, la modélisation orientée objet a été retenue pour concevoir le système d’information de la Ferme Parc BDD. Elle permet de représenter naturellement les entités du domaine ainsi que leurs interactions, et facilite le passage vers l’implémentation en Laravel, qui repose lui-même sur les principes de la programmation orientée objet.
+
+[296] Le langage UML
+
+[297] Origine et standardisation
+
+[298] UML, acronyme de Unified Modeling Language, est un langage de modélisation graphique standardisé, conçu pour spécifier, visualiser, construire et documenter les artefacts d’un système logiciel. Il a été adopté comme standard par l’Object Management Group (OMG) en 1997 et devenu la référence internationale en matière de modélisation orientée objet (OMG, 2017). Il ne s’agit pas d’une méthode de développement mais d’un langage de notation permettant de représenter visuellement différents aspects d’un système.
+
+[299] Formalisme et structure
+
+[300] UML propose quatorze types de diagrammes répartis en deux grandes familles :
+
+[301] Les diagrammes structurels, qui décrivent l’organisation statique du système : diagramme de classes, de composants, de déploiement, d’objets, de paquetages, de structures composites et de profils.
+
+[302] Les diagrammes comportementaux, qui décrivent la dynamique du système et les interactions entre ses éléments : diagramme de cas d’utilisation, de séquence, de communication, d’états-transitions, d’activités, de temps et de vue d’ensemble des interactions.
+
+[303] Chaque diagramme mobilise un formalisme graphique précis notamment par des classes représentées par des rectangles à trois compartiments, associations matérialisées par des traits, acteurs symbolisés par des bonshommes, messages représentés par des flèches horizontales dans les diagrammes de séquence. Ce formalisme normalisé garantit une lecture et une interprétation univoques, indépendamment du contexte ou de l’outil utilisé. Comme le précise Laurent Audibert, « UML est avant tout un langage : il possède une syntaxe (les notations graphiques) et une sémantique (la signification précise de chaque élément) » (AUDIBERT, 2009).
+
+[304] UML dans la pratique du développement
+
+[305] Dans un projet de développement, UML intervient à plusieurs étapes du cycle de vie logiciel. En phase d’analyse, les diagrammes de cas d’utilisation permettent de capturer les besoins fonctionnels du point de vue des utilisateurs. En phase de conception, le diagramme de classes structure les entités du domaine et leurs relations, tandis que les diagrammes de séquence modélisent les échanges entre objets pour réaliser un scénario donné. En phase de développement, ces modèles servent de référence directe pour l’implémentation, notamment dans un framework MVC tel que Laravel où chaque classe du modèle correspond à une entité du diagramme de classes.
+
+[306] Parmi les avantages reconnus d’UML, on retient notamment sa standardisation internationale qui facilite la communication entre les parties prenantes d’un projet, son expressivité qui permet de représenter des systèmes de toute complexité, et sa complémentarité avec les langages de programmation orientée objet, qui rend le passage de la conception à l’implémentation plus direct et moins sujet aux erreurs (ROQUES, 2008).
+
+[307] Les diagrammes retenus pour le projet
+
+[308] Au regard des besoins identifiés et de la nature du système à concevoir, trois types de diagrammes UML ont été retenus pour ce projet.
+
+[309] Le diagramme de cas d’utilisation répond à la question : qui fait quoi dans le système ? Il représente les interactions entre les acteurs et les fonctionnalités du système. Il délimite le périmètre du système et sert de point de départ à toute la démarche de conception.
+
+[310] Le diagramme de classes répond à la question : comment les données sont-elles structurées ? Il représente les entités métier du système, leurs attributs, leurs méthodes et leurs relations. C’est le diagramme le plus important de ce projet car il constitue le fondement de la base de données et des modèles Eloquent de l’application. Les règles de gestion métier de la Ferme BDD y sont formalisées sous forme de contraintes et de multiplicités entre classes.
+
+[311] Les diagrammes de séquence répondent à la question : comment se déroule telle action précise, étape par étape ? Ils représentent les échanges entre les acteurs et le système dans le temps. Six scénarios ont été retenus : un scénario transversal d’authentification et de contrôle d’accès par rôle (RBAC), réutilisé par référence dans les autres diagrammes, ainsi que cinq scénarios métier couvrant l’enregistrement d’une vente avec acompte et génération de facture, la réservation d’une visite avec confirmation par email, l’enregistrement d’une demande client avec création d’un ordre de mission, et la sortie de stock avec alerte de seuil critique. Ces scénarios couvrent les flux métier les plus critiques et illustrent les principales interactions entre les acteurs, le système et la base de données.
+
+[312] Le choix de ces trois types de diagrammes répond à un souci d’équilibre entre complétude et lisibilité. Ensemble, ils offrent une vision à la fois statique et dynamique du système, suffisante pour guider l’implémentation sans alourdir inutilement la documentation.
+

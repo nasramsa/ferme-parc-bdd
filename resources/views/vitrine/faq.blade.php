@@ -22,9 +22,9 @@
         <h2 class="text-xl font-bold text-green-800 mb-6 flex items-center gap-2">
             <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-sm">
                 @switch($categorie)
-                    @case('Achat') 🛒 @break
-                    @case('Visites') 🗓️ @break
-                    @default ❓
+                    @case('Achat')  @break
+                    @case('Visites') ️ @break
+                    @default 
                 @endswitch
             </span>
             {{ $categorie }}

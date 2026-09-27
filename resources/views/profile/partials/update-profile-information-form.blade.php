@@ -33,7 +33,7 @@
                     @else
                         <div id="photo-display"
                              class="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center text-3xl shadow-md">
-                            👤
+                            
                         </div>
                     @endif
                 </div>

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Client extends Model
 {
     protected $fillable = [
-        'nom', 'prenom', 'contact', 'email', 'type', 'notes',
+        'nom', 'prenom', 'contact', 'email', 'adresse', 'type', 'notes',
     ];
 
     public function ventes(): HasMany

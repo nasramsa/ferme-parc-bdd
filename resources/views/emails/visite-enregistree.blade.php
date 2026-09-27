@@ -1,5 +1,5 @@
 @component('mail::message')
-# Demande de visite reçue ✅
+# Demande de visite reçue 
 
 Bonjour,
 

@@ -1,0 +1,690 @@
+                                République du Sénégal
+Un peuple-Un but-Une foi
+****************
+MINISTERE DE L’ENSEIGNEMENT SUPERIEUR, DE LA RECHERCHE SCIENTIFIQUES ET DE L’INNOVATION
+****************
+Université Dakar Bourguiba
+UFR des sciences et des technologies Département du Génie Informatique
+CONCEPTION ET RÉALISATION D’UN SYSTÈME D’INFORMATION POUR LA GESTION INTÉGRÉE D’UNE FERME : CAS DE LA FERME PARC BINETA DJIGAL DIOPCONCEPTION ET RÉALISATION D’UN SYSTÈME D’INFORMATION POUR LA GESTION INTÉGRÉE D’UNE FERME : CAS DE LA FERME PARC BINETA DJIGAL DIOPOption : MIAGE
+CONCEPTION ET RÉALISATION D’UN SYSTÈME D’INFORMATION POUR LA GESTION INTÉGRÉE D’UNE FERME : CAS DE LA FERME PARC BINETA DJIGAL DIOP
+CONCEPTION ET RÉALISATION D’UN SYSTÈME D’INFORMATION POUR LA GESTION INTÉGRÉE D’UNE FERME : CAS DE LA FERME PARC BINETA DJIGAL DIOP
+Présenté et soutenu par :
+Mme. NASRA MSA                                             
+          
+Adresse : 12, Avenue Bourguiba BP :15744 DAKAR-FANN (SENEGAL)                                              Phone : +221 33 825 36 11 Fax : +221 33 825 36 09                              Email : info@udb-sn.com                                                                         Site web: udb-sn.comAdresse : 12, Avenue Bourguiba BP :15744 DAKAR-FANN (SENEGAL)                                              Phone : +221 33 825 36 11 Fax : +221 33 825 36 09                              Email : info@udb-sn.com                                                                         Site web: udb-sn.comAnnée académique : 2025-2026Année académique : 2025-2026
+Adresse : 12, Avenue Bourguiba BP :15744 DAKAR-FANN (SENEGAL)
+                                              Phone : +221 33 825 36 11 Fax : +221 33 825 36 09
+                              Email : info@udb-sn.com
+                                                                         Site web: udb-sn.com
+Adresse : 12, Avenue Bourguiba BP :15744 DAKAR-FANN (SENEGAL)
+                                              Phone : +221 33 825 36 11 Fax : +221 33 825 36 09
+                              Email : info@udb-sn.com
+                                                                         Site web: udb-sn.com
+Année académique : 2025-2026
+Année académique : 2025-2026
+Sous la direction de :
+   M. Jean Lefort MBODJI
+REMERCIEMENTS
+Ce mémoire est l’aboutissement d’un parcours qui n’aurait pas été possible sans le concours et le soutien de plusieurs personnes à qui je tiens à exprimer toute ma gratitude.
+Mes remerciements vont en premier lieu à mon encadreur, M. Jean Lefort MBODJI, pour sa disponibilité, ses orientations et ses conseils tout au long de ce travail. Ses remarques ont été déterminantes pour affiner ma réflexion et améliorer la qualité de ce mémoire.
+Je remercie l’ensemble du corps enseignant du département du Génie Informatique de l’Université Dakar-Bourguiba pour la formation reçue durant cette année, et plus particulièrement l’équipe pédagogique de la filière MIAGE dont les enseignements constituent le socle technique de ce projet.
+Une mention toute particulière à Mamadou Diop, propriétaire de la Ferme Parc BDD, sans qui ce projet n’aurait tout simplement pas existé. C’est en visitant sa ferme, initialement pour lui rendre visite en tant qu’ami, que j’ai eu le déclic qui a orienté tout ce travail. Sa confiance, sa disponibilité et son ouverture ont été des atouts précieux tout au long de cette aventure.
+Enfin, merci à toutes les personnes qui ont contribué de près ou de loin à l’aboutissement de ce travail.
+DÉDICACES
+À ma mère, 
+Mon pilier, ma force tranquille.
+Tout ce que je fais, je le fais aussi pour toi.
+À ma grand-mère,
+Mon inspiration depuis toujours.
+À Nasser et Nassem, 
+Pour leur soutien sans faille et leur présence à chaque étape.
+À Houdhoifi,
+Ami précieux qui a toujours su trouver les mots pour me pousser à me surpasser.
+Merci de n’avoir jamais accepté que je me contente du minimum, d’avoir cru en moi.
+À Mamadou Diop, 
+Qui m’a ouvert les portes de sa ferme un jour ordinaire, 
+Et dont la rencontre, quelque part dans les airs sur le vol qui m’emmenait au Sénégal, restera l’une des plus marquantes de ce voyage.
+À mes camarades et amis,
+Pour tout ce qu’on a partagé durant cette année.
+GLOSSAIRE
+BD : Base de Données
+BDD : Bineta Djigal Diop
+CPU : Central Processing Unit
+CRUD : Create, Read, Update, Delete (Créer, Lire, Mettre à jour, Supprimer)
+CSS : Cascading Style Sheets
+FK: Foreign Key (Clé étrangère)
+HTML: HyperText Markup Language
+MIAGE : Méthodes Informatiques Appliquées à la Gestion des Entreprises
+MVC: Modèle-Vue-Controleur
+MySQL: My Structured Query Language
+OO: Orienté Objet
+ORM : Object Relational Mapping
+OS: Objectif Spécifique
+PDF: Portable Document Format
+PHP: Hypertext Preprocessor
+PK: Primary Key (Clé primaire)
+RBAC : Role-Based Access Control (Contrôle d’accès basé sur les rôles)
+SGBD: Système de Gestion de Base de Données
+SI : Système d’Information
+SYSCOHADA : Système Comptable Ouest-Africain (norme comptable régionale)
+UML: Unified Modeling Language
+VPS: Virtual Private Server
+LISTE DES TABLEAUX
+Tableau 1: Répartition des droits entre utilisateurs11
+Tableau 2: Tableau récapitulatif des technologies utilisées33
+Tableau 3: Test du module Authentification42
+Tableau 4: Test du module Gestion des animaux43
+Tableau 5: Test du module Suivi sanitaire43
+Tableau 6: Test du module Vente44
+Tableau 7: Test du module Stock44
+Tableau 8: Test du module Visites44
+Tableau 9: Évaluation financière du SI46
+LISTE DES FIGURES
+Figure 1:Use Case - Gestion animaux18
+Figure 2:Use Case Gestion Sanitaire19
+Figure 3: Use Case Gestion Visites20
+Figure 4:Use Case Gestion Ventes20
+Figure 5: Use Case - Demandes et Ordres de mission21
+Figure 6:Use Case - Gestion stock, Boutique et Catalogue21
+Figure 7: Diagramme de classes22
+Figure 8:Diagramme de séquence de "s'authentifier"26
+Figure 9 : Séquence «Sortie de stock et Alerte »27
+Figure 10: Séquence "Demande de visite"28
+Figure 11: Séquence "Enregistrement d'une vente"29
+Figure 12:Séquence "Traitement d’une demande"30
+Figure 13 : Scénario "Enregistrement d'un soin"31
+Figure 14:Schéma de l'architecture trois tiers32
+Figure 15:Page de connexion au back-office38
+Figure 16:Tableau de bord - vue Administrateur38
+Figure 17: Liste des animaux avec filtres et badges39
+Figure 18: Fiche détaillée d'un animal39
+Figure 19: Enregistrement d'un soin39
+Figure 20: Enregistrement d'une vente40
+Figure 21: Gestion des visites40
+Figure 22: Planning des visites40
+Figure 23: Gestion du stock40
+Figure 24: Enregistrement d'un mouvement de stock41
+Figure 25: Historique des activités41
+Figure 26: Page d'accueil de la vitrine publique41
+Figure 27: Catalogue des animaux dans la vitrine publique42
+RÉSUMÉ
+Ce projet de fin d’études porte sur la conception et le développement d’un système d’information dédié à la gestion interne de la Ferme Parc Bineta Djigal Diop, une exploitation zootechnique et touristique multi-activités située à Bayakh, au Sénégal. Face aux limites d’une gestion manuelle et fragmentée comme le risque de perte d’informations,  cette étude a pour objectif de proposer une solution numérique centralisée et adaptée aux spécificités de la ferme.
+La démarche suit un processus séquentiel structuré en trois phases : une analyse de l’existant et un recueil des besoins, une phase de conception avec le langage UML et une phase de développement reposant sur le framework Laravel, le moteur de templates Blade et le framework Tailwind CSS.
+Le système développé intègre plusieurs modules fonctionnels couvrant la gestion des animaux, le suivi de l’activité avicole, la gestion des visites scolaires, la gestion des stocks et des ventes, ainsi qu’un tableau de bord centralisé destiné à faciliter la prise de décision. Les résultats obtenus montrent que la solution répond aux besoins fonctionnels identifiés et constitue une base solide pour la modernisation de la gestion de la ferme.
+ABSTRACT
+This end-of-degree project focuses on the design and development of an information system dedicated to the management of Ferme Parc BDD, a multi-activity zoological and tourist structure located in Bayakh, Senegal. Faced with the limitations of manual and fragmented management like lack of traceability, risk of data loss, this study aims to provide a centralized digital solution tailored to the farm’s specific needs.
+The methodology follows a sequential process structured around three main phases: an analysis of the current situation and requirements gathering, a design phase using UML modeling, and a development phase based on the Laravel framework, the Blade templating engine, and the Tailwind CSS framework.
+The developed system integrates several functional modules covering animal management, poultry activity tracking, school visit management, stock and sales management, as well as centralized dashboard designed to support decision-making. The results demonstrate that the solution meets the identified functional requirements and provides a solid foundation for modernizing farm management.
+TABLE DES MATIÈRES
+REMERCIEMENTSi
+DÉDICACESii
+GLOSSAIREiii
+LISTE DES TABLEAUXiv
+LISTE DES FIGURESv
+RÉSUMÉvi
+ABSTRACTvii
+INTRODUCTION GÉNÉRALE1
+PREMIÈRE PARTIE : CADRE GÉNÉRAL ET ANALYSE DE L’EXISTANT3
+Chapitre 1 : PRÉSENTATION DU CADRE D’ÉTUDE4
+1.1.La gestion d’élevage et des fermes-parcs : concepts et enjeux4
+1.2.Les systèmes d’information dans le secteur de l’élevage5
+1.3.Présentation fonctionnelle de la ferme Bineta Djigal Diop6
+1.4.Analyse de l’existant : fonctionnement actuel et dysfonctionnements7
+1.5.Synthèse et proposition de solution8
+Chapitre 2 : SPÉCIFICATION DES BESOINS9
+2.1.Objectifs de l’étude9
+2.2.Hypothèses de recherche9
+2.3.Méthodologie adoptée9
+2.4.Identification des acteurs du système10
+2.5.Besoins fonctionnels11
+2.6.Besoins non fonctionnels12
+2.7.Périmètre du système13
+DEUXIÈME PARTIE : CONCEPTION DU SYSTÈME14
+Chapitre 3 : MÉTHODE DE MODELISATION15
+3.1.Introduction à la modélisation orientée objet15
+3.2.Le langage UML15
+3.2.1.Origine et standardisation15
+3.2.2.Formalisme et structure15
+3.2.3.UML dans la pratique du développement16
+3.3.Les diagrammes retenus pour le projet16
+Chapitre 4 : MODÉLISATION ET ARCHITECTURE DU SYSTEME18
+4.1.Diagrammes de cas d’utilisation18
+4.2.Diagramme de classes22
+4.2.1.Description des classes22
+4.2.2.Règles de gestion formalisées23
+4.2.3.Passage au modèle relationnel24
+4.3.Diagrammes de séquence25
+4.4.Architecture technique30
+TROISIÈME PARTIE : RÉALISATION ET ÉVALUATION32
+Chapitre 5 : IMPLÉMENTATION33
+5.1. Environnement et technologies utilisés33
+5.2. Justification des choix techniques34
+5.3. Structure de l’application35
+5.4. Fonctionnalités réalisées35
+5.5. Aperçu des interfaces37
+Chapitre 6 : TESTS ET ÉVALUATION42
+6.1. Stratégie de tests42
+6.2. Tests fonctionnels42
+6.3. Évaluation par rapport aux objectifs45
+6.4. Évaluation financière et technique46
+6.4.1. Évaluation technique46
+6.4.2. Évaluation financière46
+6.5. Limites et perspectives47
+6.5.1. Limites identifiées47
+6.5.2. Perspectives d’évolution47
+CONCLUSION48
+Bibliographie50
+INTRODUCTION GÉNÉRALE
+L’élevage constitue l’un des piliers de l’économie rurale en Afrique subsaharienne. Au Sénégal, il représente environ 4,6% du PIB national et mobilise près de 30% de la population active rurale (FAO, 2021). Au fil des années, ce secteur a connu des transformations profondes, notamment avec l’émergence de structures d’élevage modernes qui ne se limitent plus à la seule production animale, mais intègrent des activités commerciales, éducatives et touristiques. Ces nouvelles formes d’exploitation génèrent un volume d’informations considérable et hétérogène qui dépasse largement les capacités des outils de gestion traditionnels. Dans ce contexte, la transformation numérique des exploitations agricoles s’impose progressivement comme une nécessité, non plus comme un luxe réservé aux grandes entreprises.
+C’est dans cet environnement en mutation que s’inscrit la Ferme Parc BDD (Bineta Djigal Diop), exploitation d’élevage et de découverte animale fondée par les frères Diop et implantée à Bayakh, à 35 km de Dakar, au Sénégal. Héritiers d’une passion familiale pour les animaux, ses fondateurs ont bâti une structure qui s’est imposée comme référence à l’échelle régionale. La ferme se distingue par la richesse et la diversité de son patrimoine animal : espèces rares et exotiques, animaux sauvages d’Afrique, et races d’élevage d’exception. Au-delà de cette dimension zoologique, la Ferme Parc BDD développe un modèle multi-activités qui comprend la production animale, la vente de matériel et d’aliments pour animaux, les visites pédagogiques pour les établissements scolaires locaux et les groupes, la formation en élevage, l’accueil de stagiaires et le conseil aux porteurs de projets.
+Malgré cette envergure, la gestion quotidienne de la ferme repose encore sur des pratiques manuelles et des outils non intégrés. Les fiches animales sont sur papier, le suivi sanitaire dépend des notes manuscrites du vétérinaire, les ventes ne sont pas toujours enregistrées de façon systématique, et la coordination des visites se fait principalement par téléphone et messagerie instantanée. Cette situation engendre plusieurs difficultés concrètes : absence de traçabilité des animaux, risque permanent de perte d’information, impossibilité d’avoir une vue d’ensemble des activités et manque de réactivité dans la prise de décision. Or, comme le soulignent Laudon et Laudon, « un système d’information bien conçu permet de centraliser les flux d’information au sein d’une organisation et d’améliorer significativement son efficacité opérationnelle » (LAUDON & LAUDON, 2020). Par ailleurs, il n’existe à ce jour aucun outil marché couvrant simultanément toutes les dimensions propres à une structure comme la Ferme BDD, ce qui justifie le développement d’une solution sur mesure.
+À cet effet, la question centrale qui guide ce travail est la suivante :
+Comment concevoir et développer un système d’information adapté aux spécificités de la Ferme Parc BDD pour fiabiliser sa gestion et la traçabilité de ses activités ?
+Pour répondre à cette problématique, ce mémoire est organisé en trois parties. La première partie pose le cadre général de l’étude : elle présente les conceptions liées à la gestion d’élevage et aux systèmes d’information, dresse un portrait fonctionnel de la Ferme Parc BDD, analyse son fonctionnement actuel et en identifie les dysfonctionnements, avant de formaliser les besoins auxquels la solution devra répondre. La deuxième partie est consacrée à la conception du système : elle expose la démarche de modélisation orientée objet retenue, présente les diagramme UML produits et décrit l’architecture technique de l’application. La troisième partie traite de la réalisation et de l’évaluation : elle détaille les choix technologiques, les fonctionnalités implémentées, les tests effectués et les résultats obtenus au regard des objectifs fixés.
+PREMIÈRE PARTIE : CADRE GÉNÉRAL ET ANALYSE DE L’EXISTANTPREMIÈRE PARTIE : CADRE GÉNÉRAL ET ANALYSE DE L’EXISTANT
+PREMIÈRE PARTIE : CADRE GÉNÉRAL ET ANALYSE DE L’EXISTANT
+PREMIÈRE PARTIE : CADRE GÉNÉRAL ET ANALYSE DE L’EXISTANT
+Chapitre 1 : PRÉSENTATION DU CADRE D’ÉTUDE
+La gestion d’élevage et des fermes-parcs : concepts et enjeux
+L’élevage désigne l’ensemble des activités liées à l’élevage, à la reproduction et à l’exploitation des animaux à des fins économiques, alimentaires ou culturelles. En Afrique subsaharienne, il constitue bien plus qu’une simple activité de production, c’est un pilier identitaire, économique et social de millions de ménages ruraux. Au Sénégal, le secteur représente aujourd’hui 28% de la valeur ajoutée agricole nationale et mobilise une part importante de la population active rurale (FAO, 2026). Ces chiffres illustrent à eux seuls l’importance stratégique de ce secteur pour l’économie du pays.
+La gestion d’une exploitation d’élevage recouvre un ensemble de pratiques visant à assurer le suivi des animaux, la maitrise sanitaire du cheptel, la gestion des ressources alimentaires et la commercialisation des produits. Dans les systèmes traditionnels, ces pratiques reposent sur l’expérience accumulée des éleveurs et sur des outils rudimentaires : registres papier, mémoire individuelle, transmission orale. Si cette approche a longtemps fonctionné dans des systèmes de petite taille, elle montre rapidement ses limites dès que l’exploitation gagne en complexité et en diversité.
+Les fermes-parcs représentent précisément ce type de structures complexes. Elles se distinguent des exploitations d’élevage classiques par la diversité des espèces qu’elles hébergent et par la multiplicité de leurs activités, qui combinent production animale, accueil du public, éducation, formation et commerce. Ce modèle, encore rare en Afrique de l’Ouest, exige une rigueur de gestion particulièrement élevée. Chaque animal doit être suivi individuellement, son état de santé documenté, ses mouvements tracés. Les visiteurs doivent être planifiés et accueillis dans de bonnes conditions. Les stocks de produits doivent être maintenus à des niveaux suffisants. Et l’ensemble de ces activités doit pouvoir être piloté par une direction capable d’avoir une vision globale de son exploitation à tout moment.
+C’est dans ce contexte que la question de la modernisation des outils de gestion se pose avec acuité. Le gouvernement sénégalais l’a bien compris, en plaçant la professionnalisation des filières agropastorales au cœur de son Agenda Sénégal 2050, qui ambitionne notamment de faire émerger un entrepreneuriat pastoral moderne capable de créer de la valeur ajoutée et des emplois durables (FAO, 2026). Pour les structures comme les fermes-parcs, cette ambition passe inévitablement par l’adoption d’outils numériques de gestion adaptés à leurs spécificités
+Les systèmes d’information dans le secteur de l’élevage
+Un système d’information peut être défini comme une combinaison de technologies, de personnes et de processus qui interagissent pour collecter, stocker, traiter et distribuer de l’information au sein d’une organisation, afin de soutenir ses opérations et sa prise de décision (LAUDON & LAUDON, 2020). Cette définition, bien que générale, prend une résonance particulière dans le contexte de l’élevage, où la qualité et la disponibilité de l’information conditionnent directement la réactivité des responsables face aux événements du terrain.
+Dans le secteur de l’élevage en Afrique de l’Ouest, les initiatives en matière de systèmes et services d’information se sont multipliées au cours des deux dernières décennies, portées par le développement des technologies de l’information et de la communication. Ces initiatives ont concerné principalement les éleveurs mobiles et transhumants, avec des outils comme les plateformes d’alerte pastorale, les services d’information climatique ou les applications de suivi des marchés à bétail. (MADJI, GARBA, SALIFOU, & BANOIN, 2023) ont conduit une revue exploratoire de la littérature sur ces service d’information dédiés aux éleveurs en Afrique de l’Ouest et ont mis en évidence plusieurs constats importants. D’une part, les besoins en information des éleveurs sont bien réels et documentés. D’autre part, la majorité des services d’information mis en place peinent à s’inscrire dans la durée, faute d’un modèle économique viable, d’une implication suffisante des utilisateurs dès la phase de conception, ou d’une adéquation entre les outils proposés et les conditions réelles d’utilisation sur le terrain.
+Ce dernier point est particulièrement éclairant pour notre projet. Il met en lumière une limite récurrente des solutions génériques : elles ne sont pas conçues pour les spécificités d’une exploitation donnée, mais pour un usage moyen qui finit par ne convenir à personne vraiment. Dans le cas des fermes-parcs à activités multiples, cette inadéquation est encore plus marquée. Aucun des logiciels de gestion agricole disponibles sur le marché, qu’il s’agisse de solutions orientées élevage bovin, gestion de parc animalier ou commerce de détail ne couvre simultanément la diversité des activités que ce type de structure implique. La gestion des espèces rares, la planification des visites pédagogiques, le suivi sanitaire individualisé par animal, la gestion du stock et le traitement des demandes clients ne peuvent pas être gérés efficacement par un seul outil standard. C’est précisément ce vide que le présent projet cherche à combler, en développant une solution sur mesure, conçue à partir des processus réels de la Ferme Parc BDD.
+Présentation fonctionnelle de la ferme Bineta Djigal Diop
+La Ferme Parc BDD est une exploitation d’élevage et de découverte animale implantée à Bayakh, commune rurale située à environ 35 km de Dakar, dans la région de Thiès. Fondée par les frères Diop, héritiers d’une passion familiale profonde pour les animaux et l’élevage, elle s’est progressivement construite autour d’une vision ambitieuse : réunir en un même lieu des animaux d’exception issus des quatre coins du monde, les faire découvrir au grand public, et développer autour de cette richesse animale un modèle économique diversifié et pérenne.
+Aujourd’hui, la Ferme Parc BDD s’est imposée comme une référence à l’échelle continentale dans son domaine. Elle se distingue par la rareté et la diversité de son patrimoine animal, organisé autour de trois grandes familles. La première regroupe des espèces rares et exotiques parmi lesquelles des lamas, des kangourous et des maras de Patagonie, peu communs sur le continent africain. La deuxième rassemble des animaux sauvages d’Afrique, dont les lions, des zèbres, des antilopes, des nyalas, des gemsboks et des koudous, présents en nombre limit ê mais contribuant fortement à l’attractivité de la ferme. La troisième famille comprend des races d’élevage d’exception soigneusement sélectionnées pour leurs performances ainsi que diverses races ovines et caprines. L’ensemble du cheptel est important en nombre, à l’exception des espèces sauvages dont les effectifs restent volontairement limités.
+L’exploitation compte une trentaine d’employés aux profils variés : animaliers, soignants, personnel administratif et commercial qui assurent le fonctionnement quotidien de la ferme sous la supervision de ses responsables. Sur le plan économique, la Ferme BDD a structuré ses activités autour de cinq pôles complémentaires. La production animale constitue la base : lait de vaches, œufs, poulets de chair et pintades alimentent un circuit de vente directe. L’accueil pédagogique représente un axe de développement croissant, avec des visites organisées pour les établissements scolaires, les familles et les groupes d’amis souhaitant découvrir la diversité animale de la ferme. La boutique propose du matériel d’élevage, des aliments et des compléments pour animaux, s’adressant à une clientèle d’éleveurs professionnels et amateurs. La formation en élevage et l’accueil de stagiaires viennent compléter ce dispositif, tandis que le conseil aux porteurs de projets en élevage constitue une activité en plein essor.
+La notoriété de la Ferme Parc BDD dépasse largement le cadre local. Active sur les réseaux sociaux, elle attire régulièrement l’attention de personnalités et de médias. En octobre 2025, l’entrepreneur et philanthrope sénégalo-américain Thione Niang a effectué une visite de la ferme, saluant publiquement la qualité du travail accompli par les frères Diop, une reconnaissance qui témoigne du rayonnement de la structure au-delà des frontières du secteur.
+Analyse de l’existant : fonctionnement actuel et dysfonctionnements
+Au moment de l’étude, la gestion quotidienne de la Ferme BDD repose sur des pratiques peu formalisées et des outils non intégrés. L’observation du fonctionnement interne et les échanges avec les responsables ont permis de dresser un état des lieux précis de la situation existante et d’en identifier les principales limites.
+Sur le plan de la gestion documentaire, les informations relatives aux animaux, aux soins, aux ventes et aux stocks sont consignées sur support papier. Lorsqu’un document numérique est produit, il s’agit généralement d’un fichier rédigé dans un traitement de texte ou un tableur, destiné à être imprimé et archivé physiquement, et non à être exploité comme un outil de gestion dynamique et interrogeable. Il n’existe donc pas de base de données centralisée permettant de retrouver rapidement l’historique d’un animal, de consulter l’état du stock en temps réel ou de visualiser le planning des visites à venir.
+La gestion des visites illustre bien cette situation. Les groupes souhaitant visiter la ferme prennent contact par téléphone ou via WhatsApp, sans système de réservation formalisé. La confirmation et la planification des visites reposent entièrement sur la disponibilité et la mémoire des responsables, sans outil de suivi qui permettrait de prévenir les doublons ou d’anticiper les besoins logistiques. Cette organisation, fonctionnelle à petite échelle, devient fragile dès lors que le volume des sollicitations augmente.
+Le suivi du personnel représente une des sources de difficultés identifiées par les responsables. Dans une exploitation d’une trentaine d’employés aux missions variées, la supervision des taches quotidiennes, le suivi des missions assignées et le contrôle de leur bonne exécution nécessitent une rigueur organisationnelle que les outils actuels ne permettent pas de garantir. L’absence d’un système de traçabilité des ordres de mission et des activités du personnel rend difficile l’évaluation des performances et la détection rapide des manquements.
+De manière générale, le fonctionnement actuel de la ferme présente plusieurs dysfonctionnements structurels. L’absence de traçabilité numérique des animaux expose la ferme au risque de perte d’information notamment lors des changements de personnel. L’impossibilité de consulter un historique fiable des soins vétérinaires peut retarder la prise en charge d’un animal malade. La gestion manuelle des stocks ne permet pas de déclencher des alertes préventives en cas de rupture imminente. Et l’absence d’un tableau de bord synthétique oblige les responsables à recouper plusieurs sources d’information pour avoir une vision globale de leurs activités, ce qui ralentit la prise de décision.
+Synthèse et proposition de solution
+L’analyse du fonctionnement actuel de la Ferme BDD met en évidence un écart significatif entre la complexité de ses activités et les outils dont elle dispose pour les piloter. Une exploitation qui gère simultanément des animaux rares, une boutique, des visites pédagogiques, des soins vétérinaires, des ventes, du personnel et des demandes clients ne peut pas fonctionner durablement sur la base de registres papier et d’échanges informels par messagerie. Les risques de perte d’information, de manque de réactivité et de défaut de traçabilité sont trop importants pour une structure qui ambitionne de se développer et de consolider sa position de référence dans son domaine.
+La solution qui s’impose est le développement d’un système d’information centralisé, conçu sur mesure pour répondre aux spécificités de la Ferme BDD. Comme le rappellent Laudon et Laudon, un système d’information bien conçu permet précisément de centraliser les flux d’information au sein d’une organisation et d’en améliorer l’efficacité opérationnelle (LAUDON & LAUDON, 2020). Le recours à une solution existante du marché a été écarté pour les raisons évoquées en section 1.2 : aucun outil standard ne couvre simultanément la diversité des activités de â ferme. Le développement d’une application web dédiée, partant des processus réels identifiés sur le terrain, est l’approche la plus adaptée pour garantir une adéquation durable entre l’outil et les besoins de ses utilisateurs.
+Cette application devra permettre de centraliser la gestion des animaux et leur suivi sanitaire, de tracer les mouvements de stock et les ventes, de planifier et suivre les visites, de gérer les demandes clients et les ordres de mission, de superviser le personnel et enfin d’offrir au responsable un tableau de bord synthétique lui donnant une vision claire et permanente de l’état de ses activités. C’est précisément ce que les chapitres suivants s’attachent à concevoir et réaliser.
+Chapitre 2 : SPÉCIFICATION DES BESOINS
+Objectifs de l’étude
+Objectif général
+L'objectif général de cette étude est de concevoir et de développer un système d'information permettant à la Ferme BDD de centraliser la gestion de ses animaux, de son activité avicole et de l'accueil des visiteurs, tout en assurant la traçabilité des données.
+Objectifs spécifiques
+Pour atteindre cet objectif général, il s’agira de :
+OS1 : Analyser l'organisation actuelle de la ferme et identifier leurs besoins
+OS2 : Recueillir et formaliser les besoins fonctionnels des acteurs
+OS3 : Modéliser le système cible à l'aide des outils UML
+OS4 : Concevoir une base de données relationnelle adaptée aux activités de la ferme
+OS5 : Implémenter une application web avec Laravel répondant aux besoins identifiés
+OS6 : Assurer la traçabilité des animaux et des activités au sein de la ferme
+OS7 : Évaluer la solution développée sur les plans technique et économique
+Hypothèses de recherche
+Dans le cadre de cette étude, les hypothèses suivantes sont formulées
+H1 : La centralisation des données dans un SI réduira les pertes d'information et améliorera la réactivité du responsable de la ferme
+H2 : La mise en place d'un suivi numérique des animaux permettra d'assurer une meilleure traçabilité et de faciliter la gestion sanitaire du cheptel
+H3 : L'intégration d'un module dédié aux visites scolaires contribuera à structurer et à valoriser cette activité
+H4 : La disponibilité d'un tableau de bord centralisé améliorera la prise de décision opérationnelle au sein de la ferme
+Méthodologie adoptée
+La réalisation de ce projet a suivi une démarche structurée en plusieurs étapes complémentaires.
+Dans un premier temps, une phase d’investigation a été menée auprès des responsables de la Ferme Parc BDD. Des entretiens informels et des observations de terrain ont permis de comprendre le fonctionnement actuel de l’exploitation, d’identifier les besoins réels des utilisateurs et de délimiter le périmètre du système à développer. Cette approche empirique s’inscrit dans la démarche préconisée par (ROQUES, 2008), selon laquelle la modélisation orientée objet doit partir d’une compréhension fine du domaine métier.
+Dans un second temps, la modélisation du système a été réalisée à l’aide du langage UML, qui constitue aujourd’hui le standard de facto pour la conception des systèmes d’information orientés objet. Les diagrammes produits ont permis de formaliser les besoins et structurer l’architecture du système avant toute phase de développement.
+Enfin, le développement de l’application a été réalisé selon une approche itérative, en utilisant le framework Laravel 13 sous PHP 8.4, avec MySQL comme système de gestion de base de données et Tailwind CSS pour la conception des interfaces utilisateur.
+Identification des acteurs du système
+Un acteur, au sens de la modélisation orientée objet, désigne toute entité externe qui interagit avec le système d’information. L’analyse du fonctionnement de la Ferme Parc BDD a permis d’identifier trois acteurs principaux :
+L’Administrateur est l’acteur disposant des droits les plus étendus sur le système. Il assure la configuration générale de la plateforme, gère l’ensemble des utilisateurs et peut attribuer à tout compte le rôle d’administrateur. C’est le seul, habilité à créer des comptes utilisateurs. Étant donné que la direction de la ferme implique plusieurs responsables, le système prévoit la possibilité de disposer de plusieurs comptes administrateurs simultanément actifs, chacun bénéficiant des mêmes prérogatives.
+Le Superviseur occupe un rôle comparable à celui d’un secrétaire ou d’un assistant de gestion. Il dispose de droits limités orientés vers la saisie et la consultation. Il peut notamment enregistrer et consulter les fiches des animaux, gérer les mouvements de stock, saisir les ventes, consulter les visites et les demandes clients, recevoir des notifications et accéder à un tableau de bord restreint. Il ne peut ni supprimer des données sensibles, ni accéder aux paramètres du système.
+Le Vétérinaire est un acteur à accès restreint dont le périmètre d’intervention est strictement limité au volet sanitaire. Il peut consulter les fiches des animaux, enregistrer des soins et des interventions vétérinaires et consulter l’historique sanitaire du cheptel. Il n’a accès à aucune autre fonctionnalité du système.
+Il convient de noter que les employés de terrain n’interagissent pas directement avec le système. Leurs observations sont remontées verbalement au superviseur ou à l’administrateur, qui assurent la saisie
+Le tableau ci-dessous synthétise la répartition des droits entre les trois acteurs :
+Tableau 1: Répartition des droits entre utilisateurs
+Fonctionnalité
+Administrateur
+Superviseur
+Vétérinaire
+Gestion des utilisateurs et rôles
+Paramétrage du système
+Gestion des animaux
+Consultation
+Suivi sanitaire
+Stock et ventes
+Visites et demandes
+Consultation
+Tableau de bord
+Complet
+Limité
+Limité
+Export PDF
+Gestion des employés
+Besoins fonctionnels
+Les besoins fonctionnels décrivent ce que le système doit être capable de faire pour répondre aux attentes des utilisateurs. Ils ont été regroupés en modules cohérents correspondant aux grandes activités de la ferme.
+Gestion des animaux. Le système doit permettre d’enregistrer, de consulter, de modifier et suivre chaque animal individuellement. Chaque fiche d’animal doit renseigner l’espèce, la race, la catégorie, le sexe, la date d’entrée, le pays d’origine, le statut et la galerie photo associée.
+Gestion des espèces et races. Le système doit maintenir un référentiel structuré des espèces et des races, organisé selon une hiérarchie Catégorie – Espèce – Race, reflétant la diversité zoologique de la ferme.
+Suivi sanitaire. Le système doit offrir la possibilité d’enregistrer les soins et interventions vétérinaires par animal, avec datage et description de l’acte réalisé. Un historique consultable doit être accessible pour chaque fiche animale, permettant un suivi rigoureux de l’état de santé du cheptel.
+Gestion des stocks et de la boutique. Le système doit assurer le suivi des produits disponibles à la vente, enregistrer les mouvements de stock (entrées et sorties) et déclencher des alertes automatiques lorsque le stock d’un produit passe sous le seuil d’alerte défini.
+Gestion des ventes. Le système doit permettre l’enregistrement des ventes, qu’il s’agisse d’animaux ou de produits, en s’appuyant sur un prix de catalogue non modifiable par l’opérateur afin de garantir l’intégrité tarifaire. Il doit permettre la saisie d’un acompte et calculer automatiquement le reliquat dû, et générer un document de facturation numéroté et exportable en PDF pour chaque vente.
+Gestion des visites. Le système doit permettre la gestion du planning des visites individuelles,  scolaires et de groupes, leur confirmation, ainsi que l’envoi de notifications ou de courriers électroniques aux personnes concernées.
+Gestion des demandes clients. Le système doit offrir un espace de suivi des demandes formulées par les clients ou prospects, avec possibilité de clôture une fois traitées.
+Ordres de mission. Le système doit permettre la planification et le suivi des missions internes assignées aux employés de la ferme.
+Gestion des employés. Le système doit assurer la gestion des informations relatives au personnel de la ferme.
+Module Utilisateurs et rôles. Le système doit permettre à l’administrateur de créer des comptes, d’attribuer des rôles et de gérer les accès de chaque utilisateur.
+Notifications internes. Le système doit intégrer un mécanisme de notifications internes permettant d’alerter les utilisateurs concernés en cas d’événement important (alerte stock, nouvelle demande, visite confirmée, etc.).
+Gestion des médias. Le système doit permettre d’uploader des photos et des liens vidéo pour les fiches des animaux, ainsi que des catalogues PDF téléchargeables depuis la vitrine publique.
+Tableau de bord. Le système doit proposer une vue synthétique présentant des statistiques et indicateurs clés sur les activités de la ferme, avec un niveau d’accès adapté au rôle de l’utilisateur connecté.
+Vitrine publique. Le système doit inclure une interface publique accessible sans authentification, permettant de présenter les animaux de la ferme, les catalogues disponibles et un formulaire de contact. Cette vitrine est strictement séparée du back-office.
+Besoins non fonctionnels
+Les besoins non fonctionnels définissent les contraintes de qualité auxquelles le système doit se conformer, indépendamment des fonctionnalités qu’il propose.
+Sécurité. L’accès au back-office doit être protégé par un système d’authentification robuste. La gestion des rôles doit garantir que chaque utilisateur n’accède qu’aux fonctionnalités correspondant à son profil. La vitrine publique doit être totalement cloisonné de l’espace d’administration.
+Performance. Le système doit assurer des temps de chargement acceptables, y compris pour les pages affichant de grandes quantités de données. La pagination des listes et l’optimisation des requêtes en base de données sont des exigences techniques à respecter lors du développement.
+Ergonomie. L’interface doit être intuitive, responsive et navigable de manière fluide, aussi bien depuis un ordinateur que depuis une tablette. La clarté de la navigation doit permettre une prise en main rapide par des utilisateurs non techniciens.
+Maintenabilité. Le code doit respecter l’architecture MVC imposée par le framework Laravel. Les migrations de base de données doivent être versionnées, et le code source doit être géré via un dépôt Git afin de faciliter le suivi des évolutions et la collaboration éventuelle.
+Disponibilité. Le système doit être stable et déployable en environnement de production sans contraintes techniques majeures.
+Confidentialité. Les données internes de la ferme (fiches animaux, données de ventes, informations employés) ne doivent en aucun cas être accessibles depuis la vitrine publique.
+Périmètre du système
+La délimitation du périmètre du système permet de préciser ce qui relève du champ de ce projet et ce qui en est volontairement exclu, afin d’éviter toute ambiguïté dans les phases de conception et de développement.
+Fonctionnalités incluses. Le système couvre l’intégralité de la gestion interne de la Ferme BDD : gestion des animaux et du suivi sanitaire, gestion du stock et des ventes, planification des visites, traitement des demandes clients, gestion des ordres de missions et des employés, administration des utilisateurs et des rôles, gestion des médias, notifications internes, exports PDF et vitrine publique.
+Fonctionnalités exclues. Le présent projet n’inclut pas la comptabilité formelle, le paiement en ligne, le développement d’une application mobile native, la géolocalisation, la gestion des ressources humaines au sens complet du terme, ni le traitement automatisé des emails entrants. Ces fonctionnalités pourront faire l’objet d’évolutions futures du système.
+DEUXIÈME PARTIE : CONCEPTION DU SYSTÈMEDEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+DEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+DEUXIÈME PARTIE : CONCEPTION DU SYSTÈME
+Chapitre 3 : MÉTHODE DE MODELISATION
+Introduction à la modélisation orientée objet
+La conception d’un système d’information constitue une étape cruciale dans tout projet informatique. Elle permet de formaliser les besoins identifiés lors de l’analyse et de structurer la solution technique avant toute phase de développement. Selon (ROQUES, 2008), modéliser consiste à construire une représentation abstraite et simplifiée d’un système réel, dans le but de mieux le comprendre, de le communiquer et de le réaliser.
+L’approche orientée objet s’est imposée comme le paradigme dominant en génie logiciel depuis les années 1990. Contrairement à l’approche fonctionnelle qui décompose un système en fonctions, l’approche orientée objet le décompose en entités appelées objets qui encapsulent à la fois des données et des comportements. Cette vision est particulièrement adaptée à la modélisation de systèmes d’information complexes, car elle reflète fidèlement la réalité du domaine métier (Booch, Rumbaugh, & Jacobson, 1999).
+Dans le cadre de ce projet, la modélisation orientée objet a été retenue pour concevoir le système d’information de la Ferme Parc BDD. Elle permet de représenter naturellement les entités du domaine ainsi que leurs interactions, et facilite le passage vers l’implémentation en Laravel, qui repose lui-même sur les principes de la programmation orientée objet.
+Le langage UML
+Origine et standardisation
+UML, acronyme de Unified Modeling Language, est un langage de modélisation graphique standardisé, conçu pour spécifier, visualiser, construire et documenter les artefacts d’un système logiciel. Il a été adopté comme standard par l’Object Management Group (OMG) en 1997 et devenu la référence internationale en matière de modélisation orientée objet (OMG, 2017). Il ne s’agit pas d’une méthode de développement mais d’un langage de notation permettant de représenter visuellement différents aspects d’un système.
+Formalisme et structure
+UML propose quatorze types de diagrammes répartis en deux grandes familles :
+Les diagrammes structurels, qui décrivent l’organisation statique du système : diagramme de classes, de composants, de déploiement, d’objets, de paquetages, de structures composites et de profils.
+Les diagrammes comportementaux, qui décrivent la dynamique du système et les interactions entre ses éléments : diagramme de cas d’utilisation, de séquence, de communication, d’états-transitions, d’activités, de temps et de vue d’ensemble des interactions.
+Chaque diagramme mobilise un formalisme graphique précis notamment par des classes représentées par des rectangles à trois compartiments, associations matérialisées par des traits, acteurs symbolisés par des bonshommes, messages représentés par des flèches horizontales dans les diagrammes de séquence. Ce formalisme normalisé garantit une lecture et une interprétation univoques, indépendamment du contexte ou de l’outil utilisé. Comme le précise Laurent Audibert, « UML est avant tout un langage : il possède une syntaxe (les notations graphiques) et une sémantique (la signification précise de chaque élément) » (AUDIBERT, 2009).
+UML dans la pratique du développement
+Dans un projet de développement, UML intervient à plusieurs étapes du cycle de vie logiciel. En phase d’analyse, les diagrammes de cas d’utilisation permettent de capturer les besoins fonctionnels du point de vue des utilisateurs. En phase de conception, le diagramme de classes structure les entités du domaine et leurs relations, tandis que les diagrammes de séquence modélisent les échanges entre objets pour réaliser un scénario donné. En phase de développement, ces modèles servent de référence directe pour l’implémentation, notamment dans un framework MVC tel que Laravel où chaque classe du modèle correspond à une entité du diagramme de classes.
+Parmi les avantages reconnus d’UML, on retient notamment sa standardisation internationale qui facilite la communication entre les parties prenantes d’un projet, son expressivité qui permet de représenter des systèmes de toute complexité, et sa complémentarité avec les langages de programmation orientée objet, qui rend le passage de la conception à l’implémentation plus direct et moins sujet aux erreurs (ROQUES, 2008).
+Les diagrammes retenus pour le projet
+Au regard des besoins identifiés et de la nature du système à concevoir, trois types de diagrammes UML ont été retenus pour ce projet.
+Le diagramme de cas d’utilisation répond à la question : qui fait quoi dans le système ? Il représente les interactions entre les acteurs et les fonctionnalités du système. Il délimite le périmètre du système et sert de point de départ à toute la démarche de conception.
+Le diagramme de classes répond à la question : comment les données sont-elles structurées ? Il représente les entités métier du système, leurs attributs, leurs méthodes et leurs relations. C’est le diagramme le plus important de ce projet car il constitue le fondement de la base de données et des modèles Eloquent de l’application. Les règles de gestion métier de la Ferme BDD y sont formalisées sous forme de contraintes et de multiplicités entre classes.
+Les diagrammes de séquence répondent à la question : comment se déroule telle action précise, étape par étape ? Ils représentent les échanges entre les acteurs et le système dans le temps. Six scénarios ont été retenus : un scénario transversal d’authentification et de contrôle d’accès par rôle (RBAC), réutilisé par référence dans les autres diagrammes, ainsi que cinq scénarios métier couvrant l’enregistrement d’une vente avec acompte et génération de facture, la réservation d’une visite avec confirmation par email, l’enregistrement d’une demande client avec création d’un ordre de mission, et la sortie de stock avec alerte de seuil critique. Ces scénarios couvrent les flux métier les plus critiques et illustrent les principales interactions entre les acteurs, le système et la base de données.
+Le choix de ces trois types de diagrammes répond à un souci d’équilibre entre complétude et lisibilité. Ensemble, ils offrent une vision à la fois statique et dynamique du système, suffisante pour guider l’implémentation sans alourdir inutilement la documentation.
+Chapitre 4 : MODÉLISATION ET ARCHITECTURE DU SYSTEME
+Diagrammes de cas d’utilisation
+Avant de présenter les diagrammes, il convient de rappeler les conventions UML utilisées. Un acteur est représenté par un stickman et désigne toute entité externe interagissant avec le système. Un cas d’utilisation est représenté par un ovale et décrit une fonctionnalité offerte par le système. Les relations entre cas d’utilisation peuvent être de trois types : la relation d’association simple relie un acteur à ses cas d’utilisation ; la relation d’inclusion notée <<include>>, indique qu’un cas d’utilisation en déclenche obligatoirement un autre ; la relation d’extension notée <<extend>>, indique qu’un cas d’utilisation en étend un autre sous certaines conditions seulement.
+Le SI de la Ferme Parc BDD implique trois acteurs principaux dont les rôles et périmètres d’action ont été définis au chapitre précédent. Six diagrammes de cas d’utilisation ont été produits, couvrant les modules suivants : gestion des animaux, suivi sanitaire, ventes, visites, demandes et ordres de mission, stock et boutique.
+Gestion des animaux : C’est le module central de l’application. L’Administrateur y dispose de tous les droits : créer et modifier les fiches animales, changer le statut d’un animal, supprimer une fiche et décider de sa publication sur la vitrine publique. Le Superviseur peut de son côté ajouter de nouveaux animaux et consulter les fiches existantes.
+Figure 1:Use Case - Gestion animaux
+Suivi sanitaire : Ce module est le domaine réservé du Vétérinaire. Il peut y enregistrer des soins et consulter l’historique sanitaire de chaque animal. L’Administrateur dispose des mêmes droits, avec en plus une vision d’ensemble sur tout le cheptel. Chaque enregistrement de soin déclenche automatiquement le passage du statut de l’animal à « en_soin ».
+Figure 2:Use Case Gestion Sanitaire
+Gestion des visites : La planification des visites scolaires et de groupe relève de l’Administrateur, seul habilité à confirmer ou annuler une visite. Le Superviseur peut consulter le planning sans intervenir dessus. Lorsqu’une visite est confirmée et qu’une adresse email a été renseignée, le système envoie automatiquement un message de confirmation au groupe concerné.
+Figure 3: Use Case Gestion Visites
+Gestion des ventes : L’Administrateur et le Superviseur partagent ce module. Il couvre les ventes d’animaux et les ventes de produits, avec génération automatique des effets correspondants dans le système. Un export PDF du justificatif de vente est disponible à l’issue de chaque transaction.
+Figure 4:Use Case Gestion Ventes
+Demandes et ordres de mission : 
+Figure 5: Use Case - Demandes et Ordres de mission
+Stock, boutique et catalogue : Il couvre la gestion des produits, les mouvements de stock et le déclenchement d’alertes lorsque le stock descend sous un seuil critique. La gestion du catalogue de la vitrine publique y est également intégrée.
+Figure 6:Use Case - Gestion stock, Boutique et Catalogue
+Diagramme de classes
+Figure 7: Diagramme de classes
+Description des classes
+Le diagramme de classes modélise la structure statique du système. Il identifie les entités du domaine métier, leurs attributs, leurs méthodes et les relations qui les unissent. Pour ce projet, seize classes ont été identifiées, regroupées ici en quatre pôles fonctionnels cohérents.
+Pôle classification animale (Categorie, Espece, Race) :
+Ces trois classes forment la hiérarchie systématique du système. Une catégorie regroupe plusieurs espèces, et une espèce peut se décliner en plusieurs races. Elles constituent le référentiel de base à partir duquel chaque animal est classifié.
+Pôle animal et santé (Animal, Soin, Media) :
+Animal est la classe centrale du domaine. Elle porte les informations d’identification de chaque individu (nom, sexe, date d’entrée, pays d’origine) ainsi que son statut courant, qui peut prendre plusieurs valeurs allant de disponible, vendu, etc. Ses méthodes setStatut(), publierSurVitrine(),… traduisent directement les règles de gestion de la ferme. Soin enregistre les interventions vétérinaires et entretient avec animal une relation de composition car un soin ne peut pas exister sans l’animal auquel il se rapporte. Media est une entité polymorphique : grâce aux attributs entite_type et entite_id, elle peut être associée à n’importe quelle entité du système, qu’il s’agisse d’un animal, d’un produit ou d’un catalogue
+Pôle commercial et stock (Produit, MouvementStock, Vente, Client) :
+Produit gère les articles disponibles à la vente, avec un seuil d’alerte permettant de déclencher une notification lorsque le stock devient insuffisant. MouvementStock trace chaque entrée et sortie de marchandise, garantissant une traçabilité complète des flux. Vente centralise toutes les transactions commerciales, qu’elles portent sur un animal ou un produit, et déclenche automatiquement les mise à jour correspondantes. Client regroupe les informations des acheteurs et demandeurs.
+Pôle opérationnel et administratif (Demande, OrdreMission, Visite, Employe, User, Notification ) :
+Demande modélise les sollicitations des clients et peut générer des ordres de mission. OrdreMission planifie les interventions internes, éventuellement liées à des animaux. Visite gère le planning des groupes accueillis à la ferme. User contrôle les accès au back-office via un système de rôles. Employe stocke les informations du personnel, indépendamment des accès au système. Notification centralise les alertes internes générées à destination des utilisateurs.
+Règles de gestion formalisées
+Les règles de gestion expriment les contraintes et les logiques métier qui gouvernent le fonctionnement du système. Elles ont été établies à partie de l’analyse du terrain et constituent le fondement des choix de modélisation retenus dans le diagramme de classes.
+RG01: Un animal appartient obligatoirement à une espèce. Une espèce peut regrouper plusieurs animaux.
+RG02 : Une espèce appartient obligatoirement à une catégorie. Une catégorie peut regrouper plusieurs espèces
+RG03 : Une race appartient obligatoirement à une espèce. Un animal peut être associé à une race, cette association étant optionnelle.
+RG04 : Un soin est obligatoirement associé à un animal et à un utilisateur. Un animal peut avoir plusieurs soins. Un soin ne peut exister sans l’animal auquel il est rattaché.
+RG05 : Une vente est obligatoirement associée à un client et à un utilisateur. Elle concerne un animal ou un produit, jamais les deux simultanément
+RG06 : Un animal ne peut être vendu qu’une seule fois. Lors de l’enregistrement d’une vente, son statut passe automatiquement à « vendu ».
+RG07 : Un produit dispose d’un seuil d’alerte. Lorsque la quantité en stock descend sous ce seuil à la suite d’une sortie, une alerte est déclenchée automatiquement
+RG08 : Chaque mouvement de stock est rattaché au produit concerné et à l’utilisateur qui l’a enregistré. Il est de type « entrée » ou « sortie » et met à jour le stock du produit concerné.
+RG09 : Une visite est enregistrée par un utilisateur. Son statut évolue selon le cycle : en attente – confirmée – effectuée / annulée.
+RG10 : Lors de la confirmation d’une visite, un email de confirmation est automatiquement envoyé au groupe si une adresse email a été renseignée.
+RG11 : Une demande client est obligatoirement associée à un client et à un utilisateur chargé de la traiter. Elle peut générer plusieurs ordres de mission ; tout ordre de mission est nécessairement issu d’une demande
+RG12 : Un ordre de mission est obligatoirement associé à un administrateur responsable. Il peut être lié à une demande client ou à un animal, ces associations étant optionnelles.
+RG13: Un utilisateur dispose d’un rôle unique parmi trois : administrateur, superviseur, vétérinaire. Ce rôle détermine ses droits d’accès dans le système.
+RG14 : Un employé peut être optionnellement associé à un compte utilisateur
+RG15 : Une notification est obligatoirement associée à un utilisateur. Elle est déclenchée automatiquement par le système lors de l’enregistrement d’une nouvelle demande de visite.
+RG16 : Un média est associé soit à un animal, soit à aucune entité dans le cas des catalogues généraux
+Passage au modèle relationnel
+Le modèle relationnel est un modèle de représentation des données organisées sous forme de tables, aussi appelées relations. Le passage du diagramme de classes au modèle relationnel consiste à traduire les classes et leurs relations en tables et clés étrangères. Ce passage suit des règles établies par la théorie des bases de données relationnelles de Merise.
+Ce passage suit des règles de transformation bien établies. Toute classe devient une table, tout attribut devient une colonne, tout identifiant devient une clé primaire et les relations entre classes sont traduites selon leur type : une association « un à plusieurs » se traduit par une clé étrangère dans la table du côté « plusieurs » ; une association « plusieurs à plusieurs » génère une table intermédiaire portant les clés étrangères des deux tables concernées.
+Le modèle relationnel du SI de la Ferme Parc BDD est présenté ci-dessous.
+Les clés primaires sont indiquées par le symbole PK et les clés étrangères par FK avec le symbole (#).
+categories (id , nom, description)
+especes (id, nom, description, #categorie_id)
+races (id, nom, type_production, origine, caracteristiques, #espece_id)
+animals (id, nom, sexe, date_entree, pays_origine, statut, prix, disponible_vitrine, #espece_id, #race_id)
+soins (id, date, type_intervention, produit_utilise, observations, #animal_id, #user_id)
+clients (id, nom, prenom, contact, email, type, notes)
+produits (id, nom, type, quantite_stock, seuil_alerte, unite)
+mouvements_stock (id, date, type, quantite, motif, #produit_id, #user_id)
+ventes (id, date, type_vente, quantite, prix,  #animal_id, produit_id, #client_id, #user_id)
+visites (id, nom_groupe, type_visiteur, date, nombre_personnes, email_contact, statut, #user_id)
+demandes (id, type, objet, date_reception, statut, notes, #client_id, #user_id)
+ordres_mission (id, type, date_prevue, lieu_depart, destination, statut, notes, #user_id, #animal_id, #demande_id)
+employes (id, nom, prenom, role, contact, #user_id)
+users (id, nom, prenom, email, password)
+notfications (id, message, lu, date, #user_id)
+medias (id, type, path, titre, description, entite_type, entite_id, est_principale)
+Diagrammes de séquence
+Cinq scénarios clés ont été modélisés sous forme de diagrammes de séquence. Ces scénarios ont été sélectionnés pour leur représentativité des processus centraux du système et la richesse des interactions qu’ils impliquent.
+Authentification : L’utilisateur soumet ses identifiants via le formulaire de connexion. Le système les confronte à la base de données. En cas de succès, le rôle du compte est chargé et l’utilisateur est redirigé vers son tableau de bord. En cas d’échec, un message d’erreur générique est retourné, sans indication sur la nature précise de l’erreur, ce qui est une bonne pratique de sécurité.
+Figure 8:Diagramme de séquence de "s'authentifier"
+Sortie de stock et alerte : Le superviseur après connexion va saisir une sortie de produit, le système va ensuite vérifier si le stock est suffisant. Si oui, le stock est décrémenté, et si le seuil d’alerte est atteint, une alerte est émise.
+Figure 9 : Séquence «Sortie de stock et Alerte » 
+Demande de visite : Le visiteur réserve un créneau sur la vitrine (date, personnes, contact), sa demande sera au statut « en attente ». L’administrateur va consulter ses demandes et cliquer sur « Confirmer », la visite changeant alors de statut dans la base et le visiteur en sera notifié.
+Figure 10: Séquence "Demande de visite"
+Enregistrement d’une vente & Facture PDF : L’administrateur choisit l’article : le prix catalogue fixe est chargé en lecture seule. Il saisit la quantité et l’acompte : le reliquat est calculé automatiquement. La vente est insérée dans la base, le stock ou le statut est mis à jour. La facture PDF A4 est générée et téléchargée.
+Figure 11: Séquence "Enregistrement d'une vente"
+Traitement d’une demande et Ordre de mission : L’administrateur sélectionne une demande reçue, il affecte à un employé disponible une mission visant à traiter la demande. Le système va créer l’ordre de mission et passée la demande au statut « traitée ».
+Figure 12:Séquence "Traitement d’une demande"
+Enregistrement d’un soin : Le vétérinaire après s’être connecté avec ses accès va sélectionner l’animal et saisir le soin administré, qu’il s’agisse de diagnostic ou traitement. Le système va insérer le soin dans la base de données, mettre à jour l’historique des soins de l’animal et écrire dans le journal d’audit.
+Figure 13 : Scénario "Enregistrement d'un soin"
+Architecture technique
+Le SI de la Ferme Parc BDD repose sur une architecture trois tiers, qui constitue le modèle de référence pour les applications web (LAUDON & LAUDON, 2020). Cette architecture sépare distinctement trois couches fonctionnelles.
+La couche présentation correspond à l’interface utilisateur, les vues Blade rendues dans le navigateur. Elle est responsable de l’affichage des données et de la collecte des actions utilisateur.
+La couche logique métier correspond au traitement des données, les contrôleurs et modèles Laravel. Elle implémente les règles de gestion, orchestre les interactions entre les différentes composantes du système et assure la sécurité des accès.
+La couche données correspond au stockage persistant, la base de données MySQL. Elle conserve l’ensemble des informations du système et garantit leur intégrité par le biais des contraintes définies lors des migrations.
+Figure 14:Schéma de l'architecture trois tiers
+Le pattern architectural retenu est le MVC (Modèle Vue Contrôleur). Dans ce pattern, le Modèle représente les données et la logique métier, la Vue assure l’affichage, et le Contrôleur fait le lien entre les deux en traitant les requêtes entrantes et en retournant les réponses appropriées. Laravel implémente nativement ce pattern, ce qui a guidé le choix de ce framework pour ce projet.
+TROISIÈME PARTIE : RÉALISATION ET ÉVALUATIONTROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+TROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+TROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+Chapitre 5 : IMPLÉMENTATION
+5.1. Environnement et technologies utilisés
+Le développement de l’application s’est déroulé dans un environnement local constitué des outils suivants :
+La pile logicielle repose sur XAMPP, qui fournit un serveur Apache local, un serveur MySQL pour la gestion de la base de données, et un interpréteur PHP 8.4.12. L’éditeur de code utilisé tout au long du développement est Visual Studio Code, choisi pour sa légèreté, sa richesse en extensions et sa compatibilité native avec PHP et les projets Laravel.
+Côté framework et bibliothèques, l’application est construite sur Laravel 13.8, dernière version stable du framework PHP au moment du développement. Les vues sont générées par le moteur de templates Blade, natif à Laravel, et la mise en forme visuelle est assurée par Tailwind CSS. La gestion des dépendances PHP est assurée par Composer, et celle des dépendances front-end par Node.js/npm.
+Le tableau ci-dessous récapitule l’ensemble des technologies mobilisées :
+Tableau 2: Tableau récapitulatif des technologies utilisées
+Technologie
+Rôle
+Version
+PHP
+Langage côté serveur
+8.4.12
+Laravel
+Framework MVC
+13.8
+MySQL
+SGBD
+Via XAMPP
+Blade
+Moteur de templates
+Natif Laravel
+Tailwind CSS
+Framework CSS
+3.1.0
+Alpine.js
+Réactivité légère coté client
+3.4.2
+Vite
+Bundler et compilation
+8.0.0
+Visual Studio Code
+Éditeur de code
+1.123.0
+XAMPP
+Environnement serveur local
+3.3.0
+Composer
+Gestionnaire de dépendances PHP
+2.9.1
+npm
+Gestionnaire de dépendances front-end
+11.12.1
+Barryvdh/Laravel-DomPDF
+Génération de documents
+Git
+Versionnement du code
+2.53.0
+Plusieurs bibliothèques complémentaires ont également été intégrées au projet :
+spatie/laravel-permission : gestion des rôles et permissions utilisateurs
+barryvdh/laravel-dompdf : génération des exports PDF (fiches animaux, planning des visites)
+laravel/breeze : système d’authentification léger (connexion, déconnexion, protection des routes)
+5.2. Justification des choix techniques
+Le choix de Laravel comme framework principal s’est imposé pour plusieurs raisons. Il implémente nativement l’architecture MVC retenue lors de la conception, ce qui assure une cohérence directe entre les modèles UML produits et la structure du code. Son ORM intégré, Eloquent, simplifie considérablement les interactions avec la base de données et traduit naturellement les relations définies dans le diagramme de classes. Laravel dispose également d’un système de migrations qui versionne l’évolution du schéma de la base de données, d’un mécanisme de middleware pour la gestion des rôles et des accès, et d’un écosystème de packages matures qui accélèrent le développement de fonctionnalités récurrentes comme l’authentification.
+Le package Spatie Permission a été retenu pour la gestion des rôles car il est la référence dans l’écosystème Laravel pour ce besoin. Il offre un système de contrôle d’accès basé sur les rôles complet, une intégration transparente avec le modèle User et une syntaxe expressive qui simplifie la protection des routes.
+PHP 8.4.12 a été retenu parce qu’il s’agit de la version la plus récente et la plus performante du langage, et parce qu’il est nativement supporté par Laravel 13. Ses améliorations en matière de typage et de performances par rapport aux versions antérieures en font un choix techniquement solide.
+Tailwind CSS a été préféré à d’autres frameworks comme Bootstrap pour sa flexibilité et son approche utilitaire, qui permet de construire des interfaces personnalisées sans surcharger la base de code de styles inutilisés. Alpine.js le complète naturellement en apportant la réactivité nécessaire sans la complexité d’un framework JavaScript complet comme Vue ou React, qui aurait été surdimensionné pour les besoins de ce projet. Il s’intègre très bien avec Blade et produit des interfaces responsives sans configuration complexe.
+Vite assure la compilation et le bundling des assets front-end avec un rechargement à chaud pendant le développement, ce qui a rendu l’expérience de développement considérablement plus fluide.
+Enfin, MySQL a été retenu comme système de gestion de base de données pour sa compatibilité totale avec Laravel et Eloquent, sa robustesse éprouvée et sa disponibilité native dans XAMPP.
+5.3. Structure de l’application
+L’application suit la structure standard d’un projet Laravel, organisée autour du patron MVC. Les dossiers principaux sont les suivants :
+app/Models/ - contient les modèles Eloquent correspondant aux entités du diagramme de classes (Animal, Soin, Produit, Vente, etc.)
+app/Http/Controllers/ – contient les contrôleurs qui orchestrent la logique de traitement pour chaque module
+app/Http/Middleware/ - contient les middlewares de gestion des rôles et des accès
+resources/views/ - contient les vues Blade organisées par module
+database/seeders/ - contient les seeders pour l’initialisation des données de référence
+routes/web.php – définit l’ensemble des routes de l’application
+public/ - contient les assets compilés (CSS, JS) et les médias uploadés.
+L’application est organisée en deux espaces distincts : le back-office, accessible via le préfixe /admin et protégé par les middlewares d’authentification et de rôle, et la vitrine publique, accessible sans authentification depuis la racine du site.
+5.4. Fonctionnalités réalisées
+L’ensemble des modules prévus lors de la spécification des besoins a été implémenté. Voici un tour d’horizon des fonctionnalités réalisées.
+Authentification et gestion des accès : Le système d’authentification repose sur Laravel Breeze. Chaque utilisateur se connecte avec son email et son mot de passe, et est redirigé vers un tableau de bord adapté à son rôle. Le middleware de rôle, géré par Spatie Permission, filtre les accès à chaque route selon le profil de l’utilisateur connecté qu’il soit Administrateur, Superviseur ou Vétérinaire.
+Gestion des animaux : Le module permet de créer, modifier, consulter et archiver les fiches individuelles des animaux. Chaque fiche intègre les informations d’identification, le statut courant, la catégorie, l’espèce, la race et une galerie multimédia. La publication sur la vitrine est conditionnée au statut « disponible » de l’animal. Un export PDF de la fiche individuelle est disponible.
+Suivi sanitaire : Les soins et interventions vétérinaires sont enregistrés par animal, avec horodatage, type d’intervention, produit utilisé et observations. L’enregistrement d’un soin met automatiquement à jour le statut de l’animal. L’historique sanitaire est consultable depuis la fiche de chaque animal.
+Gestion du stock et de la boutique : Les produits sont gérés avec leurs quantités et seuils d’alerte. Chaque mouvement de stock (entrée ou sortie) est tracé avec son motif et son auteur. Une alerte est déclenchée automatiquement lorsqu’un produit passe sous son seuil critique.
+Gestion des ventes : Le module couvre les ventes d’animaux et de produits. Selon le type de vente, le système met automatiquement à jour le statut de l’animal et décrémente le stock. Un export PDF du justificatif de vente est disponible.
+Gestion des visites : Le planning des visites est géré avec confirmation, annulation et envoi automatique d’un email si une adresse de contact est renseignée. Le cycle de vie de la visite (en attente ⟶ confirmée ⟶ effectuée) est respecté.
+Gestion des demandes et ordres de mission : Les demandes clients sont suivies de leur réception à leur clôture. Une demande peut générer un ou plusieurs ordres de mission, planifiés et suivis dans un module dédié.
+Gestion des employés et des utilisateurs : Les informations du personnel sont gérées indépendamment des comptes d’accès. L’Administrateur crée les comptes, attribue les rôles et peut élever un utilisateur au rang d’administrateur.
+Journal d’activité. Toutes les actions sensibles effectuées dans le système sont journalisées : connexion, déconnexion, création, modification et suppression sur les entités principales. Ce journal est consultable par l’Administrateur et garantit une traçabilité complète des opérations.
+Notifications internes : Le système génère des notifications internes à destination des utilisateurs concernés lors d’événements significatifs :alerte de stock, nouvelle demande, visite confirmée.
+Vitrine publique : Une interface publique présente les animaux disponibles, les catalogues et un formulaire de contact. Elle est entièrement cloisonnée du back-office.
+Tableau de bord : Un tableau de bord centralisé affiche les indicateurs clés de la ferme : nombre d’animaux par statut, ventes récentes, visites à venir, alertes stock en cours. Son contenu est adapté au rôle de l’utilisateur connecté.
+5.5. Aperçu des interfaces
+Les captures d’écran présentées dans cette section illustrent les principales interfaces de l’application.
+Figure 15:Page de connexion au back-office
+Figure 16:Tableau de bord - vue Administrateur
+Figure 17: Liste des animaux avec filtres et badges
+Figure 18: Fiche détaillée d'un animal
+Figure 19: Enregistrement d'un soin
+Figure 20: Enregistrement d'une vente
+Figure 21: Gestion des visites
+Figure 22: Planning des visites
+Figure 23: Gestion du stock
+Figure 24: Enregistrement d'un mouvement de stock
+Figure 25: Historique des activités
+Figure 26: Page d'accueil de la vitrine publique
+Figure 27: Catalogue des animaux dans la vitrine publique
+Chapitre 6 : TESTS ET ÉVALUATION
+6.1. Stratégie de tests
+Les tests réalisés dans le cadre de ce projet sont des tests fonctionnels manuels, c’est-à-dire des vérifications effectuées directement dans l’interface de l’application en simulant les actions réelles des utilisateurs. Cette approche, bien qu’elle ne remplace pas les tests automatisés, est adaptée au cadre de ce projet et permet de couvrir efficacement les scénarios d’utilisation les plus critiques.
+La stratégie adoptée consiste à tester chaque module de manière indépendante, en couvrant trois types de situations : le cas nominal (tout se passe comme prévu), le cas alternatif (une condition particulière est rencontrée) et le cas d’erreur (l’utilisateur saisit des données incorrectes ou tente une action non autorisée). Chaque test est documenté avec le cas testé, les données d’entrée utilisées, le résultat attendu, le résultat obtenu et le statut final, passé ou échoué.
+6.2. Tests fonctionnels
+Les tableaux ci-dessous présentent les résultats des tests fonctionnels réalisés par module. La colonne Statut indique si le test est passé () ou échoué ().
+Module Authentification et contrôle d’accès
+Tableau 3: Test du module Authentification
+Cas de test
+Données entrées
+Résultat attendu
+Résultat obtenu
+Statut
+Connexion avec identifiants valides
+Email et mot de passe corrects
+Redirection vers le tableau de bord selon le rôle
+Redirection correcte
+Connexion avec mot de passe incorrect
+Email et mot de passe erronés
+Message d’erreur, pas de connexion
+Message d’erreur affiché
+Accès à une page protégée sans connexion
+URL du back-office saisie directement
+Redirection vers la page de connexion
+Redirection correcte
+Accès à une fonctionnalité non autorisée
+Connexion en tant que véto, tentative d’accès aux ventes
+Accès réfusé
+Accès refusé
+Module Gestion des animaux
+Tableau 4: Test du module Gestion des animaux
+Cas de test
+Données d’entrée
+Résultat attendu
+Résultat obtenu
+Statut
+Ajout d’animal avec tous les infos
+Données complètes + photo
+Animal enregistré, statut « disponible » par défaut
+Ajout sans champ obligatoire
+Formulaire incomplet
+Message d’erreur de validation
+Modification du statut
+Passage à « en_soin »
+Statut mis à jour, animal retiré de la vitrine
+Publication sur la vitrine
+Animal au statut « disponible »
+Animal visible sur la vitrine publique
+Tentative de publication d’un animal vendu
+Animal au statut « vendu »
+Publication impossible
+Module Suivi sanitaire
+Tableau 5: Test du module Suivi sanitaire
+Cas de test
+Données d’entrée
+Résultat attendu
+Résultat obtenu
+Statut
+Enregistrement d’un soin
+Animal sélectionné, intervention, observations
+Soin enregistré, statut « en_soin »
+Consultation de l’historique sanitaire
+Fiche animal existante
+Liste des soins passés affichée
+Module Ventes
+Tableau 6: Test du module Vente
+Cas de test
+Données d’entrée
+Résultat attendu
+Résultat obtenu
+Statut
+Vente d’un animal disponible
+Animal sélectionné, client, prix
+Vente enregistrée, statut animal ⟶ « vendu »
+Vente d’un produit en stock
+Produit, quantité, client
+Vente enregistrée, stock décrémenté
+Tentative de vente d’un animal déjà vendu
+Animal au statut « vendu » 
+Erreur, vente impossible
+Export PDF d’un justificatif
+Vente enregistrée
+PDF généré et téléchargeable
+Module Stock
+Tableau 7: Test du module Stock
+Cas de test
+Données d’entrée
+Résultat attendu
+Résultat obtenu
+Statut
+Enregistrement d’une entrée de stock
+Produit, quantité, motif
+Stock mis à jour, mouvement tracé
+Stock passant sous le seuil d’alerte
+Vente ramenant le stock sous le seuil
+Alerte déclenchée
+Module Visites
+Tableau 8: Test du module Visites
+Cas de test
+Données d’entrée
+Résultat attendu
+Résultat obtenu
+Statut
+Création d’une visite
+Données du groupe, date
+Visite enregistrée en statut « en_attente »
+Confirmation d’une visite avec email
+Email de contact renseigné
+Statut⟶ « confirmée » , email envoyé
+Confirmation sans email
+Pas d’adresse renseignée
+Statut⟶ « confirmée », pas d’envoi
+Module Journal d’activité
+Cas de test
+Résultat attendu
+Résultat obtenu
+Statut
+Connexion d’un utilisateur
+Entrée de log créée avec action « connexion » 
+Création ou modification d’une entité
+Entrée de log créée avec utilisateur et entité concernée
+Consultation du journal par l’admin
+Liste paginée avec des actions affichée
+6.3. Évaluation par rapport aux objectifs
+Cette section confronte les résultats obtenus aux objectifs spécifiques définis en début de projet.
+OS1 : Analyser l’organisation actuelle et identifier les besoins. Cet objectif a été atteint à travers les entretiens menés auprès des responsables de la ferme et l’observation directe du fonctionnement existant, dont les résultats sont présentés dans la première partie de ce mémoire.
+OS2 : Recueillir et formaliser les besoins fonctionnels. Les besoins ont été formalisés au chapitre 2, couvrant l’ensemble des activités de la ferme et validés auprès des acteurs concernés.
+OS3 : Modéliser le système cible à l’aide des outils UML. Les diagrammes de cas d’utilisation, de classes et de séquence produits au chapitre 4 constituent une modélisation complète et cohérente du système.
+OS4 : Concevoir une base de données relationnelle adaptée. Le modèle relationnel dérivé du diagramme de classes couvre l’ensemble des entités du domaine et respecte les règles de gestion métier de la ferme.
+OS5 : Implémenter une application web avec Laravel. L’application est développée sous Laravel 13.8 et couvre l’intégralité des modules fonctionnels prévus.
+OS6 : Assurer la traçabilité des animaux et des activités. La traçabilité est assurée à plusieurs niveaux : statuts des animaux avec historique des soins, mouvements de stock horodatés et attribués à un utilisateur, historique complet des ventes et des demandes, et journal d’activité global sur l’ensemble des actions du système.
+OS7 : Évaluer la solution sur les plans technique et économique. Cette évaluation fait l’objet des sections 6.4 et 6.5 de ce chapitre.
+6.4. Évaluation financière et technique
+6.4.1. Évaluation technique
+Sur le plan technique, la solution développée répond aux exigences non fonctionnelles définies lors de la spécification des besoins. La sécurité est assurée par le système d’authentification de Laravel et le middleware de gestion des rôles, qui garantissent que chaque utilisateur n’accède qu’aux fonctionnalités correspondant à son profil. La performance est satisfaisante en environnement local, avec des temps de chargement raisonnables même sur les pages affichant de grandes listes de données, grâce à la pagination mise en place sur les modules concernés. L’ergonomie de l’interface, construite avec Tailwind CSS et Alpine.js, offre une navigation claire et une expérience utilisateur cohérente sur les différents types d’écrans. La maintenabilité est assurée par le respect de l’architecture MVC, le versionnement du code source via Git et la documentation des migrations de base de données.
+6.4.2. Évaluation financière
+Tableau 9: Évaluation financière du SI
+Poste de coût
+Justification
+Valeur estimée
+Développement
+Valorisation du temps d’analyse, de conception et de développement
+600 000 – 1 000 000
+Valeur du code source
+Propriété intellectuelle, architecture MVC, fonctionnalités métier spécifiques
+300 000 – 400 000
+Documentation technique
+Rapport complet, diagrammes UML, manuels d’installation et d’utilisation
+100 000 – 200 000
+Formation
+Sessions de prise en main pour administrateurs et superviseurs
+100 000 – 200 000
+Maintenance évolutive
+Corrections, mises à jour de sécurité, améliorations mineures
+100 000 – 150 000
+Nom de domaine
+Extension .sn ou .com (annuel)
+15 000 – 50 000
+Hébergement VPS
+Serveur 4 vCPU / 4-8 Go RAM (mensuel)
+25 000 – 50 000
+Valeur totale estimée
+Code source + droits + déploiement complet
+1 455 000 – 2 050 000
+Il est à noter que l’ensemble de la pile technologique utilisée est entièrement open source et gratuite, ce qui constitue un avantage économique considérable pour une structure comme la Ferme Parc BDD. Le cout de déploiement en production se limiterait à l’hébergement et au nom de domaine, soit une dépense très accessible au regard des bénéfices opérationnels attendus.
+Ces chiffres reflètent la valeur réelle du système si celui-ci devait être commandé à un prestataire externe. Dans le cadre de ce projet de fin d’études, il est développé sans coût de prestation, ce qui représente un apport concret pour la Ferme Parc BDD.
+6.5. Limites et perspectives
+6.5.1. Limites identifiées
+Comme tout projet de fin d’études, ce travail comporte des limites qu’il convient d’énoncer honnêtement. Premièrement, l’application n’a pas encore été déployée en production au moment de la rédaction de ce mémoire, les tests ont donc été conduits dans un environnement local, ce qui ne reproduit pas nécessairement toutes les conditions réelles d’utilisation. Deuxièmement, les tests réalisés sont exclusivement manuels ; l’absence de tests automatisés (tests unitaires, tests d’intégration) constitue une limite technique qui pourrait être comblée dans une version ultérieure. Troisièmement, certaines fonctionnalités avancées come le paiement en ligne, l’application mobile ou la gestion comptable formelle ont été volontairement exclues du périmètre, ce qui rend le système incomplet au regard d’une solution de gestion totalement intégrée.
+6.5.2. Perspectives d’évolution
+Plusieurs pistes d’amélioration peuvent être envisagées pour faire évoluer ce système. À court terme, le déploiement sur un serveur de production et la réalisation de tests en conditions réelles avec les utilisateurs de la ferme permettraient de valider la solution et d’en affiner les fonctionnalités. À moyen terme, l’ajout d’un module de paiement en ligne en ligne, l’intégration de Wave ou Orange Money comme moyens de paiement locaux, et le développement d’une application mobile légère pour les soignants constitueraient des apports significatifs. À long terme, l’intégration d’un module de comptabilité simplifié et la mise en place d’outils d’analyse prédictive sur les données de production et de vente pourraient faire de ce système un véritable outil d’aide à la décision stratégique pour la ferme Parc BDD.
+CONCLUSION
+Ce mémoire de fin d’études avait pour ambition de répondre à un besoin concret : doter la Ferme Parc BDD d’un système d’information adapté à la complexité et à la diversité de ses activités. De l’analyse de l’existant à la mise en œuvre de l’application, le travail accompli couvre l’intégralité du cycle de développement d’un système d’information, de la compréhension du terrain à la livraison d’une solution fonctionnelle.
+Le bilan est globalement positif. Les sept objectifs spécifiques fixés en début de projet ont été atteints. L’analyse de l’organisation de la ferme a permis de cerner avec précision les dysfonctionnements liés à la gestion manuelle et fragmentée des données. La formalisation des besoins a fourni un référentiel clair à partir duquel la conception a pu être conduite de manière rigoureuse. La modélisation UML a permis de structurer le domaine métier avant tout développement. L’application développée sous Laravel 13.8 couvre l’ensemble des modules prévus : gestion des animaux, suivi sanitaire, stock et ventes, visites, demandes, ordres de mission, utilisateurs, notifications et vitrine publique. Elle offre désormais à la Ferme Parc BDD un outil centralisé, sécurisé et adapté à ses spécificités, là où n’existait auparavant aucune solution cohérente.
+Sur le plan personnel, ce projet a représenté une expérience d’apprentissage dense. Il m’a amenée à mobiliser simultanément des compétences théoriques, systèmes d’information, modélisation orientée objet, conception de bases de données relationnelles et des compétences pratiques de développement web avec un framework professionnel. La confrontation avec un client réel, ses contraintes et ses attentes concrètes, a été particulièrement formatrice. Elle m’a appris qu’un bon système d’information ne se construit pas depuis un bureau, mais en allant comprendre le terrain, en posant les bonnes questions et en sachant adapter ses modèles à la réalité du métier. Ce projet m’a également permis de mesurer l’importance de la rigueur dans chaque étape, une règle de gestion mal comprise en phase d’analyse peut générer des heures de corrections en phase de développement.
+Les hypothèses formulées en début d’étude se trouvent confirmées par les résultats obtenus : la centralisation des données (H1) a permis de supprimer les registres papier ; le suivi numérique (H2) assure une traçabilité individuelle par animal ; le module de visites (H3) structure une activité auparavant gérée par téléphone ; le tableau de bord (H4) centralise les indicateurs pour la prise de décision.
+Des limites subsistent néanmoins. L’application n’a pas encore été déployée en environnement de production au moment de la rédaction de ce mémoire, et les tests réalisés, bien que couvrant les scénarios principaux, restent manuels et conduits dans un contexte local. Ces limites ouvrent naturellement la voie à des évolutions futures. À court terme, le déploiement sur un serveur accessible en ligne et la validation de la solution avec les utilisateurs réels de la ferme constituent les prochaines étapes prioritaires. À plus long terme, des fonctionnalités comme l’intégration d’un module de paiement mobile, le développement d’une interface dédiée aux soignants sur tablette, ou encore l’ajout d’outils d’analyse statistique sur les données de production pourraient enrichir significativement le système et renforcer son utilité opérationnelle pour la Ferme Parc BDD.
+En définitive, ce travail illustre concrètement comment les outils du génie logiciel (analyse, modélisation, développement) peuvent être mis au service d’une structure réelle pour résoudre des problèmes de gestion concrets. Il démontre aussi que la transformation numérique des exploitations d’élevage africaines est non seulement possible, mais accessible, à condition de partir des besoins réels du terrain plutôt que de solutions génériques inadaptées.
+Bibliographie
+AUDIBERT, L. (2009). UML 2 - De l'apprentissage à la pratique. Paris: Ellipses. (Cité p.16)
+Booch, G., Rumbaugh, J., & Jacobson, I. (1999). The Unified Modeling Language User Guide. Addison-Wesley. (Cité p.15)
+FAO. (2021). Situation de l'alimentation et de l'agriculture. Rome. (Cité p.1)
+FAO. (2026, janvier 22). Avec l'appui de la FAO, le Sénégal franchit un cap historique pour l'élevage : lancement de la première Coopérative agricole communautaire et de la vaccination du cheptel 2026. Récupéré sur fao.org: https://www.fao.org/africa/news-stories/news-detail/avec-l-appui-de-la-fao--le-s%C3%A9n%C3%A9gal-franchit-un-cap-historique-pour-l-%C3%A9levage---lancement-de-la-premi%C3%A8re-coop%C3%A9rative-agricole-communautaire-et-de-la-vaccination-du-cheptel-2026/fr
+LAUDON, K. C., & LAUDON, J. P. (2020). Mangement Information Systems : Managing the Digital Firm. 16e éd. Pearson. (Cité p. 1, 5, 8, 30)
+MADJI, M., GARBA, I., SALIFOU, I., & BANOIN, M. (2023). Évaluation des services d'information dédiés aux éleveurs en Afrique de l'ouest. Revue exploratoire. Journal of Animal and Plant Sciences, vol. 57, n°3, pp. 10548-10564. (Cité p. 5)
+OMG. (2017). Unified Modeling Langauage Specification, version 2.5.1. Récupéré sur OMG: https://www.omg.org/spec/UML (Cité p.15)
+ROQUES, P. (2008). UML 2 par la pratique. Eyrolles. (Cité p. 10, 15, 16)

@@ -1,0 +1,196 @@
+[404] Chapitre 5 : IMPLÉMENTATION
+
+[405] 5.1. Environnement et technologies utilisés
+
+[406] Le développement de l’application s’est déroulé dans un environnement local constitué des outils suivants :
+
+[407] La pile logicielle repose sur XAMPP, qui fournit un serveur Apache local, un serveur MySQL pour la gestion de la base de données, et un interpréteur PHP 8.4.12. L’éditeur de code utilisé tout au long du développement est Visual Studio Code, choisi pour sa légèreté, sa richesse en extensions et sa compatibilité native avec PHP et les projets Laravel.
+
+[408] Côté framework et bibliothèques, l’application est construite sur Laravel 13.8, dernière version stable du framework PHP au moment du développement. Les vues sont générées par le moteur de templates Blade, natif à Laravel, et la mise en forme visuelle est assurée par Tailwind CSS. La gestion des dépendances PHP est assurée par Composer, et celle des dépendances front-end par Node.js/npm.
+
+[409] Le tableau ci-dessous récapitule l’ensemble des technologies mobilisées :
+
+[410] Tableau 2: Tableau récapitulatif des technologies utilisées
+
+[411] Technologie
+
+[412] Rôle
+
+[413] Version
+
+[414] PHP
+
+[415] Langage côté serveur
+
+[416] 8.4.12
+
+[417] Laravel
+
+[418] Framework MVC
+
+[419] 13.8
+
+[420] MySQL
+
+[421] SGBD
+
+[422] Via XAMPP
+
+[423] Blade
+
+[424] Moteur de templates
+
+[425] Natif Laravel
+
+[426] Tailwind CSS
+
+[427] Framework CSS
+
+[428] 3.1.0
+
+[429] Alpine.js
+
+[430] Réactivité légère coté client
+
+[431] 3.4.2
+
+[432] Vite
+
+[433] Bundler et compilation
+
+[434] 8.0.0
+
+[435] Visual Studio Code
+
+[436] Éditeur de code
+
+[437] 1.123.0
+
+[438] XAMPP
+
+[439] Environnement serveur local
+
+[440] 3.3.0
+
+[441] Composer
+
+[442] Gestionnaire de dépendances PHP
+
+[443] 2.9.1
+
+[444] npm
+
+[445] Gestionnaire de dépendances front-end
+
+[446] 11.12.1
+
+[447] Barryvdh/Laravel-DomPDF
+
+[448] Génération de documents
+
+[449] Git
+
+[450] Versionnement du code
+
+[451] 2.53.0
+
+[452] Plusieurs bibliothèques complémentaires ont également été intégrées au projet :
+
+[453] spatie/laravel-permission : gestion des rôles et permissions utilisateurs
+
+[454] barryvdh/laravel-dompdf : génération des exports PDF (fiches animaux, planning des visites)
+
+[455] laravel/breeze : système d’authentification léger (connexion, déconnexion, protection des routes)
+
+[456] 5.2. Justification des choix techniques
+
+[457] Le choix de Laravel comme framework principal s’est imposé pour plusieurs raisons. Il implémente nativement l’architecture MVC retenue lors de la conception, ce qui assure une cohérence directe entre les modèles UML produits et la structure du code. Son ORM intégré, Eloquent, simplifie considérablement les interactions avec la base de données et traduit naturellement les relations définies dans le diagramme de classes. Laravel dispose également d’un système de migrations qui versionne l’évolution du schéma de la base de données, d’un mécanisme de middleware pour la gestion des rôles et des accès, et d’un écosystème de packages matures qui accélèrent le développement de fonctionnalités récurrentes comme l’authentification.
+
+[458] Le package Spatie Permission a été retenu pour la gestion des rôles car il est la référence dans l’écosystème Laravel pour ce besoin. Il offre un système de contrôle d’accès basé sur les rôles complet, une intégration transparente avec le modèle User et une syntaxe expressive qui simplifie la protection des routes.
+
+[459] PHP 8.4.12 a été retenu parce qu’il s’agit de la version la plus récente et la plus performante du langage, et parce qu’il est nativement supporté par Laravel 13. Ses améliorations en matière de typage et de performances par rapport aux versions antérieures en font un choix techniquement solide.
+
+[460] Tailwind CSS a été préféré à d’autres frameworks comme Bootstrap pour sa flexibilité et son approche utilitaire, qui permet de construire des interfaces personnalisées sans surcharger la base de code de styles inutilisés. Alpine.js le complète naturellement en apportant la réactivité nécessaire sans la complexité d’un framework JavaScript complet comme Vue ou React, qui aurait été surdimensionné pour les besoins de ce projet. Il s’intègre très bien avec Blade et produit des interfaces responsives sans configuration complexe.
+
+[461] Vite assure la compilation et le bundling des assets front-end avec un rechargement à chaud pendant le développement, ce qui a rendu l’expérience de développement considérablement plus fluide.
+
+[462] Enfin, MySQL a été retenu comme système de gestion de base de données pour sa compatibilité totale avec Laravel et Eloquent, sa robustesse éprouvée et sa disponibilité native dans XAMPP.
+
+[463] 5.3. Structure de l’application
+
+[464] L’application suit la structure standard d’un projet Laravel, organisée autour du patron MVC. Les dossiers principaux sont les suivants :
+
+[465] app/Models/ - contient les modèles Eloquent correspondant aux entités du diagramme de classes (Animal, Soin, Produit, Vente, etc.)
+
+[466] app/Http/Controllers/ – contient les contrôleurs qui orchestrent la logique de traitement pour chaque module
+
+[467] app/Http/Middleware/ - contient les middlewares de gestion des rôles et des accès
+
+[468] resources/views/ - contient les vues Blade organisées par module
+
+[469] database/seeders/ - contient les seeders pour l’initialisation des données de référence
+
+[470] routes/web.php – définit l’ensemble des routes de l’application
+
+[471] public/ - contient les assets compilés (CSS, JS) et les médias uploadés.
+
+[472] L’application est organisée en deux espaces distincts : le back-office, accessible via le préfixe /admin et protégé par les middlewares d’authentification et de rôle, et la vitrine publique, accessible sans authentification depuis la racine du site.
+
+[473] 5.4. Fonctionnalités réalisées
+
+[474] L’ensemble des modules prévus lors de la spécification des besoins a été implémenté. Voici un tour d’horizon des fonctionnalités réalisées.
+
+[475] Authentification et gestion des accès : Le système d’authentification repose sur Laravel Breeze. Chaque utilisateur se connecte avec son email et son mot de passe, et est redirigé vers un tableau de bord adapté à son rôle. Le middleware de rôle, géré par Spatie Permission, filtre les accès à chaque route selon le profil de l’utilisateur connecté qu’il soit Administrateur, Superviseur ou Vétérinaire.
+
+[476] Gestion des animaux : Le module permet de créer, modifier, consulter et archiver les fiches individuelles des animaux. Chaque fiche intègre les informations d’identification, le statut courant, la catégorie, l’espèce, la race et une galerie multimédia. La publication sur la vitrine est conditionnée au statut « disponible » de l’animal. Un export PDF de la fiche individuelle est disponible.
+
+[477] Suivi sanitaire : Les soins et interventions vétérinaires sont enregistrés par animal, avec horodatage, type d’intervention, produit utilisé et observations. L’enregistrement d’un soin met automatiquement à jour le statut de l’animal. L’historique sanitaire est consultable depuis la fiche de chaque animal.
+
+[478] Gestion du stock et de la boutique : Les produits sont gérés avec leurs quantités et seuils d’alerte. Chaque mouvement de stock (entrée ou sortie) est tracé avec son motif et son auteur. Une alerte est déclenchée automatiquement lorsqu’un produit passe sous son seuil critique.
+
+[479] Gestion des ventes : Le module couvre les ventes d’animaux et de produits. Selon le type de vente, le système met automatiquement à jour le statut de l’animal et décrémente le stock. Un export PDF du justificatif de vente est disponible.
+
+[480] Gestion des visites : Le planning des visites est géré avec confirmation, annulation et envoi automatique d’un email si une adresse de contact est renseignée. Le cycle de vie de la visite (en attente ⟶ confirmée ⟶ effectuée) est respecté.
+
+[481] Gestion des demandes et ordres de mission : Les demandes clients sont suivies de leur réception à leur clôture. Une demande peut générer un ou plusieurs ordres de mission, planifiés et suivis dans un module dédié.
+
+[482] Gestion des employés et des utilisateurs : Les informations du personnel sont gérées indépendamment des comptes d’accès. L’Administrateur crée les comptes, attribue les rôles et peut élever un utilisateur au rang d’administrateur.
+
+[483] Journal d’activité. Toutes les actions sensibles effectuées dans le système sont journalisées : connexion, déconnexion, création, modification et suppression sur les entités principales. Ce journal est consultable par l’Administrateur et garantit une traçabilité complète des opérations.
+
+[484] Notifications internes : Le système génère des notifications internes à destination des utilisateurs concernés lors d’événements significatifs :alerte de stock, nouvelle demande, visite confirmée.
+
+[485] Vitrine publique : Une interface publique présente les animaux disponibles, les catalogues et un formulaire de contact. Elle est entièrement cloisonnée du back-office.
+
+[486] Tableau de bord : Un tableau de bord centralisé affiche les indicateurs clés de la ferme : nombre d’animaux par statut, ventes récentes, visites à venir, alertes stock en cours. Son contenu est adapté au rôle de l’utilisateur connecté.
+
+[487] 5.5. Aperçu des interfaces
+
+[488] Les captures d’écran présentées dans cette section illustrent les principales interfaces de l’application.
+
+[489] Figure 15:Page de connexion au back-office
+
+[490] Figure 16:Tableau de bord - vue Administrateur
+
+[491] Figure 17: Liste des animaux avec filtres et badges
+
+[492] Figure 18: Fiche détaillée d'un animal
+
+[493] Figure 19: Enregistrement d'un soin
+
+[494] Figure 20: Enregistrement d'une vente
+
+[495] Figure 21: Gestion des visites
+
+[496] Figure 22: Planning des visites
+
+[497] Figure 23: Gestion du stock
+
+[498] Figure 24: Enregistrement d'un mouvement de stock
+
+[499] Figure 25: Historique des activités
+
+[500] Figure 26: Page d'accueil de la vitrine publique
+
+[501] Figure 27: Catalogue des animaux dans la vitrine publique
+

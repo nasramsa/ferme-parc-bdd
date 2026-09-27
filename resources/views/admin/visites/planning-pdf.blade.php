@@ -20,7 +20,7 @@
 
     <div class="header">
         <div>
-            <h1>🗓️ Planning des visites</h1>
+            <h1>️ Planning des visites</h1>
             <p>Ferme Parc BDD · Visites confirmées à venir</p>
         </div>
         <p>Généré le {{ now()->format('d/m/Y') }}</p>

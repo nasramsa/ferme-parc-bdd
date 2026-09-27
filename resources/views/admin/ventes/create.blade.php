@@ -12,11 +12,19 @@
       class="bg-white rounded-xl shadow p-6 max-w-2xl">
     @csrf
 
+    @if($errors->any())
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4 text-sm">
+        <ul class="list-disc list-inside">
+            @foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach
+        </ul>
+    </div>
+    @endif
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Date *</label>
-            <input type="date" name="date" value="{{ old('date', date('Y-m-d')) }}" required
+            <input type="date" name="date" id="date" value="{{ old('date', date('Y-m-d')) }}" required
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 
@@ -31,12 +39,14 @@
 
         <div id="champ-animal">
             <label class="block text-sm font-medium text-gray-700 mb-1">Animal</label>
-            <select name="animal_id"
+            <select name="animal_id" id="animal_id"
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
                 <option value="">Sélectionner...</option>
                 @foreach($animaux as $animal)
                     <option value="{{ $animal->id }}" {{ old('animal_id') == $animal->id ? 'selected' : '' }}>
-                        {{ $animal->nom ?? $animal->espece->nom }}
+                        {{ $animal->nom ?: ($animal->espece->nom ?? 'Animal #' . $animal->id) }}
+                        @if($animal->race) ({{ $animal->race->nom }}) @endif
+                        — {{ number_format((float)$animal->prix, 0, ',', ' ') }} FCFA
                     </option>
                 @endforeach
             </select>
@@ -44,7 +54,7 @@
 
         <div id="champ-produit" class="hidden">
             <label class="block text-sm font-medium text-gray-700 mb-1">Produit</label>
-            <select name="produit_id"
+            <select name="produit_id" id="produit_id"
                     class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
                 <option value="">Sélectionner...</option>
                 @foreach($produits as $produit)
@@ -70,16 +80,69 @@
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Quantité *</label>
-            <input type="number" name="quantite" value="{{ old('quantite', 1) }}" step="0.01" min="0.01" required
-                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+            <input type="number" name="quantite" id="quantite" value="{{ old('quantite', 1) }}"
+                   step="0.01" min="0.01" required
+                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500"
+                   oninput="recalculer()">
+            <p id="note-quantite" class="text-xs text-amber-600 mt-1 hidden">
+                ⚠ Un animal est une pièce unique — la quantité est fixée à 1.
+            </p>
         </div>
 
+        {{-- Prix unitaire récupéré automatiquement depuis le catalogue — champ en lecture seule --}}
+        <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Prix unitaire (FCFA)
+                <span class="ml-1 text-xs font-normal text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                    Défini sur la fiche de l'animal/produit — non modifiable ici
+                </span>
+            </label>
+            <input type="text" id="prix_affiche" readonly
+                   placeholder="Sélectionner un article ci-dessus..."
+                   class="w-full border rounded-lg px-3 py-2 text-sm bg-gray-50 text-gray-600 cursor-not-allowed">
+            {{-- Champ caché qui sera soumis et ignoré côté serveur (le serveur récupère le prix du catalogue) --}}
+            <input type="hidden" name="prix" id="prix" value="0">
+        </div>
+
+        {{-- Acompte versé --}}
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Prix unitaire (FCFA) *</label>
-            <input type="number" name="prix" value="{{ old('prix') }}" step="0.01" min="0" required
-                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Acompte versé (FCFA)
+                <span class="text-xs text-gray-500 font-normal">(optionnel)</span>
+            </label>
+            <input type="number" name="acompte" id="acompte" value="{{ old('acompte', 0) }}"
+                   step="1" min="0"
+                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500"
+                   oninput="recalculer()">
         </div>
 
+        {{-- Reliquat calculé automatiquement --}}
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Reliquat / Reste à payer (FCFA)
+                <span class="text-xs text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Calculé auto</span>
+            </label>
+            <input type="text" id="reliquat_affiche" readonly
+                   class="w-full border rounded-lg px-3 py-2 text-sm bg-gray-50 text-gray-700 font-semibold cursor-not-allowed">
+            <input type="hidden" name="reliquat" id="reliquat" value="0">
+        </div>
+
+    </div>
+
+    {{-- Récapitulatif financier en temps réel --}}
+    <div class="mt-5 bg-gray-50 rounded-xl border border-gray-200 p-4 text-sm" id="recap">
+        <div class="flex justify-between py-1 border-b border-gray-200">
+            <span class="text-gray-600">Total</span>
+            <span class="font-medium text-gray-900" id="recap-total">—</span>
+        </div>
+        <div class="flex justify-between py-1 border-b border-gray-200">
+            <span class="text-gray-600">Acompte versé</span>
+            <span class="text-gray-700" id="recap-acompte">0 FCFA</span>
+        </div>
+        <div class="flex justify-between py-2 font-semibold text-base">
+            <span class="text-green-800">Reliquat (Solde à payer)</span>
+            <span class="text-green-800" id="recap-reliquat">—</span>
+        </div>
     </div>
 
     <div class="mt-6 flex gap-3">
@@ -93,11 +156,80 @@
 </form>
 
 <script>
+// Catalogue des prix transmis depuis le contrôleur
+const prixAnimaux  = {!! $prixAnimaux !!};
+const prixProduits = {!! $prixProduits !!};
+
+function formatFCFA(n) {
+    return Number(n).toLocaleString('fr-FR') + ' FCFA';
+}
+
+function getPrixCatalogue() {
+    const type = document.getElementById('type_vente').value;
+    if (type === 'animal') {
+        const id = document.getElementById('animal_id').value;
+        return id && prixAnimaux[id] !== undefined ? prixAnimaux[id] : 0;
+    } else {
+        const id = document.getElementById('produit_id').value;
+        return id && prixProduits[id] !== undefined ? prixProduits[id] : 0;
+    }
+}
+
+function recalculer() {
+    const prix     = getPrixCatalogue();
+    const quantite = parseFloat(document.getElementById('quantite').value) || 0;
+    const acompte  = parseFloat(document.getElementById('acompte').value)  || 0;
+    const total    = prix * quantite;
+    const reliquat = Math.max(0, total - acompte);
+
+    document.getElementById('prix_affiche').value     = prix > 0 ? formatFCFA(prix) : '';
+    document.getElementById('prix').value             = prix;
+    document.getElementById('reliquat_affiche').value = formatFCFA(reliquat);
+    document.getElementById('reliquat').value         = reliquat;
+
+    document.getElementById('recap-total').textContent    = formatFCFA(total);
+    document.getElementById('recap-acompte').textContent  = formatFCFA(acompte);
+    document.getElementById('recap-reliquat').textContent = formatFCFA(reliquat);
+}
+
+// Basculer les champs animal/produit et mettre à jour le prix
 document.getElementById('type_vente').addEventListener('change', function () {
     const isAnimal = this.value === 'animal';
     document.getElementById('champ-animal').classList.toggle('hidden', !isAnimal);
     document.getElementById('champ-produit').classList.toggle('hidden', isAnimal);
+
+    // Un animal = pièce unique : quantité forcée à 1 et verrouillée
+    const quantiteInput = document.getElementById('quantite');
+    const noteQuantite  = document.getElementById('note-quantite');
+    if (isAnimal) {
+        quantiteInput.value    = 1;
+        quantiteInput.readOnly = true;
+        quantiteInput.classList.add('bg-gray-50', 'cursor-not-allowed');
+        noteQuantite.classList.remove('hidden');
+    } else {
+        quantiteInput.readOnly = false;
+        quantiteInput.classList.remove('bg-gray-50', 'cursor-not-allowed');
+        noteQuantite.classList.add('hidden');
+    }
+    recalculer();
 });
+
+document.getElementById('animal_id').addEventListener('change', recalculer);
+document.getElementById('produit_id').addEventListener('change', recalculer);
+
+// Initialisation au chargement : appliquer le verrouillage selon le type sélectionné
+(function init() {
+    const type = document.getElementById('type_vente').value;
+    const quantiteInput = document.getElementById('quantite');
+    const noteQuantite  = document.getElementById('note-quantite');
+    if (type === 'animal') {
+        quantiteInput.value    = 1;
+        quantiteInput.readOnly = true;
+        quantiteInput.classList.add('bg-gray-50', 'cursor-not-allowed');
+        noteQuantite.classList.remove('hidden');
+    }
+    recalculer();
+})();
 </script>
 
 @endsection

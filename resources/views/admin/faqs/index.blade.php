@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">❓ FAQ</h1>
+    <h1 class="text-2xl font-bold text-gray-800"> FAQ</h1>
     <a href="{{ route('admin.faqs.create') }}"
        class="bg-green-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium
               hover:bg-green-800 transition">

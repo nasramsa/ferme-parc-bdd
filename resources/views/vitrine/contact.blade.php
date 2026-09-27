@@ -12,7 +12,7 @@
 
     @if(session('success'))
     <div class="bg-green-100 border border-green-300 text-green-800 px-6 py-4 rounded-xl mb-8 text-sm">
-        ✅ {{ session('success') }}
+         {{ session('success') }}
     </div>
     @endif
 
@@ -24,21 +24,21 @@
 
             <div class="space-y-6">
                 <div class="flex items-start gap-4">
-                    <span class="text-2xl">📍</span>
+                    <span class="text-2xl"></span>
                     <div>
                         <p class="font-semibold text-gray-800">Adresse</p>
                         <p class="text-gray-600 text-sm mt-1">Bayakh, Thiès, Sénégal</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="text-2xl">📞</span>
+                    <span class="text-2xl"></span>
                     <div>
                         <p class="font-semibold text-gray-800">Téléphone</p>
                         <p class="text-gray-600 text-sm mt-1">+221 XX XXX XX XX</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="text-2xl">⏰</span>
+                    <span class="text-2xl"></span>
                     <div>
                         <p class="font-semibold text-gray-800">Horaires</p>
                         <p class="text-gray-600 text-sm mt-1">Lundi – Vendredi : 8h00 – 17h00</p>
@@ -46,7 +46,7 @@
                     </div>
                 </div>
                 <div class="flex items-start gap-4">
-                    <span class="text-2xl">🐾</span>
+                    <span class="text-2xl"></span>
                     <div>
                         <p class="font-semibold text-gray-800">Visites</p>
                         <p class="text-gray-600 text-sm mt-1">

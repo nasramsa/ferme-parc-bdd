@@ -188,9 +188,9 @@
             </div>
             <div>
                 <h4>Contact</h4>
-                <p>📍 Bayakh, Thiès, Sénégal</p>
-                <p>📞 +221 XX XXX XX XX</p>
-                <p>✉️ contact@ferme-bdd.sn</p>
+                <p> Bayakh, Thiès, Sénégal</p>
+                <p> +221 XX XXX XX XX</p>
+                <p>️ contact@ferme-bdd.sn</p>
             </div>
         </div>
         <div class="footer-bottom">

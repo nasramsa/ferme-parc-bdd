@@ -46,13 +46,13 @@
                     <div class="flex items-center justify-end gap-3">
                         <a href="{{ route('admin.apropos.edit', $section) }}"
                            class="text-blue-600 hover:text-blue-800" title="Modifier">
-                            ✏️
+                            ️
                         </a>
                         <form method="POST" action="{{ route('admin.apropos.destroy', $section) }}"
                               onsubmit="return confirm('Supprimer cette section ?')">
                             @csrf @method('DELETE')
                             <button class="text-red-600 hover:text-red-800" title="Supprimer">
-                                🗑️
+                                ️
                             </button>
                         </form>
                     </div>

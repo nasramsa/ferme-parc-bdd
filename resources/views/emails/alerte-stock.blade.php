@@ -1,5 +1,5 @@
 @component('mail::message')
-# ⚠️ Alerte — Stock bas
+# ️ Alerte — Stock bas
 
 Bonjour,
 

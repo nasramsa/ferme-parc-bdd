@@ -51,7 +51,7 @@
                         {{ ucfirst(str_replace('_',' ',$demande->statut)) }}
                     </span>
                 </td>
-                <td class="px-4 py-3">{{ $demande->ordreMission ? '✅' : '—' }}</td>
+                <td class="px-4 py-3">{{ $demande->ordreMission ? '' : '—' }}</td>
                 <td class="px-4 py-3">
                     <a href="{{ route('admin.demandes.show', $demande) }}"
                        class="text-blue-600 hover:underline text-xs">Voir</a>

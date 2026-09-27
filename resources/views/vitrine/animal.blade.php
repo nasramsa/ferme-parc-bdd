@@ -11,7 +11,7 @@
              class="w-full h-full object-cover">
     @else
         <div class="w-full h-full bg-gradient-to-r from-green-100 to-green-50 flex items-center justify-center">
-            <span class="text-8xl opacity-30">🐾</span>
+            <span class="text-8xl opacity-30"></span>
         </div>
     @endif
 </div>
@@ -30,7 +30,7 @@
             @endif
         </div>
         <div class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap">
-            ✓ Disponible
+             Disponible
         </div>
     </div>
 

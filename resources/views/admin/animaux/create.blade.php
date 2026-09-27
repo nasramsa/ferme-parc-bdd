@@ -32,7 +32,7 @@
             <div class="flex items-center gap-4">
                 <div class="w-32 h-32 rounded-xl bg-green-50 border-2 border-dashed border-green-300
                             flex items-center justify-center overflow-hidden" id="preview-box">
-                    <span id="preview-placeholder" class="text-4xl">🐾</span>
+                    <span id="preview-placeholder" class="text-4xl"></span>
                     <img id="preview-img" src="" alt=""
                          class="hidden w-full h-full object-cover">
                 </div>
@@ -123,6 +123,31 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">Pays d'origine</label>
             <input type="text" name="pays_origine"
                    value="{{ old('pays_origine') }}"
+                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+        </div>
+
+        {{-- Nombre d'individus reçus : si > 1, crée autant de fiches individuelles --}}
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Nombre d'individus reçus
+                <span class="ml-1 text-xs font-normal text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                    1 fiche créée par individu
+                </span>
+            </label>
+            <input type="number" name="nombre" value="{{ old('nombre', 1) }}" min="1" max="50" step="1"
+                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+            <p class="text-xs text-gray-400 mt-1">Pour un lot de plusieurs animaux identiques, indiquez le nombre total reçu.</p>
+        </div>
+
+        {{-- Prix catalogue — fixe, auto-rempli lors d'une vente (non modifiable dans le formulaire de vente) --}}
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Prix catalogue (FCFA)
+                <span class="ml-1 text-xs font-normal text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">
+                    Rempli automatiquement lors d'une vente
+                </span>
+            </label>
+            <input type="number" name="prix" value="{{ old('prix', 0) }}" step="1" min="0"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 

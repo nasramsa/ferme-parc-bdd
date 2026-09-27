@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Visites
         @foreach($visites as $visite)
         {
-            title: '🗓️ {{ addslashes($visite->nom_groupe) }}',
+            title: '️ {{ addslashes($visite->nom_groupe) }}',
             start: '{{ $visite->date->format('Y-m-d') }}',
             color: '{{ $visite->statut === "confirmee" ? "#16a34a" : "#f59e0b" }}',
             url: '{{ route("admin.visites.show", $visite->id) }}',
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Ordres de mission
         @foreach($missions as $mission)
         {
-            title: '🚗 {{ addslashes($mission->destination) }}',
+            title: ' {{ addslashes($mission->destination) }}',
             start: '{{ $mission->date_prevue->format('Y-m-d') }}',
             color: '#3b82f6',
             url: '{{ route("admin.missions.show", $mission->id) }}',

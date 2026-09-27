@@ -28,7 +28,7 @@
         <form method="POST" action="{{ route('admin.visites.confirmer', $visite) }}">
             @csrf @method('PATCH')
             <button class="bg-green-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-800">
-                ✅ Confirmer
+                 Confirmer
             </button>
         </form>
         @endif
@@ -36,7 +36,7 @@
         <form method="POST" action="{{ route('admin.visites.effectuee', $visite) }}">
             @csrf @method('PATCH')
             <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700">
-                ✔️ Marquer effectuée
+                ️ Marquer effectuée
             </button>
         </form>
         @endif
@@ -44,7 +44,7 @@
         <form method="POST" action="{{ route('admin.visites.annuler', $visite) }}">
             @csrf @method('PATCH')
             <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700">
-                ❌ Annuler
+                 Annuler
             </button>
         </form>
         @endif

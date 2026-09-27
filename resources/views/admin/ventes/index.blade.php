@@ -46,7 +46,17 @@
                 </td>
                 <td class="px-4 py-3">
                     <a href="{{ route('admin.ventes.show', $vente) }}"
-                       class="text-blue-600 hover:underline text-xs">Voir</a>
+                       class="text-blue-600 hover:underline text-xs mr-2">Voir</a>
+                    <a href="{{ route('admin.ventes.facture.pdf', $vente) }}"
+                       target="_blank"
+                       title="Télécharger la facture PDF"
+                       class="inline-flex items-center gap-1 text-xs text-green-700 hover:text-green-900 font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v10a2 2 0 01-2 2z" />
+                        </svg>
+                        PDF
+                    </a>
                 </td>
             </tr>
             @empty

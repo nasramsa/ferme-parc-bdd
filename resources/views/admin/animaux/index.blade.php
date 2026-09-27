@@ -99,7 +99,7 @@
                     @else
                         <div class="w-12 h-12 rounded-xl bg-gray-100 flex items-center
                                     justify-center text-gray-300 text-lg">
-                            📷
+                            
                         </div>
                     @endif
                 </td>
@@ -117,7 +117,7 @@
                 </td>
                 <td class="px-4 py-3">
                     <span class="{{ $animal->disponible_vitrine ? 'text-green-600' : 'text-gray-300' }}">
-                        {{ $animal->disponible_vitrine ? '✅' : '❌' }}
+                        {{ $animal->disponible_vitrine ? '' : '' }}
                     </span>
                 </td>
                 <td class="px-4 py-3">

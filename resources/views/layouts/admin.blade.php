@@ -56,14 +56,22 @@
             <a href="{{ route('admin.animaux.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.animaux*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span>Animaux</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg> Animaux
             </a>
+
+            @role('admin|superviseur')
+            <a href="{{ route('admin.especes.index') }}"
+               class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+               {{ request()->routeIs('admin.especes*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg> Espèces & Races
+            </a>
+            @endrole
 
             @role('admin|veterinaire')
             <a href="{{ route('admin.soins.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.soins*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span>Soins</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg> Soins
             </a>
             @endrole
 
@@ -73,7 +81,7 @@
             <a href="{{ route('admin.produits.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.produits*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">📦</span> Produits & Stock
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg> Produits & Stock
             </a>
 
             <a href="{{ route('admin.mouvements.index') }}"
@@ -93,18 +101,18 @@
             <a href="{{ route('admin.clients.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.clients*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">👥</span> Clients
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Clients
             </a>
 
             <a href="{{ route('admin.visites.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.visites*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">🗓️</span> Visites
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Visites
             </a>
             <a href="{{ route('admin.agenda') }}"
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                 {{ request()->routeIs('admin.agenda') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">📅</span> Agenda
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Agenda
             </a>
 
             <a href="{{ route('admin.demandes.index') }}"
@@ -128,25 +136,25 @@
             <a href="{{ route('admin.missions.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.missions*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">🚗</span> Ordres de mission
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg> Ordres de mission
             </a>
 
             <a href="{{ route('admin.categories.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.categories*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">🗂️</span> Catégories
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg> Catégories
             </a>
 
             <a href="{{ route('admin.especes.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.especes*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">🔬</span> Espèces & Races
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg> Espèces & Races
             </a>
 
             <a href="{{ route('admin.employes.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.employes*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">👥</span> Employés
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg> Employés
             </a>
 
             <a href="{{ route('admin.galerie.index') }}"
@@ -157,12 +165,12 @@
             <a href="{{ route('admin.apropos.index') }}"
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                 {{ request()->routeIs('admin.apropos*') ? 'bg-green-600 text-white' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                 <span>ℹ️</span> À propos
+                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> À propos
             </a>
             <a href="{{ route('admin.faqs.index') }}"
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                 {{ request()->routeIs('admin.faqs*') ? 'bg-green-600 text-white' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                 <span>❓</span> FAQ
+                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> FAQ
             </a>
             <a href="{{ route('admin.logs.index') }}"
                 class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
@@ -173,7 +181,7 @@
             <a href="{{ route('admin.users.index') }}"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                {{ request()->routeIs('admin.users*') ? 'bg-green-600 text-white shadow-lg' : 'text-green-200 hover:bg-green-800/50 hover:text-white' }}">
-                <span class="text-base">⚙️</span> Utilisateurs
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg> Utilisateurs
             </a>
             @endrole
 
@@ -183,14 +191,14 @@
             <a href="{{ route('accueil') }}" target="_blank"
                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm
                       text-green-200 hover:bg-green-800/50 hover:text-white transition">
-                <span>🌐</span> Voir la vitrine
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg> Voir la vitrine
             </a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
                 <button type="submit"
                         class="sidebar-link w-full text-left flex items-center gap-3 px-3 py-2.5
                                rounded-xl text-sm text-red-300 hover:bg-red-900/30 hover:text-red-200 transition">
-                    <span>🚪</span> Se déconnecter
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg> Se déconnecter
                 </button>
             </form>
         </div>

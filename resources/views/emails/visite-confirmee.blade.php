@@ -1,5 +1,5 @@
 @component('mail::message')
-# Votre visite est confirmée ! 🎉
+# Votre visite est confirmée ! 
 
 Bonjour,
 

@@ -128,7 +128,7 @@
     {{-- Dernières ventes --}}
     <div class="bg-white rounded-2xl shadow p-6">
         <div class="flex justify-between items-center mb-4">
-            <h2 class="text-base font-semibold text-gray-800">💰 Dernières ventes</h2>
+            <h2 class="text-base font-semibold text-gray-800"> Dernières ventes</h2>
             <a href="{{ route('admin.ventes.index') }}"
                class="text-green-700 text-xs hover:underline">Voir tout →</a>
         </div>
@@ -243,7 +243,7 @@ new Chart(document.getElementById('chartSoins'), {
 {{-- Vétérinaire uniquement --}}
 @role('veterinaire')
 <div class="bg-white rounded-2xl shadow p-6 max-w-2xl">
-    <h2 class="text-base font-semibold text-gray-800 mb-4">🩺 Derniers soins enregistrés</h2>
+    <h2 class="text-base font-semibold text-gray-800 mb-4"> Derniers soins enregistrés</h2>
     @forelse(\App\Models\Soin::with('animal.espece')->latest()->take(8)->get() as $soin)
     <div class="flex justify-between items-center text-sm py-2.5 border-b last:border-0">
         <div>

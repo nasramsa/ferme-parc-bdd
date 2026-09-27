@@ -41,7 +41,7 @@
                              alt="" class="w-full h-full object-cover"
                              onerror="this.style.display='none'">
                     @else
-                        <span id="preview-placeholder" class="text-4xl">🐾</span>
+                        <span id="preview-placeholder" class="text-4xl"></span>
                     @endif
                     <img id="preview-img" src="" alt=""
                          class="hidden w-full h-full object-cover">
@@ -129,6 +129,18 @@
             <label class="block text-sm font-medium text-gray-700 mb-1">Pays d'origine</label>
             <input type="text" name="pays_origine"
                    value="{{ old('pays_origine', $animal->pays_origine) }}"
+                   class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+        </div>
+
+        {{-- Prix catalogue — fixe, auto-rempli lors d'une vente --}}
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Prix catalogue (FCFA)
+                <span class="ml-1 text-xs font-normal text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full">
+                    Rempli automatiquement lors d'une vente
+                </span>
+            </label>
+            <input type="number" name="prix" value="{{ old('prix', $animal->prix ?? 0) }}" step="1" min="0"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 

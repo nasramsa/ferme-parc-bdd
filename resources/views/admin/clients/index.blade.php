@@ -53,6 +53,7 @@
                     <th class="px-6 py-4 font-medium">Nom complet</th>
                     <th class="px-6 py-4 font-medium">Type</th>
                     <th class="px-6 py-4 font-medium">Contact</th>
+                    <th class="px-6 py-4 font-medium">Adresse</th>
                     <th class="px-6 py-4 font-medium">Email</th>
                     <th class="px-6 py-4 font-medium text-right">Actions</th>
                 </tr>
@@ -64,28 +65,31 @@
                         {{ $client->nom_complet }}
                     </td>
                     <td class="px-6 py-4">
-                        <span class="px-2 py-1 rounded text-xs {{ $client->type === 'particulier' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700' }}">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium {{ $client->type === 'particulier' ? 'bg-green-100 text-green-700' : ($client->type === 'professionnel' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700') }}">
                             {{ ucfirst($client->type) }}
                         </span>
                     </td>
-                    <td class="px-6 py-4">{{ $client->contact }}</td>
-                    <td class="px-6 py-4">{{ $client->email ?? '—' }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ $client->contact ?? '—' }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ $client->adresse ?? '—' }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ $client->email ?? '—' }}</td>
                     <td class="px-6 py-4 text-right">
-                        <div class="flex items-center justify-end gap-3">
+                        <div class="flex items-center justify-end gap-2">
                             <a href="{{ route('admin.clients.show', $client) }}"
-                               class="text-gray-500 hover:text-gray-700" title="Voir">
-                                👁️
+                               class="inline-flex items-center gap-1 text-xs text-gray-700 bg-gray-100 hover:bg-gray-200 px-2.5 py-1.5 rounded-lg transition font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Voir
                             </a>
                             <a href="{{ route('admin.clients.edit', $client) }}"
-                               class="text-blue-600 hover:text-blue-800" title="Modifier">
-                                ✏️
+                               class="inline-flex items-center gap-1 text-xs text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition font-medium">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                Modifier
                             </a>
                         </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-8 text-center text-gray-500">
+                    <td colspan="6" class="px-6 py-8 text-center text-gray-500">
                         Aucun client trouvé.
                     </td>
                 </tr>

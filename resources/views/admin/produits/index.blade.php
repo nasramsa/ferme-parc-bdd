@@ -4,7 +4,7 @@
 @section('content')
 
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">📦 Produits & Stock</h1>
+    <h1 class="text-2xl font-bold text-gray-800"> Produits & Stock</h1>
     @role('admin')
     <a href="{{ route('admin.produits.create') }}"
        class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 text-sm">

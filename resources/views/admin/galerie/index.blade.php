@@ -30,7 +30,7 @@
                       onsubmit="return confirm('Supprimer cette photo ?')">
                     @csrf @method('DELETE')
                     <button class="bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
-                        🗑️ Supprimer
+                        ️ Supprimer
                     </button>
                 </form>
             </div>

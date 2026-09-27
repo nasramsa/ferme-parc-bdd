@@ -16,7 +16,8 @@ class ClientController extends Controller
             $query->where('nom', 'like', "%{$search}%")
                   ->orWhere('prenom', 'like', "%{$search}%")
                   ->orWhere('contact', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('adresse', 'like', "%{$search}%");
         }
 
         if ($request->filled('type')) {
@@ -39,6 +40,7 @@ class ClientController extends Controller
             'prenom'  => 'nullable|string|max:255',
             'contact' => 'nullable|string|max:50',
             'email'   => 'nullable|email|max:255',
+            'adresse' => 'nullable|string|max:255',
             'type'    => 'required|in:particulier,professionnel,etablissement',
             'notes'   => 'nullable|string',
         ]);
@@ -67,6 +69,7 @@ class ClientController extends Controller
             'prenom'  => 'nullable|string|max:255',
             'contact' => 'nullable|string|max:50',
             'email'   => 'nullable|email|max:255',
+            'adresse' => 'nullable|string|max:255',
             'type'    => 'required|in:particulier,professionnel,etablissement',
             'notes'   => 'nullable|string',
         ]);

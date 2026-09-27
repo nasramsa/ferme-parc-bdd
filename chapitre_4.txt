@@ -1,0 +1,182 @@
+[313] Chapitre 4 : MODÉLISATION ET ARCHITECTURE DU SYSTEME
+
+[314] Diagrammes de cas d’utilisation
+
+[315] Avant de présenter les diagrammes, il convient de rappeler les conventions UML utilisées. Un acteur est représenté par un stickman et désigne toute entité externe interagissant avec le système. Un cas d’utilisation est représenté par un ovale et décrit une fonctionnalité offerte par le système. Les relations entre cas d’utilisation peuvent être de trois types : la relation d’association simple relie un acteur à ses cas d’utilisation ; la relation d’inclusion notée <<include>>, indique qu’un cas d’utilisation en déclenche obligatoirement un autre ; la relation d’extension notée <<extend>>, indique qu’un cas d’utilisation en étend un autre sous certaines conditions seulement.
+
+[316] Le SI de la Ferme Parc BDD implique trois acteurs principaux dont les rôles et périmètres d’action ont été définis au chapitre précédent. Six diagrammes de cas d’utilisation ont été produits, couvrant les modules suivants : gestion des animaux, suivi sanitaire, ventes, visites, demandes et ordres de mission, stock et boutique.
+
+[317] Gestion des animaux : C’est le module central de l’application. L’Administrateur y dispose de tous les droits : créer et modifier les fiches animales, changer le statut d’un animal, supprimer une fiche et décider de sa publication sur la vitrine publique. Le Superviseur peut de son côté ajouter de nouveaux animaux et consulter les fiches existantes.
+
+[318] Figure 1:Use Case - Gestion animaux
+
+[319] Suivi sanitaire : Ce module est le domaine réservé du Vétérinaire. Il peut y enregistrer des soins et consulter l’historique sanitaire de chaque animal. L’Administrateur dispose des mêmes droits, avec en plus une vision d’ensemble sur tout le cheptel. Chaque enregistrement de soin déclenche automatiquement le passage du statut de l’animal à « en_soin ».
+
+[320] Figure 2:Use Case Gestion Sanitaire
+
+[321] Gestion des visites : La planification des visites scolaires et de groupe relève de l’Administrateur, seul habilité à confirmer ou annuler une visite. Le Superviseur peut consulter le planning sans intervenir dessus. Lorsqu’une visite est confirmée et qu’une adresse email a été renseignée, le système envoie automatiquement un message de confirmation au groupe concerné.
+
+[322] Figure 3: Use Case Gestion Visites
+
+[323] Gestion des ventes : L’Administrateur et le Superviseur partagent ce module. Il couvre les ventes d’animaux et les ventes de produits, avec génération automatique des effets correspondants dans le système. Un export PDF du justificatif de vente est disponible à l’issue de chaque transaction.
+
+[324] Figure 4:Use Case Gestion Ventes
+
+[325] Demandes et ordres de mission :
+
+[326] Figure 5: Use Case - Demandes et Ordres de mission
+
+[327] Stock, boutique et catalogue : Il couvre la gestion des produits, les mouvements de stock et le déclenchement d’alertes lorsque le stock descend sous un seuil critique. La gestion du catalogue de la vitrine publique y est également intégrée.
+
+[328] Figure 6:Use Case - Gestion stock, Boutique et Catalogue
+
+[329] Diagramme de classes
+
+[330] Figure 7: Diagramme de classes
+
+[331] Description des classes
+
+[332] Le diagramme de classes modélise la structure statique du système. Il identifie les entités du domaine métier, leurs attributs, leurs méthodes et les relations qui les unissent. Pour ce projet, seize classes ont été identifiées, regroupées ici en quatre pôles fonctionnels cohérents.
+
+[333] Pôle classification animale (Categorie, Espece, Race) :
+
+[334] Ces trois classes forment la hiérarchie systématique du système. Une catégorie regroupe plusieurs espèces, et une espèce peut se décliner en plusieurs races. Elles constituent le référentiel de base à partir duquel chaque animal est classifié.
+
+[335] Pôle animal et santé (Animal, Soin, Media) :
+
+[336] Animal est la classe centrale du domaine. Elle porte les informations d’identification de chaque individu (nom, sexe, date d’entrée, pays d’origine) ainsi que son statut courant, qui peut prendre plusieurs valeurs allant de disponible, vendu, etc. Ses méthodes setStatut(), publierSurVitrine(),… traduisent directement les règles de gestion de la ferme. Soin enregistre les interventions vétérinaires et entretient avec animal une relation de composition car un soin ne peut pas exister sans l’animal auquel il se rapporte. Media est une entité polymorphique : grâce aux attributs entite_type et entite_id, elle peut être associée à n’importe quelle entité du système, qu’il s’agisse d’un animal, d’un produit ou d’un catalogue
+
+[337] Pôle commercial et stock (Produit, MouvementStock, Vente, Client) :
+
+[338] Produit gère les articles disponibles à la vente, avec un seuil d’alerte permettant de déclencher une notification lorsque le stock devient insuffisant. MouvementStock trace chaque entrée et sortie de marchandise, garantissant une traçabilité complète des flux. Vente centralise toutes les transactions commerciales, qu’elles portent sur un animal ou un produit, et déclenche automatiquement les mise à jour correspondantes. Client regroupe les informations des acheteurs et demandeurs.
+
+[339] Pôle opérationnel et administratif (Demande, OrdreMission, Visite, Employe, User, Notification ) :
+
+[340] Demande modélise les sollicitations des clients et peut générer des ordres de mission. OrdreMission planifie les interventions internes, éventuellement liées à des animaux. Visite gère le planning des groupes accueillis à la ferme. User contrôle les accès au back-office via un système de rôles. Employe stocke les informations du personnel, indépendamment des accès au système. Notification centralise les alertes internes générées à destination des utilisateurs.
+
+[341] Règles de gestion formalisées
+
+[342] Les règles de gestion expriment les contraintes et les logiques métier qui gouvernent le fonctionnement du système. Elles ont été établies à partie de l’analyse du terrain et constituent le fondement des choix de modélisation retenus dans le diagramme de classes.
+
+[343] RG01: Un animal appartient obligatoirement à une espèce. Une espèce peut regrouper plusieurs animaux.
+
+[344] RG02 : Une espèce appartient obligatoirement à une catégorie. Une catégorie peut regrouper plusieurs espèces
+
+[345] RG03 : Une race appartient obligatoirement à une espèce. Un animal peut être associé à une race, cette association étant optionnelle.
+
+[346] RG04 : Un soin est obligatoirement associé à un animal et à un utilisateur. Un animal peut avoir plusieurs soins. Un soin ne peut exister sans l’animal auquel il est rattaché.
+
+[347] RG05 : Une vente est obligatoirement associée à un client et à un utilisateur. Elle concerne un animal ou un produit, jamais les deux simultanément
+
+[348] RG06 : Un animal ne peut être vendu qu’une seule fois. Lors de l’enregistrement d’une vente, son statut passe automatiquement à « vendu ».
+
+[349] RG07 : Un produit dispose d’un seuil d’alerte. Lorsque la quantité en stock descend sous ce seuil à la suite d’une sortie, une alerte est déclenchée automatiquement
+
+[350] RG08 : Chaque mouvement de stock est rattaché au produit concerné et à l’utilisateur qui l’a enregistré. Il est de type « entrée » ou « sortie » et met à jour le stock du produit concerné.
+
+[351] RG09 : Une visite est enregistrée par un utilisateur. Son statut évolue selon le cycle : en attente – confirmée – effectuée / annulée.
+
+[352] RG10 : Lors de la confirmation d’une visite, un email de confirmation est automatiquement envoyé au groupe si une adresse email a été renseignée.
+
+[353] RG11 : Une demande client est obligatoirement associée à un client et à un utilisateur chargé de la traiter. Elle peut générer plusieurs ordres de mission ; tout ordre de mission est nécessairement issu d’une demande
+
+[354] RG12 : Un ordre de mission est obligatoirement associé à un administrateur responsable. Il peut être lié à une demande client ou à un animal, ces associations étant optionnelles.
+
+[355] RG13: Un utilisateur dispose d’un rôle unique parmi trois : administrateur, superviseur, vétérinaire. Ce rôle détermine ses droits d’accès dans le système.
+
+[356] RG14 : Un employé peut être optionnellement associé à un compte utilisateur
+
+[357] RG15 : Une notification est obligatoirement associée à un utilisateur. Elle est déclenchée automatiquement par le système lors de l’enregistrement d’une nouvelle demande de visite.
+
+[358] RG16 : Un média est associé soit à un animal, soit à aucune entité dans le cas des catalogues généraux
+
+[359] Passage au modèle relationnel
+
+[360] Le modèle relationnel est un modèle de représentation des données organisées sous forme de tables, aussi appelées relations. Le passage du diagramme de classes au modèle relationnel consiste à traduire les classes et leurs relations en tables et clés étrangères. Ce passage suit des règles établies par la théorie des bases de données relationnelles de Merise.
+
+[361] Ce passage suit des règles de transformation bien établies. Toute classe devient une table, tout attribut devient une colonne, tout identifiant devient une clé primaire et les relations entre classes sont traduites selon leur type : une association « un à plusieurs » se traduit par une clé étrangère dans la table du côté « plusieurs » ; une association « plusieurs à plusieurs » génère une table intermédiaire portant les clés étrangères des deux tables concernées.
+
+[362] Le modèle relationnel du SI de la Ferme Parc BDD est présenté ci-dessous.
+
+[363] Les clés primaires sont indiquées par le symbole PK et les clés étrangères par FK avec le symbole (#).
+
+[364] categories (id , nom, description)
+
+[365] especes (id, nom, description, #categorie_id)
+
+[366] races (id, nom, type_production, origine, caracteristiques, #espece_id)
+
+[367] animals (id, nom, sexe, date_entree, pays_origine, statut, prix, disponible_vitrine, #espece_id, #race_id)
+
+[368] soins (id, date, type_intervention, produit_utilise, observations, #animal_id, #user_id)
+
+[369] clients (id, nom, prenom, contact, email, type, notes)
+
+[370] produits (id, nom, type, quantite_stock, seuil_alerte, unite)
+
+[371] mouvements_stock (id, date, type, quantite, motif, #produit_id, #user_id)
+
+[372] ventes (id, date, type_vente, quantite, prix,  #animal_id, produit_id, #client_id, #user_id)
+
+[373] visites (id, nom_groupe, type_visiteur, date, nombre_personnes, email_contact, statut, #user_id)
+
+[374] demandes (id, type, objet, date_reception, statut, notes, #client_id, #user_id)
+
+[375] ordres_mission (id, type, date_prevue, lieu_depart, destination, statut, notes, #user_id, #animal_id, #demande_id)
+
+[376] employes (id, nom, prenom, role, contact, #user_id)
+
+[377] users (id, nom, prenom, email, password)
+
+[378] notfications (id, message, lu, date, #user_id)
+
+[379] medias (id, type, path, titre, description, entite_type, entite_id, est_principale)
+
+[380] Diagrammes de séquence
+
+[381] Cinq scénarios clés ont été modélisés sous forme de diagrammes de séquence. Ces scénarios ont été sélectionnés pour leur représentativité des processus centraux du système et la richesse des interactions qu’ils impliquent.
+
+[382] Authentification : L’utilisateur soumet ses identifiants via le formulaire de connexion. Le système les confronte à la base de données. En cas de succès, le rôle du compte est chargé et l’utilisateur est redirigé vers son tableau de bord. En cas d’échec, un message d’erreur générique est retourné, sans indication sur la nature précise de l’erreur, ce qui est une bonne pratique de sécurité.
+
+[383] Figure 8:Diagramme de séquence de "s'authentifier"
+
+[384] Sortie de stock et alerte : Le superviseur après connexion va saisir une sortie de produit, le système va ensuite vérifier si le stock est suffisant. Si oui, le stock est décrémenté, et si le seuil d’alerte est atteint, une alerte est émise.
+
+[385] Figure 9 : Séquence «Sortie de stock et Alerte »
+
+[386] Demande de visite : Le visiteur réserve un créneau sur la vitrine (date, personnes, contact), sa demande sera au statut « en attente ». L’administrateur va consulter ses demandes et cliquer sur « Confirmer », la visite changeant alors de statut dans la base et le visiteur en sera notifié.
+
+[387] Figure 10: Séquence "Demande de visite"
+
+[388] Enregistrement d’une vente & Facture PDF : L’administrateur choisit l’article : le prix catalogue fixe est chargé en lecture seule. Il saisit la quantité et l’acompte : le reliquat est calculé automatiquement. La vente est insérée dans la base, le stock ou le statut est mis à jour. La facture PDF A4 est générée et téléchargée.
+
+[389] Figure 11: Séquence "Enregistrement d'une vente"
+
+[390] Traitement d’une demande et Ordre de mission : L’administrateur sélectionne une demande reçue, il affecte à un employé disponible une mission visant à traiter la demande. Le système va créer l’ordre de mission et passée la demande au statut « traitée ».
+
+[391] Figure 12:Séquence "Traitement d’une demande"
+
+[392] Enregistrement d’un soin : Le vétérinaire après s’être connecté avec ses accès va sélectionner l’animal et saisir le soin administré, qu’il s’agisse de diagnostic ou traitement. Le système va insérer le soin dans la base de données, mettre à jour l’historique des soins de l’animal et écrire dans le journal d’audit.
+
+[393] Figure 13 : Scénario "Enregistrement d'un soin"
+
+[394] Architecture technique
+
+[395] Le SI de la Ferme Parc BDD repose sur une architecture trois tiers, qui constitue le modèle de référence pour les applications web (LAUDON & LAUDON, 2020). Cette architecture sépare distinctement trois couches fonctionnelles.
+
+[396] La couche présentation correspond à l’interface utilisateur, les vues Blade rendues dans le navigateur. Elle est responsable de l’affichage des données et de la collecte des actions utilisateur.
+
+[397] La couche logique métier correspond au traitement des données, les contrôleurs et modèles Laravel. Elle implémente les règles de gestion, orchestre les interactions entre les différentes composantes du système et assure la sécurité des accès.
+
+[398] La couche données correspond au stockage persistant, la base de données MySQL. Elle conserve l’ensemble des informations du système et garantit leur intégrité par le biais des contraintes définies lors des migrations.
+
+[399] Figure 14:Schéma de l'architecture trois tiers
+
+[400] Le pattern architectural retenu est le MVC (Modèle Vue Contrôleur). Dans ce pattern, le Modèle représente les données et la logique métier, la Vue assure l’affichage, et le Contrôleur fait le lien entre les deux en traitant les requêtes entrantes et en retournant les réponses appropriées. Laravel implémente nativement ce pattern, ce qui a guidé le choix de ce framework pour ce projet.
+
+[401] TROISIÈME PARTIE : RÉALISATION ET ÉVALUATIONTROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+
+[402] TROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+
+[403] TROISIÈME PARTIE : RÉALISATION ET ÉVALUATION
+

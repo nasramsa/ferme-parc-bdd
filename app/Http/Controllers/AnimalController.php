@@ -49,42 +49,60 @@ class AnimalController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nom'                => 'nullable|string|max:100',
-            'espece_id'          => 'required|exists:especes,id',
-            'race_id'            => 'nullable|exists:races,id',
-            'categorie_id'       => 'required|exists:categories,id',
-            'sexe'               => 'required|in:male,femelle,inconnu',
-            'date_entree'        => 'required|date',
-            'pays_origine'       => 'nullable|string|max:100',
-            'photo'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'nom'                =>'nullable|string|max:100',
+            'espece_id'          =>'required|exists:especes,id',
+            'race_id'            =>'nullable|exists:races,id',
+            'categorie_id'       =>'required|exists:categories,id',
+            'sexe'               =>'required|in:male,femelle,inconnu',
+            'date_entree'        =>'required|date',
+            'pays_origine'       =>'nullable|string|max:100',
+            'prix'               =>'nullable|numeric|min:0',
+            'nombre'             =>'nullable|integer|min:1|max:50',
+            'photo'              =>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
+
+        $nombre = (int) ($validated['nombre'] ?? 1);
+        unset($validated['nombre']);
 
         $validated['statut']             = 'disponible';
         $validated['disponible_vitrine'] = $request->has('disponible_vitrine');
 
-        $animal = Animal::create($validated);
-
+        // Stocke la photo une seule fois (commune au lot)
+        $photoPath = null;
         if ($request->hasFile('photo')) {
-            $path = $request->file('photo')->store('animaux', 'public');
-            Media::create([
-                'type'           => 'photo',
-                'path'           => $path,
-                'entite_type'    => Animal::class,
-                'entite_id'      => $animal->id,
-                'est_principale' => true,
-            ]);
+            $photoPath = $request->file('photo')->store('animaux', 'public');
         }
 
-        $nomAnimal = $animal->nom ?? $animal->espece->nom;
-        ActivityLog::log(
-            'created',
-            "Animal créé: {$nomAnimal}",
-            'Animal',
-            $animal->id
-        );
+        $nomBase = $validated['nom'] ?? null;
+        $espece  = \App\Models\Espece::find($validated['espece_id']);
+
+        for ($i = 1; $i <= $nombre; $i++) {
+            // Si plusieurs individus, suffixe automatique : Brahmane #1, #2...
+            if ($nombre > 1) {
+                $validated['nom'] = ($nomBase ? $nomBase : ($espece->nom ?? 'Animal')) . ' #' . $i;
+            }
+
+            $animal = Animal::create($validated);
+
+            if ($photoPath) {
+                Media::create([
+                    'type'           => 'photo',
+                    'path'           => $photoPath,
+                    'entite_type'    => Animal::class,
+                    'entite_id'      => $animal->id,
+                    'est_principale' => true,
+                ]);
+            }
+        }
+
+        $msg = $nombre > 1
+            ? "{$nombre} animaux ajoutés avec succès."
+            : "Animal ajouté avec succès.";
+
+        ActivityLog::log('created', $msg, 'Animal', null);
 
         return redirect()->route('admin.animaux.index')
-                         ->with('success', 'Animal ajouté avec succès.');
+                         ->with('success', $msg);
     }
 
     public function show(Animal $animal)
@@ -120,14 +138,15 @@ class AnimalController extends Controller
     public function update(Request $request, Animal $animal)
     {
         $validated = $request->validate([
-            'nom'          => 'nullable|string|max:100',
-            'espece_id'    => 'required|exists:especes,id',
-            'race_id'      => 'nullable|exists:races,id',
-            'categorie_id' => 'required|exists:categories,id',
-            'sexe'         => 'required|in:male,femelle,inconnu',
-            'date_entree'  => 'required|date',
-            'pays_origine' => 'nullable|string|max:100',
-            'photo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'nom'          =>'nullable|string|max:100',
+            'espece_id'    =>'required|exists:especes,id',
+            'race_id'      =>'nullable|exists:races,id',
+            'categorie_id' =>'required|exists:categories,id',
+            'sexe'         =>'required|in:male,femelle,inconnu',
+            'date_entree'  =>'required|date',
+            'pays_origine' =>'nullable|string|max:100',
+            'prix'         =>'nullable|numeric|min:0',  // Prix catalogue fixe en FCFA
+            'photo'        =>'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $validated['disponible_vitrine'] = $request->has('disponible_vitrine');

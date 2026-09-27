@@ -27,7 +27,7 @@
         <div class="md:col-span-2 flex flex-col items-center gap-3">
             <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center
                         text-4xl overflow-hidden" id="preview-container">
-                <span id="preview-placeholder">👤</span>
+                <span id="preview-placeholder"></span>
                 <img id="preview-img" src="" alt="" class="hidden w-full h-full object-cover">
             </div>
             <div>

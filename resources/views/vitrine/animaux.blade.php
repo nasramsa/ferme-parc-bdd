@@ -82,7 +82,7 @@
                         <img src="{{ $photo->getUrl() }}"
                              alt="{{ $animal->nom ?? $animal->espece->nom }}">
                     @else
-                        <div class="no-img">📷 Photo à venir</div>
+                        <div class="no-img"> Photo à venir</div>
                     @endif
                     <span class="cat-tag {{ $tagClass }}">
                         {{ $animal->categorie->nom ?? '—' }}
@@ -101,7 +101,7 @@
             </div>
             @empty
             <div style="grid-column:1/-1;text-align:center;padding:60px;color:#9ca3af;">
-                <p style="font-size:2rem;margin-bottom:12px;">🐾</p>
+                <p style="font-size:2rem;margin-bottom:12px;"></p>
                 <p>Aucun animal disponible pour le moment.</p>
             </div>
             @endforelse

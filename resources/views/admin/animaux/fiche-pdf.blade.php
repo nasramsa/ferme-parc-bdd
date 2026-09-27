@@ -28,7 +28,7 @@
 <body>
 
     <div class="header">
-        <h1>🐾 Ferme Parc BDD — Fiche Animal</h1>
+        <h1> Ferme Parc BDD — Fiche Animal</h1>
         <p>Document confidentiel — Usage interne uniquement</p>
     </div>
 

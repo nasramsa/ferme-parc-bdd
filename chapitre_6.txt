@@ -1,0 +1,342 @@
+[502] Chapitre 6 : TESTS ET ÉVALUATION
+
+[503] 6.1. Stratégie de tests
+
+[504] Les tests réalisés dans le cadre de ce projet sont des tests fonctionnels manuels, c’est-à-dire des vérifications effectuées directement dans l’interface de l’application en simulant les actions réelles des utilisateurs. Cette approche, bien qu’elle ne remplace pas les tests automatisés, est adaptée au cadre de ce projet et permet de couvrir efficacement les scénarios d’utilisation les plus critiques.
+
+[505] La stratégie adoptée consiste à tester chaque module de manière indépendante, en couvrant trois types de situations : le cas nominal (tout se passe comme prévu), le cas alternatif (une condition particulière est rencontrée) et le cas d’erreur (l’utilisateur saisit des données incorrectes ou tente une action non autorisée). Chaque test est documenté avec le cas testé, les données d’entrée utilisées, le résultat attendu, le résultat obtenu et le statut final, passé ou échoué.
+
+[506] 6.2. Tests fonctionnels
+
+[507] Les tableaux ci-dessous présentent les résultats des tests fonctionnels réalisés par module. La colonne Statut indique si le test est passé () ou échoué ().
+
+[508] Module Authentification et contrôle d’accès
+
+[509] Tableau 3: Test du module Authentification
+
+[510] Cas de test
+
+[511] Données entrées
+
+[512] Résultat attendu
+
+[513] Résultat obtenu
+
+[514] Statut
+
+[515] Connexion avec identifiants valides
+
+[516] Email et mot de passe corrects
+
+[517] Redirection vers le tableau de bord selon le rôle
+
+[518] Redirection correcte
+
+[519] Connexion avec mot de passe incorrect
+
+[520] Email et mot de passe erronés
+
+[521] Message d’erreur, pas de connexion
+
+[522] Message d’erreur affiché
+
+[523] Accès à une page protégée sans connexion
+
+[524] URL du back-office saisie directement
+
+[525] Redirection vers la page de connexion
+
+[526] Redirection correcte
+
+[527] Accès à une fonctionnalité non autorisée
+
+[528] Connexion en tant que véto, tentative d’accès aux ventes
+
+[529] Accès réfusé
+
+[530] Accès refusé
+
+[531] Module Gestion des animaux
+
+[532] Tableau 4: Test du module Gestion des animaux
+
+[533] Cas de test
+
+[534] Données d’entrée
+
+[535] Résultat attendu
+
+[536] Résultat obtenu
+
+[537] Statut
+
+[538] Ajout d’animal avec tous les infos
+
+[539] Données complètes + photo
+
+[540] Animal enregistré, statut « disponible » par défaut
+
+[541] Ajout sans champ obligatoire
+
+[542] Formulaire incomplet
+
+[543] Message d’erreur de validation
+
+[544] Modification du statut
+
+[545] Passage à « en_soin »
+
+[546] Statut mis à jour, animal retiré de la vitrine
+
+[547] Publication sur la vitrine
+
+[548] Animal au statut « disponible »
+
+[549] Animal visible sur la vitrine publique
+
+[550] Tentative de publication d’un animal vendu
+
+[551] Animal au statut « vendu »
+
+[552] Publication impossible
+
+[553] Module Suivi sanitaire
+
+[554] Tableau 5: Test du module Suivi sanitaire
+
+[555] Cas de test
+
+[556] Données d’entrée
+
+[557] Résultat attendu
+
+[558] Résultat obtenu
+
+[559] Statut
+
+[560] Enregistrement d’un soin
+
+[561] Animal sélectionné, intervention, observations
+
+[562] Soin enregistré, statut « en_soin »
+
+[563] Consultation de l’historique sanitaire
+
+[564] Fiche animal existante
+
+[565] Liste des soins passés affichée
+
+[566] Module Ventes
+
+[567] Tableau 6: Test du module Vente
+
+[568] Cas de test
+
+[569] Données d’entrée
+
+[570] Résultat attendu
+
+[571] Résultat obtenu
+
+[572] Statut
+
+[573] Vente d’un animal disponible
+
+[574] Animal sélectionné, client, prix
+
+[575] Vente enregistrée, statut animal ⟶ « vendu »
+
+[576] Vente d’un produit en stock
+
+[577] Produit, quantité, client
+
+[578] Vente enregistrée, stock décrémenté
+
+[579] Tentative de vente d’un animal déjà vendu
+
+[580] Animal au statut « vendu »
+
+[581] Erreur, vente impossible
+
+[582] Export PDF d’un justificatif
+
+[583] Vente enregistrée
+
+[584] PDF généré et téléchargeable
+
+[585] Module Stock
+
+[586] Tableau 7: Test du module Stock
+
+[587] Cas de test
+
+[588] Données d’entrée
+
+[589] Résultat attendu
+
+[590] Résultat obtenu
+
+[591] Statut
+
+[592] Enregistrement d’une entrée de stock
+
+[593] Produit, quantité, motif
+
+[594] Stock mis à jour, mouvement tracé
+
+[595] Stock passant sous le seuil d’alerte
+
+[596] Vente ramenant le stock sous le seuil
+
+[597] Alerte déclenchée
+
+[598] Module Visites
+
+[599] Tableau 8: Test du module Visites
+
+[600] Cas de test
+
+[601] Données d’entrée
+
+[602] Résultat attendu
+
+[603] Résultat obtenu
+
+[604] Statut
+
+[605] Création d’une visite
+
+[606] Données du groupe, date
+
+[607] Visite enregistrée en statut « en_attente »
+
+[608] Confirmation d’une visite avec email
+
+[609] Email de contact renseigné
+
+[610] Statut⟶ « confirmée » , email envoyé
+
+[611] Confirmation sans email
+
+[612] Pas d’adresse renseignée
+
+[613] Statut⟶ « confirmée », pas d’envoi
+
+[614] Module Journal d’activité
+
+[615] Cas de test
+
+[616] Résultat attendu
+
+[617] Résultat obtenu
+
+[618] Statut
+
+[619] Connexion d’un utilisateur
+
+[620] Entrée de log créée avec action « connexion »
+
+[621] Création ou modification d’une entité
+
+[622] Entrée de log créée avec utilisateur et entité concernée
+
+[623] Consultation du journal par l’admin
+
+[624] Liste paginée avec des actions affichée
+
+[625] 6.3. Évaluation par rapport aux objectifs
+
+[626] Cette section confronte les résultats obtenus aux objectifs spécifiques définis en début de projet.
+
+[627] OS1 : Analyser l’organisation actuelle et identifier les besoins. Cet objectif a été atteint à travers les entretiens menés auprès des responsables de la ferme et l’observation directe du fonctionnement existant, dont les résultats sont présentés dans la première partie de ce mémoire.
+
+[628] OS2 : Recueillir et formaliser les besoins fonctionnels. Les besoins ont été formalisés au chapitre 2, couvrant l’ensemble des activités de la ferme et validés auprès des acteurs concernés.
+
+[629] OS3 : Modéliser le système cible à l’aide des outils UML. Les diagrammes de cas d’utilisation, de classes et de séquence produits au chapitre 4 constituent une modélisation complète et cohérente du système.
+
+[630] OS4 : Concevoir une base de données relationnelle adaptée. Le modèle relationnel dérivé du diagramme de classes couvre l’ensemble des entités du domaine et respecte les règles de gestion métier de la ferme.
+
+[631] OS5 : Implémenter une application web avec Laravel. L’application est développée sous Laravel 13.8 et couvre l’intégralité des modules fonctionnels prévus.
+
+[632] OS6 : Assurer la traçabilité des animaux et des activités. La traçabilité est assurée à plusieurs niveaux : statuts des animaux avec historique des soins, mouvements de stock horodatés et attribués à un utilisateur, historique complet des ventes et des demandes, et journal d’activité global sur l’ensemble des actions du système.
+
+[633] OS7 : Évaluer la solution sur les plans technique et économique. Cette évaluation fait l’objet des sections 6.4 et 6.5 de ce chapitre.
+
+[634] 6.4. Évaluation financière et technique
+
+[635] 6.4.1. Évaluation technique
+
+[636] Sur le plan technique, la solution développée répond aux exigences non fonctionnelles définies lors de la spécification des besoins. La sécurité est assurée par le système d’authentification de Laravel et le middleware de gestion des rôles, qui garantissent que chaque utilisateur n’accède qu’aux fonctionnalités correspondant à son profil. La performance est satisfaisante en environnement local, avec des temps de chargement raisonnables même sur les pages affichant de grandes listes de données, grâce à la pagination mise en place sur les modules concernés. L’ergonomie de l’interface, construite avec Tailwind CSS et Alpine.js, offre une navigation claire et une expérience utilisateur cohérente sur les différents types d’écrans. La maintenabilité est assurée par le respect de l’architecture MVC, le versionnement du code source via Git et la documentation des migrations de base de données.
+
+[637] 6.4.2. Évaluation financière
+
+[638] Tableau 9: Évaluation financière du SI
+
+[639] Poste de coût
+
+[640] Justification
+
+[641] Valeur estimée
+
+[642] Développement
+
+[643] Valorisation du temps d’analyse, de conception et de développement
+
+[644] 600 000 – 1 000 000
+
+[645] Valeur du code source
+
+[646] Propriété intellectuelle, architecture MVC, fonctionnalités métier spécifiques
+
+[647] 300 000 – 400 000
+
+[648] Documentation technique
+
+[649] Rapport complet, diagrammes UML, manuels d’installation et d’utilisation
+
+[650] 100 000 – 200 000
+
+[651] Formation
+
+[652] Sessions de prise en main pour administrateurs et superviseurs
+
+[653] 100 000 – 200 000
+
+[654] Maintenance évolutive
+
+[655] Corrections, mises à jour de sécurité, améliorations mineures
+
+[656] 100 000 – 150 000
+
+[657] Nom de domaine
+
+[658] Extension .sn ou .com (annuel)
+
+[659] 15 000 – 50 000
+
+[660] Hébergement VPS
+
+[661] Serveur 4 vCPU / 4-8 Go RAM (mensuel)
+
+[662] 25 000 – 50 000
+
+[663] Valeur totale estimée
+
+[664] Code source + droits + déploiement complet
+
+[665] 1 455 000 – 2 050 000
+
+[666] Il est à noter que l’ensemble de la pile technologique utilisée est entièrement open source et gratuite, ce qui constitue un avantage économique considérable pour une structure comme la Ferme Parc BDD. Le cout de déploiement en production se limiterait à l’hébergement et au nom de domaine, soit une dépense très accessible au regard des bénéfices opérationnels attendus.
+
+[667] Ces chiffres reflètent la valeur réelle du système si celui-ci devait être commandé à un prestataire externe. Dans le cadre de ce projet de fin d’études, il est développé sans coût de prestation, ce qui représente un apport concret pour la Ferme Parc BDD.
+
+[668] 6.5. Limites et perspectives
+
+[669] 6.5.1. Limites identifiées
+
+[670] Comme tout projet de fin d’études, ce travail comporte des limites qu’il convient d’énoncer honnêtement. Premièrement, l’application n’a pas encore été déployée en production au moment de la rédaction de ce mémoire, les tests ont donc été conduits dans un environnement local, ce qui ne reproduit pas nécessairement toutes les conditions réelles d’utilisation. Deuxièmement, les tests réalisés sont exclusivement manuels ; l’absence de tests automatisés (tests unitaires, tests d’intégration) constitue une limite technique qui pourrait être comblée dans une version ultérieure. Troisièmement, certaines fonctionnalités avancées come le paiement en ligne, l’application mobile ou la gestion comptable formelle ont été volontairement exclues du périmètre, ce qui rend le système incomplet au regard d’une solution de gestion totalement intégrée.
+
+[671] 6.5.2. Perspectives d’évolution
+
+[672] Plusieurs pistes d’amélioration peuvent être envisagées pour faire évoluer ce système. À court terme, le déploiement sur un serveur de production et la réalisation de tests en conditions réelles avec les utilisateurs de la ferme permettraient de valider la solution et d’en affiner les fonctionnalités. À moyen terme, l’ajout d’un module de paiement en ligne en ligne, l’intégration de Wave ou Orange Money comme moyens de paiement locaux, et le développement d’une application mobile légère pour les soignants constitueraient des apports significatifs. À long terme, l’intégration d’un module de comptabilité simplifié et la mise en place d’outils d’analyse prédictive sur les données de production et de vente pourraient faire de ce système un véritable outil d’aide à la décision stratégique pour la ferme Parc BDD.
+

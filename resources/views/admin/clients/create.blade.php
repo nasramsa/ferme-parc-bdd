@@ -43,6 +43,14 @@
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input type="email" name="email" value="{{ old('email') }}"
+                   placeholder="ex: client@gmail.com"
+                   class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Adresse / Ville</label>
+            <input type="text" name="adresse" value="{{ old('adresse') }}"
+                   placeholder="ex: Dakar, Thiès, Mbour..."
                    class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 

@@ -1,5 +1,5 @@
 @extends('layouts.vitrine')
-@section('title', 'Ferme Parc BDD — Une fierté africaine')
+@section('title', 'Ferme Parc BDD - Une fierté africaine')
 
 @section('content')
 
@@ -90,7 +90,7 @@
         <div class="hero-overlay"></div>
     </div>
     <div class="hero-content">
-        <span class="hero-badge">✦ Bayakh · Thiès · Sénégal ✦</span>
+        <span class="hero-badge"> Bayakh · Thiès · Sénégal </span>
         <h1 class="hero-title">
             Ferme Parc <span class="accent">BDD</span>
         </h1>
@@ -152,7 +152,7 @@
                          alt="{{ $animal->nom ?? $animal->espece->nom }}">
                 @else
                     <div style="height:220px;background:linear-gradient(135deg,#dcfce7,#f0fdf4);display:flex;align-items:center;justify-content:center;">
-                        <span style="font-size:3rem;opacity:0.3;">📷</span>
+                        <span style="font-size:3rem;opacity:0.3;"></span>
                     </div>
                 @endif
                 <div class="apercu-info">
@@ -183,13 +183,13 @@
 
         <div class="visites-grid">
             <div class="visite-card anim">
-                <div class="visite-icon">👨‍👩‍👧‍👦</div>
+                <div class="visite-icon">‍‍‍</div>
                 <h3>Famille</h3>
                 <p>Une expérience inoubliable pour petits et grands dans un cadre naturel exceptionnel.</p>
                 <ul>
-                    <li>✓ Visite guidée complète</li>
-                    <li>✓ Interaction avec les animaux</li>
-                    <li>✓ Photos souvenirs</li>
+                    <li> Visite guidée complète</li>
+                    <li> Interaction avec les animaux</li>
+                    <li> Photos souvenirs</li>
                 </ul>
                 <div class="visite-tarif">Sur demande</div>
                 <a href="{{ route('vitrine.contact') }}" class="btn-outline-white btn-full">
@@ -199,14 +199,14 @@
 
             <div class="visite-card featured anim">
                 <div class="featured-pill">Populaire</div>
-                <div class="visite-icon">🏫</div>
+                <div class="visite-icon"></div>
                 <h3>Groupe Scolaire</h3>
                 <p>Sortie pédagogique enrichissante pour sensibiliser les jeunes à la biodiversité.</p>
                 <ul>
-                    <li>✓ Visite éducative adaptée</li>
-                    <li>✓ Présentation des espèces</li>
-                    <li>✓ Atelier découverte</li>
-                    <li>✓ Documentation pédagogique</li>
+                    <li> Visite éducative adaptée</li>
+                    <li> Présentation des espèces</li>
+                    <li> Atelier découverte</li>
+                    <li> Documentation pédagogique</li>
                 </ul>
                 <div class="visite-tarif">Sur demande</div>
                 <a href="{{ route('vitrine.contact') }}" class="btn-white btn-full">
@@ -215,13 +215,13 @@
             </div>
 
             <div class="visite-card anim">
-                <div class="visite-icon">🏢</div>
+                <div class="visite-icon"></div>
                 <h3>Entreprise</h3>
                 <p>Team building et événements dans un cadre unique et mémorable à Bayakh.</p>
                 <ul>
-                    <li>✓ Espace privatisable</li>
-                    <li>✓ Programme personnalisé</li>
-                    <li>✓ Restauration possible</li>
+                    <li> Espace privatisable</li>
+                    <li> Programme personnalisé</li>
+                    <li> Restauration possible</li>
                 </ul>
                 <div class="visite-tarif">Sur devis</div>
                 <a href="{{ route('vitrine.contact') }}" class="btn-outline-white btn-full">
@@ -232,7 +232,7 @@
 
         <div class="horaires-bar">
             <div class="horaire">
-                <span>📅</span>
+                <span></span>
                 <div>
                     <strong>Lundi – Vendredi</strong>
                     <p>8h00 – 17h00</p>
@@ -240,7 +240,7 @@
             </div>
             <div class="h-sep"></div>
             <div class="horaire">
-                <span>📅</span>
+                <span></span>
                 <div>
                     <strong>Samedi</strong>
                     <p>8h00 – 13h00</p>
@@ -248,7 +248,7 @@
             </div>
             <div class="h-sep"></div>
             <div class="horaire">
-                <span>📍</span>
+                <span></span>
                 <div>
                     <strong>Adresse</strong>
                     <p>Bayakh, Thiès, Sénégal</p>

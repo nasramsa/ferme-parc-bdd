@@ -15,6 +15,7 @@ class Animal extends Model
         'nom', 'espece_id', 'race_id', 'categorie_id',
         'sexe', 'date_entree', 'pays_origine',
         'statut', 'disponible_vitrine',
+        'prix',  // Prix catalogue fixe en FCFA (auto-rempli lors de la création d'une vente)
     ];
 
     protected $casts = [

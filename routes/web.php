@@ -13,6 +13,7 @@ use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\OrdreMissionController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\EspeceController;
+use App\Http\Controllers\RaceController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VitrineController;
 use Illuminate\Support\Facades\Route;
@@ -103,6 +104,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // ---- VENTES ----
         Route::resource('ventes', VenteController::class)
              ->middleware('role:admin|superviseur');
+        Route::get('ventes/{vente}/facture-pdf', [VenteController::class, 'exportFacturePdf'])
+             ->name('ventes.facture.pdf')
+             ->middleware('role:admin|superviseur');
 
         // ---- CLIENTS ----
         Route::resource('clients', ClientController::class)
@@ -150,6 +154,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // ---- ESPÈCES ----
         Route::resource('especes', EspeceController::class)
+             ->middleware('role:admin');
+        // Races imbriquées dans une espèce
+        Route::post('especes/{espece}/races', [RaceController::class, 'store'])
+             ->name('especes.races.store')
+             ->middleware('role:admin');
+        Route::delete('especes/{espece}/races/{race}', [RaceController::class, 'destroy'])
+             ->name('especes.races.destroy')
              ->middleware('role:admin');
 
         // ---- EMPLOYÉS ----

@@ -37,7 +37,7 @@
         <form method="POST" action="{{ route('admin.missions.effectuee', $mission) }}">
             @csrf @method('PATCH')
             <button class="bg-green-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-green-800">
-                ✅ Marquer effectuée
+                 Marquer effectuée
             </button>
         </form>
         @endif
