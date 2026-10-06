@@ -297,29 +297,41 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td style="text-align: left;">
-                    <?php if($vente->type_vente === 'animal' && $vente->animal): ?>
-                        <strong><?php echo e($vente->animal->nom ?? ($vente->animal->espece->nom ?? 'Animal')); ?></strong>
-                        <?php if($vente->animal->numero_identification): ?>
-                            <span style="color: #6b7280; font-size: 10px;">(Ref: <?php echo e($vente->animal->numero_identification); ?>)</span>
+            <?php if($vente->lignes && $vente->lignes->count() > 0): ?>
+                <?php $__currentLoopData = $vente->lignes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $ligne): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <tr>
+                    <td style="text-align: left;">
+                        <strong><?php echo e($ligne->designation); ?></strong>
+                        <?php if($ligne->type_article === 'animal'): ?>
+                            <span style="color: #047857; font-size: 10px; font-weight: bold;">[Animal]</span>
+                        <?php else: ?>
+                            <span style="color: #4b5563; font-size: 10px;">[Produit]</span>
                         <?php endif; ?>
-                        <?php if($vente->animal->sexe && $vente->animal->sexe !== 'inconnu'): ?>
-                            <span style="color: #6b7280; font-size: 10px;">- <?php echo e(ucfirst($vente->animal->sexe)); ?></span>
+                    </td>
+                    <td style="text-align: right;"><?php echo e(number_format($ligne->prix_unitaire, 0, ',', ' ')); ?> FCFA</td>
+                    <td style="text-align: center;"><?php echo e(number_format($ligne->quantite, 0, ',', ' ')); ?></td>
+                    <td style="text-align: right;"><strong><?php echo e(number_format($ligne->sous_total, 0, ',', ' ')); ?> FCFA</strong></td>
+                </tr>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            <?php else: ?>
+                <tr>
+                    <td style="text-align: left;">
+                        <?php if($vente->type_vente === 'animal' && $vente->animal): ?>
+                            <strong><?php echo e($vente->animal->nom ?? ($vente->animal->espece->nom ?? 'Animal')); ?></strong>
+                            <?php if($vente->animal->numero_identification): ?>
+                                <span style="color: #6b7280; font-size: 10px;">(Ref: <?php echo e($vente->animal->numero_identification); ?>)</span>
+                            <?php endif; ?>
+                        <?php elseif($vente->produit): ?>
+                            <strong><?php echo e($vente->produit->nom); ?></strong>
+                        <?php else: ?>
+                            Article divers
                         <?php endif; ?>
-                    <?php elseif($vente->produit): ?>
-                        <strong><?php echo e($vente->produit->nom); ?></strong>
-                        <?php if($vente->produit->unite): ?>
-                            <span style="color: #6b7280; font-size: 10px;">(<?php echo e($vente->produit->unite); ?>)</span>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        Article supprimé
-                    <?php endif; ?>
-                </td>
-                <td style="text-align: right;"><?php echo e(number_format($vente->prix, 0, ',', ' ')); ?> FCFA</td>
-                <td style="text-align: center;"><?php echo e(number_format($vente->quantite, 0, ',', ' ')); ?></td>
-                <td style="text-align: right;"><strong><?php echo e(number_format($vente->calculerTotal(), 0, ',', ' ')); ?> FCFA</strong></td>
-            </tr>
+                    </td>
+                    <td style="text-align: right;"><?php echo e(number_format($vente->prix, 0, ',', ' ')); ?> FCFA</td>
+                    <td style="text-align: center;"><?php echo e(number_format($vente->quantite, 0, ',', ' ')); ?></td>
+                    <td style="text-align: right;"><strong><?php echo e(number_format($vente->calculerTotal(), 0, ',', ' ')); ?> FCFA</strong></td>
+                </tr>
+            <?php endif; ?>
         </tbody>
     </table>
 

@@ -4,6 +4,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Vente;
+use App\Models\LigneVente;
 use App\Models\Animal;
 use App\Models\Produit;
 use App\Models\Client;
@@ -17,7 +18,7 @@ class VenteController extends Controller
 {
     public function index()
     {
-        $ventes = Vente::with('client', 'animal', 'produit', 'user')
+        $ventes = Vente::with(['client', 'user', 'lignes.animal.espece', 'lignes.produit'])
                        ->latest()
                        ->paginate(15);
 
@@ -31,64 +32,128 @@ class VenteController extends Controller
         $produits = Produit::where('quantite_stock', '>', 0)->get();
         $clients  = Client::orderBy('nom')->get();
 
-        // On passe les prix en JSON pour que le JS puisse remplir automatiquement
-        // le champ prix unitaire dès que l'utilisateur sélectionne un article.
-        $prixAnimaux  = $animaux->mapWithKeys(fn($a)  => [$a->id => (float) $a->prix])->toJson();
-        $prixProduits = $produits->mapWithKeys(fn($p) => [$p->id => (float) $p->prix])->toJson();
+        $catalogueAnimaux = $animaux->map(fn($a) => [
+            'id'    => $a->id,
+            'nom'   => ($a->nom ?: ($a->espece->nom ?? 'Animal #' . $a->id)) . ($a->race ? ' (' . $a->race->nom . ')' : ''),
+            'prix'  => (float) $a->prix,
+        ])->values();
+
+        $catalogueProduits = $produits->map(fn($p) => [
+            'id'    => $p->id,
+            'nom'   => $p->nom . ' (' . $p->quantite_stock . ' ' . $p->unite . ' dispo)',
+            'prix'  => (float) $p->prix,
+            'stock' => (float) $p->quantite_stock,
+            'unite' => $p->unite,
+        ])->values();
 
         return view('admin.ventes.create', compact(
-            'animaux', 'produits', 'clients', 'prixAnimaux', 'prixProduits'
+            'animaux', 'produits', 'clients', 'catalogueAnimaux', 'catalogueProduits'
         ));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'date'       => 'required|date',
-            'type_vente' => 'required|in:animal,produit',
-            'quantite'   => 'required|numeric|min:0.01',
-            'acompte'    => 'nullable|numeric|min:0',
-            'reliquat'   => 'nullable|numeric|min:0',
-            'animal_id'  => 'required_if:type_vente,animal|nullable|exists:animals,id',
-            'produit_id' => 'required_if:type_vente,produit|nullable|exists:produits,id',
-            'client_id'  => 'nullable|exists:clients,id',
+            'date'      => 'required|date',
+            'client_id' => 'nullable|exists:clients,id',
+            'acompte'   => 'nullable|numeric|min:0',
+            'lignes'    => 'required|array|min:1',
+            'lignes.*.type'       => 'required|in:animal,produit',
+            'lignes.*.article_id' => 'required|integer',
+            'lignes.*.quantite'   => 'required|numeric|min:0.01',
         ]);
 
-        DB::transaction(function () use ($validated) {
-            // Le prix est récupéré depuis le catalogue (Animal ou Produit) — jamais depuis le formulaire
-            if ($validated['type_vente'] === 'animal' && ! empty($validated['animal_id'])) {
-                $animal              = Animal::findOrFail($validated['animal_id']);
-                $validated['prix']   = (float) $animal->prix;
-                $animal->statut      = 'vendu';
-                $animal->disponible_vitrine = false;
-                $animal->save();
-            } else {
-                $produit             = Produit::findOrFail($validated['produit_id']);
-                $validated['prix']   = (float) $produit->prix;
-                $produit->mettreAJourStock($validated['quantite'], 'sortie');
+        $vente = DB::transaction(function () use ($validated) {
+            $totalVente = 0;
+            $lignesData = [];
+
+            foreach ($validated['lignes'] as $ligne) {
+                if ($ligne['type'] === 'animal') {
+                    $animal = Animal::whereIn('statut', ['disponible', 'en_soin'])->findOrFail($ligne['article_id']);
+                    $qte    = (float) ($ligne['quantite'] ?? 1);
+                    $prixU  = (float) $animal->prix;
+                    $st     = $prixU * $qte;
+                    $totalVente += $st;
+
+                    // Mise à jour du statut de l'animal
+                    $animal->statut = 'vendu';
+                    $animal->save();
+
+                    $designation = ($animal->nom ?: ($animal->espece->nom ?? 'Animal')) . ($animal->race ? ' (' . $animal->race->nom . ')' : '');
+
+                    $lignesData[] = [
+                        'type_article'  => 'animal',
+                        'animal_id'     => $animal->id,
+                        'produit_id'    => null,
+                        'designation'   => $designation,
+                        'quantite'      => $qte,
+                        'prix_unitaire' => $prixU,
+                        'sous_total'    => $st,
+                    ];
+                } else {
+                    $produit = Produit::findOrFail($ligne['article_id']);
+                    $qte     = (float) $ligne['quantite'];
+                    
+                    if ($produit->quantite_stock < $qte) {
+                        throw new \Exception("Stock insuffisant pour le produit « {$produit->nom} » (disponible : {$produit->quantite_stock}).");
+                    }
+
+                    $prixU  = (float) $produit->prix;
+                    $st     = $prixU * $qte;
+                    $totalVente += $st;
+
+                    // Mettre à jour le stock
+                    $produit->mettreAJourStock($qte, 'sortie');
+
+                    $lignesData[] = [
+                        'type_article'  => 'produit',
+                        'animal_id'     => null,
+                        'produit_id'    => $produit->id,
+                        'designation'   => $produit->nom,
+                        'quantite'      => $qte,
+                        'prix_unitaire' => $prixU,
+                        'sous_total'    => $st,
+                    ];
+                }
             }
 
-            $total = (float) ($validated['prix'] * $validated['quantite']);
-            $acompte = (float) ($validated['acompte'] ?? 0);
-            $validated['acompte'] = $acompte;
-            // Le reliquat se calcule automatiquement : Total - Acompte
-            $validated['reliquat'] = max(0, $total - $acompte);
+            $acompte  = (float) ($validated['acompte'] ?? 0);
+            $reliquat = max(0, $totalVente - $acompte);
+
+            // Génération numéro de facture
+            $annee = date('Y');
+            $dernierId = Vente::max('id') ?? 0;
+            $numFacture = 'FACT-' . $annee . '-' . str_pad($dernierId + 1, 5, '0', STR_PAD_LEFT);
 
             $vente = Vente::create([
-                ...$validated,
-                'user_id' => Auth::id(),
+                'numero_facture' => $numFacture,
+                'date'           => $validated['date'],
+                'type_vente'     => count($lignesData) === 1 ? $lignesData[0]['type_article'] : 'mixte',
+                'quantite'       => count($lignesData),
+                'prix'           => $totalVente,
+                'acompte'        => $acompte,
+                'reliquat'       => $reliquat,
+                'client_id'      => $validated['client_id'] ?? null,
+                'user_id'        => Auth::id(),
             ]);
 
-            ActivityLog::log('created', "Vente enregistrée ({$validated['type_vente']})", 'Vente', $vente->id);
+            foreach ($lignesData as $ld) {
+                $ld['vente_id'] = $vente->id;
+                LigneVente::create($ld);
+            }
+
+            ActivityLog::log('created', "Vente {$numFacture} enregistrée (" . count($lignesData) . " articles, Total: {$totalVente} FCFA)", 'Vente', $vente->id);
+
+            return $vente;
         });
 
         return redirect()->route('admin.ventes.index')
-                         ->with('success', 'Vente enregistrée avec succès.');
+                         ->with('success', "Vente {$vente->numeroFacture()} enregistrée avec succès.");
     }
 
     public function show(Vente $vente)
     {
-        $vente->load('client', 'animal.espece', 'produit', 'user');
+        $vente->load('client', 'user', 'lignes.animal.espece', 'lignes.produit');
 
         return view('admin.ventes.show', compact('vente'));
     }
@@ -110,7 +175,7 @@ class VenteController extends Controller
         $reliquat = max(0, $total - $acompte);
 
         $vente->update([
-            'acompte' => $acompte,
+            'acompte'  => $acompte,
             'reliquat' => $reliquat,
         ]);
 
@@ -133,11 +198,11 @@ class VenteController extends Controller
 
     /**
      * Génère et télécharge la facture PDF de la vente,
-     * reproduisant fidèlement le modèle "Ferme BDD".
+     * reproduisant fidèlement le modèle officiel "Ferme BDD".
      */
     public function exportFacturePdf(Vente $vente)
     {
-        $vente->load('client', 'animal.espece.categorie', 'produit', 'user');
+        $vente->load(['client', 'user', 'lignes.animal.espece.categorie', 'lignes.produit']);
 
         $logoPath = public_path('images/bdd.jpg');
         if (!file_exists($logoPath)) {
@@ -157,6 +222,5 @@ class VenteController extends Controller
         $numero = $vente->numeroFacture();
 
         return $pdf->download("facture-{$numero}.pdf");
-    }
     }
 }

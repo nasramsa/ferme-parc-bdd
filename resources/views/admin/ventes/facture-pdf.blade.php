@@ -295,29 +295,41 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td style="text-align: left;">
-                    @if($vente->type_vente === 'animal' && $vente->animal)
-                        <strong>{{ $vente->animal->nom ?? ($vente->animal->espece->nom ?? 'Animal') }}</strong>
-                        @if($vente->animal->numero_identification)
-                            <span style="color: #6b7280; font-size: 10px;">(Ref: {{ $vente->animal->numero_identification }})</span>
+            @if($vente->lignes && $vente->lignes->count() > 0)
+                @foreach($vente->lignes as $ligne)
+                <tr>
+                    <td style="text-align: left;">
+                        <strong>{{ $ligne->designation }}</strong>
+                        @if($ligne->type_article === 'animal')
+                            <span style="color: #047857; font-size: 10px; font-weight: bold;">[Animal]</span>
+                        @else
+                            <span style="color: #4b5563; font-size: 10px;">[Produit]</span>
                         @endif
-                        @if($vente->animal->sexe && $vente->animal->sexe !== 'inconnu')
-                            <span style="color: #6b7280; font-size: 10px;">- {{ ucfirst($vente->animal->sexe) }}</span>
+                    </td>
+                    <td style="text-align: right;">{{ number_format($ligne->prix_unitaire, 0, ',', ' ') }} FCFA</td>
+                    <td style="text-align: center;">{{ number_format($ligne->quantite, 0, ',', ' ') }}</td>
+                    <td style="text-align: right;"><strong>{{ number_format($ligne->sous_total, 0, ',', ' ') }} FCFA</strong></td>
+                </tr>
+                @endforeach
+            @else
+                <tr>
+                    <td style="text-align: left;">
+                        @if($vente->type_vente === 'animal' && $vente->animal)
+                            <strong>{{ $vente->animal->nom ?? ($vente->animal->espece->nom ?? 'Animal') }}</strong>
+                            @if($vente->animal->numero_identification)
+                                <span style="color: #6b7280; font-size: 10px;">(Ref: {{ $vente->animal->numero_identification }})</span>
+                            @endif
+                        @elseif($vente->produit)
+                            <strong>{{ $vente->produit->nom }}</strong>
+                        @else
+                            Article divers
                         @endif
-                    @elseif($vente->produit)
-                        <strong>{{ $vente->produit->nom }}</strong>
-                        @if($vente->produit->unite)
-                            <span style="color: #6b7280; font-size: 10px;">({{ $vente->produit->unite }})</span>
-                        @endif
-                    @else
-                        Article supprimé
-                    @endif
-                </td>
-                <td style="text-align: right;">{{ number_format($vente->prix, 0, ',', ' ') }} FCFA</td>
-                <td style="text-align: center;">{{ number_format($vente->quantite, 0, ',', ' ') }}</td>
-                <td style="text-align: right;"><strong>{{ number_format($vente->calculerTotal(), 0, ',', ' ') }} FCFA</strong></td>
-            </tr>
+                    </td>
+                    <td style="text-align: right;">{{ number_format($vente->prix, 0, ',', ' ') }} FCFA</td>
+                    <td style="text-align: center;">{{ number_format($vente->quantite, 0, ',', ' ') }}</td>
+                    <td style="text-align: right;"><strong>{{ number_format($vente->calculerTotal(), 0, ',', ' ') }} FCFA</strong></td>
+                </tr>
+            @endif
         </tbody>
     </table>
 

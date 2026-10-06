@@ -28,22 +28,29 @@
         <tbody class="divide-y divide-gray-100">
             <?php $__empty_1 = true; $__currentLoopData = $ventes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $vente): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
             <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3"><?php echo e($vente->date->format('d/m/Y')); ?></td>
+                <td class="px-4 py-3 font-semibold text-gray-900 text-xs">
+                    <?php echo e($vente->numeroFacture()); ?><br>
+                    <span class="font-normal text-gray-400"><?php echo e($vente->date->format('d/m/Y')); ?></span>
+                </td>
                 <td class="px-4 py-3">
                     <span class="px-2 py-0.5 rounded text-xs
-                        <?php echo e($vente->type_vente == 'animal' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'); ?>">
+                        <?php echo e($vente->type_vente == 'animal' ? 'bg-green-100 text-green-700' : ($vente->type_vente == 'produit' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700')); ?>">
                         <?php echo e(ucfirst($vente->type_vente)); ?>
 
                     </span>
                 </td>
-                <td class="px-4 py-3 font-medium">
-                    <?php echo e($vente->animal?->nom ?? $vente->animal?->espece?->nom ?? $vente->produit?->nom ?? '—'); ?>
+                <td class="px-4 py-3 font-medium text-xs">
+                    <?php if($vente->lignes && $vente->lignes->count() > 0): ?>
+                        <?php echo e($vente->lignes->pluck('designation')->join(', ')); ?>
 
+                    <?php else: ?>
+                        <?php echo e($vente->animal?->nom ?? $vente->animal?->espece?->nom ?? $vente->produit?->nom ?? '—'); ?>
+
+                    <?php endif; ?>
                 </td>
-                <td class="px-4 py-3"><?php echo e($vente->client?->nom ?? '—'); ?></td>
-                <td class="px-4 py-3"><?php echo e($vente->quantite); ?></td>
-                <td class="px-4 py-3"><?php echo e(number_format($vente->prix, 0, ',', ' ')); ?> FCFA</td>
-                <td class="px-4 py-3 font-medium text-green-700">
+                <td class="px-4 py-3 text-xs"><?php echo e($vente->client ? ($vente->client->prenom . ' ' . $vente->client->nom) : 'Comptant'); ?></td>
+                <td class="px-4 py-3 text-center text-xs"><?php echo e($vente->lignes->count() ?: $vente->quantite); ?></td>
+                <td class="px-4 py-3 font-bold text-green-700 text-xs">
                     <?php echo e(number_format($vente->calculerTotal(), 0, ',', ' ')); ?> FCFA
                 </td>
                 <td class="px-4 py-3">

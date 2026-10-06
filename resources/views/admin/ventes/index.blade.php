@@ -28,20 +28,26 @@
         <tbody class="divide-y divide-gray-100">
             @forelse($ventes as $vente)
             <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3">{{ $vente->date->format('d/m/Y') }}</td>
+                <td class="px-4 py-3 font-semibold text-gray-900 text-xs">
+                    {{ $vente->numeroFacture() }}<br>
+                    <span class="font-normal text-gray-400">{{ $vente->date->format('d/m/Y') }}</span>
+                </td>
                 <td class="px-4 py-3">
                     <span class="px-2 py-0.5 rounded text-xs
-                        {{ $vente->type_vente == 'animal' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700' }}">
+                        {{ $vente->type_vente == 'animal' ? 'bg-green-100 text-green-700' : ($vente->type_vente == 'produit' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700') }}">
                         {{ ucfirst($vente->type_vente) }}
                     </span>
                 </td>
-                <td class="px-4 py-3 font-medium">
-                    {{ $vente->animal?->nom ?? $vente->animal?->espece?->nom ?? $vente->produit?->nom ?? '—' }}
+                <td class="px-4 py-3 font-medium text-xs">
+                    @if($vente->lignes && $vente->lignes->count() > 0)
+                        {{ $vente->lignes->pluck('designation')->join(', ') }}
+                    @else
+                        {{ $vente->animal?->nom ?? $vente->animal?->espece?->nom ?? $vente->produit?->nom ?? '—' }}
+                    @endif
                 </td>
-                <td class="px-4 py-3">{{ $vente->client?->nom ?? '—' }}</td>
-                <td class="px-4 py-3">{{ $vente->quantite }}</td>
-                <td class="px-4 py-3">{{ number_format($vente->prix, 0, ',', ' ') }} FCFA</td>
-                <td class="px-4 py-3 font-medium text-green-700">
+                <td class="px-4 py-3 text-xs">{{ $vente->client ? ($vente->client->prenom . ' ' . $vente->client->nom) : 'Comptant' }}</td>
+                <td class="px-4 py-3 text-center text-xs">{{ $vente->lignes->count() ?: $vente->quantite }}</td>
+                <td class="px-4 py-3 font-bold text-green-700 text-xs">
                     {{ number_format($vente->calculerTotal(), 0, ',', ' ') }} FCFA
                 </td>
                 <td class="px-4 py-3">
