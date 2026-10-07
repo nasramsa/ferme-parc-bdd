@@ -147,7 +147,8 @@
                     Rempli automatiquement lors d'une vente
                 </span>
             </label>
-            <input type="number" name="prix" value="{{ old('prix', 0) }}" step="1" min="0"
+            <input type="text" inputmode="numeric" pattern="[0-9]*" name="prix" value="{{ old('prix', 0) }}" 
+                   placeholder="Ex: 1500000"
                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-green-500">
         </div>
 

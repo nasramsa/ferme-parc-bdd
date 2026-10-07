@@ -171,13 +171,10 @@ function onTypeChange(idx) {
     const type = document.getElementById(`type-${idx}`).value;
     remplirOptionsArticles(idx, type, '');
     const qteInput = document.getElementById(`qte-${idx}`);
-    if (type === 'animal') {
+    qteInput.readOnly = false;
+    qteInput.classList.remove('bg-gray-100', 'cursor-not-allowed');
+    if (!qteInput.value || qteInput.value < 1) {
         qteInput.value = 1;
-        qteInput.readOnly = true;
-        qteInput.classList.add('bg-gray-100', 'cursor-not-allowed');
-    } else {
-        qteInput.readOnly = false;
-        qteInput.classList.remove('bg-gray-100', 'cursor-not-allowed');
     }
     recalculerLigne(idx);
 }

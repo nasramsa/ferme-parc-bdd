@@ -149,14 +149,14 @@
             <a href="<?php echo e(route('vitrine.animal', $animal->id)); ?>" class="apercu-card anim">
                 <?php if($photo): ?>
                     <img src="<?php echo e($photo->getUrl()); ?>"
-                         alt="<?php echo e($animal->nom ?? $animal->espece->nom); ?>">
+                         alt="<?php echo e($animal->nomVitrine()); ?>">
                 <?php else: ?>
                     <div style="height:220px;background:linear-gradient(135deg,#dcfce7,#f0fdf4);display:flex;align-items:center;justify-content:center;">
                         <span style="font-size:3rem;opacity:0.3;"></span>
                     </div>
                 <?php endif; ?>
                 <div class="apercu-info">
-                    <h3><?php echo e($animal->nom ?? $animal->espece->nom); ?></h3>
+                    <h3><?php echo e($animal->nomVitrine()); ?></h3>
                     <span class="cat-pill"><?php echo e($animal->categorie->nom); ?></span>
                 </div>
             </a>

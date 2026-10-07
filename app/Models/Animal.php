@@ -104,4 +104,12 @@ class Animal extends Model
         $this->disponible_vitrine = false;
         $this->save();
     }
+
+    // Nom propre pour la vitrine publique : supprime le suffixe " #N" des lots
+    // Ex: "Taureau Brahmane #3" => "Taureau Brahmane"
+    public function nomVitrine(): string
+    {
+        $nom = $this->nom ?? ($this->espece->nom ?? 'Animal');
+        return preg_replace('/\s+#\d+$/', '', $nom);
+    }
 }

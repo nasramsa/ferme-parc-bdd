@@ -149,14 +149,14 @@
             <a href="{{ route('vitrine.animal', $animal->id) }}" class="apercu-card anim">
                 @if($photo)
                     <img src="{{ $photo->getUrl() }}"
-                         alt="{{ $animal->nom ?? $animal->espece->nom }}">
+                         alt="{{ $animal->nomVitrine() }}">
                 @else
                     <div style="height:220px;background:linear-gradient(135deg,#dcfce7,#f0fdf4);display:flex;align-items:center;justify-content:center;">
                         <span style="font-size:3rem;opacity:0.3;"></span>
                     </div>
                 @endif
                 <div class="apercu-info">
-                    <h3>{{ $animal->nom ?? $animal->espece->nom }}</h3>
+                    <h3>{{ $animal->nomVitrine() }}</h3>
                     <span class="cat-pill">{{ $animal->categorie->nom }}</span>
                 </div>
             </a>

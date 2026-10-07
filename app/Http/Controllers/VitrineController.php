@@ -14,9 +14,16 @@ class VitrineController extends Controller
     // Page d'accueil publique
     public function accueil()
     {
-        // Affiche quelques animaux en vedette sur la vitrine
+        // Affiche quelques animaux en vedette sur la vitrine, en groupant les lots (#1, #2...)
         $animauxEnVedette = Animal::where('disponible_vitrine', true)
                                    ->where('statut', 'disponible')
+                                   ->whereIn('id', function($q) {
+                                       $q->selectRaw('MIN(id)')
+                                         ->from((new Animal)->getTable())
+                                         ->where('disponible_vitrine', true)
+                                         ->where('statut', 'disponible')
+                                         ->groupByRaw("COALESCE(NULLIF(SUBSTRING_INDEX(nom, ' #', 1), ''), CONCAT('espece_', espece_id)), espece_id");
+                                   })
                                    ->with([
                                         'espece',
                                         'medias' => fn($q) => $q->where('type', 'photo')
@@ -43,6 +50,13 @@ class VitrineController extends Controller
     {
         $query = Animal::where('disponible_vitrine', true)
                        ->where('statut', 'disponible')
+                       ->whereIn('id', function($q) {
+                           $q->selectRaw('MIN(id)')
+                             ->from((new Animal)->getTable())
+                             ->where('disponible_vitrine', true)
+                             ->where('statut', 'disponible')
+                             ->groupByRaw("COALESCE(NULLIF(SUBSTRING_INDEX(nom, ' #', 1), ''), CONCAT('espece_', espece_id)), espece_id");
+                       })
                        ->with([
                         'espece',
                         'race',

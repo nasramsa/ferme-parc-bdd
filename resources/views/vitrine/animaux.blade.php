@@ -80,7 +80,7 @@
                 <div class="card-img">
                     @if($photo)
                         <img src="{{ $photo->getUrl() }}"
-                             alt="{{ $animal->nom ?? $animal->espece->nom }}">
+                             alt="{{ $animal->nomVitrine() }}">
                     @else
                         <div class="no-img"> Photo à venir</div>
                     @endif
@@ -89,7 +89,7 @@
                     </span>
                 </div>
                 <div class="card-body">
-                    <h3>{{ $animal->nom ?? $animal->espece->nom }}</h3>
+                    <h3>{{ $animal->nomVitrine() }}</h3>
                     <p class="latin">
                         {{ $animal->espece->nom ?? '—' }}
                         @if($animal->race) · {{ $animal->race->nom }} @endif

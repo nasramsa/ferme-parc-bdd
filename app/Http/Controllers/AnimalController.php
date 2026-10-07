@@ -190,9 +190,15 @@ class AnimalController extends Controller
             // Supprime les fichiers media du storage
             foreach ($animal->medias as $media) {
                 try {
-                    Storage::disk('public')->delete($media->path);
+                    // Vérifie si d'autres animaux partagent le même fichier (lot créé en batch)
+                    $sharedCount = Media::where('path', $media->path)
+                                        ->where('id', '!=', $media->id)
+                                        ->count();
+                    // Ne supprime le fichier physique que s'il n'est plus référencé ailleurs
+                    if ($sharedCount === 0) {
+                        Storage::disk('public')->delete($media->path);
+                    }
                 } catch (\Exception $e) {
-                    // Ignore les erreurs de suppression de fichiers (peut déjà ne pas exister)
                     \Log::warning("Impossible de supprimer le fichier {$media->path}: " . $e->getMessage());
                 }
                 $media->delete();
